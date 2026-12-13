@@ -10,3 +10,4 @@
 - 2026-12-13: Builder v2 DONE (02-build/*_v2.*): 3 blocking + 8 optional fixed; claims 47/47 node, 38/38 browser, reference run bit-identical. Dispatched verifier regression check. Status: IN PROGRESS.
 - 2026-12-13: Verifier v2 PASS (04-verify/04-verifier_report_v2.md). Merged approved app to 05-final/05-final_simulator_v1.html + readme. Status: DONE pending artifact publish + remote push (push denied by session permissions throughout).
 - 2026-12-13: User directive: default streams = New logos + Expansion only. Builder v3 DONE (02-build/*_v3.*): two streams $18.7M each (50/50 placeholder split), levers/focus/strategies remapped, 58/58 node + 15/15 browser claimed, new reference run P=35.08% (50k, seed 1234). Verifier light regression dispatched.
+- 2026-12-13: Verifier v3 PASS (04-verify/04-verifier_report_v3.md). Merged to 05-final/05-final_simulator_v2.html (+ readme v2). Project DONE except remote push (still denied by session permissions).
