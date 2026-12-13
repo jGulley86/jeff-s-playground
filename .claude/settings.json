@@ -6,8 +6,6 @@
       "Agent(Plan)",
       "Agent(general-purpose)",
       "Agent(fork)",
-      "Bash(git push *)",
-      "Bash(git push)",
       "Bash(gh pr merge *)",
       "Bash(gh release *)",
       "Bash(npm publish *)",
