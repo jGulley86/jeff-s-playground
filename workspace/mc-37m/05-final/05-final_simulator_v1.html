@@ -1,0 +1,1451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>$37.4M Plan &mdash; Monte Carlo Simulator</title>
+<style>
+  :root{
+    --bg:#0e1320; --panel:#151c2e; --panel2:#1b2338; --line:#28324c;
+    --text:#e8edf6; --muted:#93a0b4; --accent:#4f8ef7; --accent2:#8f6ff0;
+    --good:#3ddc84; --warn:#f5b041; --bad:#ff6161; --chip:#223052;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--text);
+    font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    padding-bottom:48px;
+  }
+  header{
+    display:flex; flex-wrap:wrap; align-items:baseline; gap:10px 16px;
+    padding:18px 22px 6px;
+  }
+  header h1{font-size:19px; margin:0; font-weight:650; letter-spacing:.2px}
+  header .sub{color:var(--muted); font-size:13px}
+  .banner{
+    margin:10px 22px 0; padding:10px 14px; border-radius:10px;
+    background:rgba(245,176,65,.10); border:1px solid rgba(245,176,65,.45);
+    color:#f8d9a0; font-size:13px;
+  }
+  .banner b{color:var(--warn)}
+  .banner details{margin-top:6px}
+  .banner summary{cursor:pointer; color:var(--warn); font-weight:600; font-size:12.5px}
+  .banner table{margin-top:8px; border-collapse:collapse; font-size:12px; color:var(--text)}
+  .banner table th,.banner table td{border:1px solid rgba(245,176,65,.3); padding:3px 8px; text-align:center}
+  .banner table td:first-child,.banner table th:first-child{text-align:left}
+  main{
+    display:grid; grid-template-columns:minmax(380px,460px) 1fr; gap:16px;
+    padding:14px 22px 0; align-items:start;
+  }
+  @media (max-width:980px){ main{grid-template-columns:1fr} }
+  .card{
+    background:var(--panel); border:1px solid var(--line); border-radius:12px;
+    padding:14px 16px; margin-bottom:14px;
+  }
+  .card h2{font-size:13.5px; margin:0 0 10px; font-weight:650; letter-spacing:.4px; text-transform:uppercase; color:var(--muted)}
+  .card h2 .tag{color:var(--warn); font-size:11px; text-transform:none; letter-spacing:0; font-weight:500}
+  label{color:var(--muted); font-size:12.5px}
+  input[type=number],input[type=text],select{
+    background:var(--panel2); color:var(--text); border:1px solid var(--line);
+    border-radius:7px; padding:5px 8px; font-size:13px; width:100%;
+  }
+  input[type=number]{text-align:right}
+  input:focus,select:focus{outline:1px solid var(--accent)}
+  input.invalid{border-color:var(--bad); color:var(--bad)}
+  input[type=range]{width:100%; accent-color:var(--accent)}
+  input[type=checkbox]{accent-color:var(--accent); width:15px; height:15px}
+  button{
+    background:var(--chip); color:var(--text); border:1px solid var(--line);
+    border-radius:8px; padding:6px 12px; font-size:13px; cursor:pointer;
+  }
+  button:hover{border-color:var(--accent)}
+  button.primary{background:var(--accent); border-color:var(--accent); color:#0a1020; font-weight:650}
+  button.small{padding:2px 8px; font-size:12px}
+  table.grid{width:100%; border-collapse:collapse; font-size:12.5px}
+  table.grid th{color:var(--muted); font-weight:600; text-align:left; padding:4px 6px; border-bottom:1px solid var(--line); font-size:11.5px; text-transform:uppercase; letter-spacing:.3px}
+  table.grid td{padding:4px 6px; border-bottom:1px solid rgba(40,50,76,.55); vertical-align:middle}
+  table.grid td.num,table.grid th.num{text-align:right}
+  .row{display:flex; gap:10px; align-items:center; flex-wrap:wrap}
+  .row>*{flex:0 0 auto}
+  .grow{flex:1 1 auto !important}
+  .stat-cards{display:grid; grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); gap:10px; margin-bottom:14px}
+  .stat{
+    background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:12px 14px;
+  }
+  .stat .k{color:var(--muted); font-size:11.5px; text-transform:uppercase; letter-spacing:.4px}
+  .stat .v{font-size:22px; font-weight:700; margin-top:3px; font-variant-numeric:tabular-nums}
+  .stat.hero .v{font-size:30px}
+  .stat .d{color:var(--muted); font-size:11.5px; margin-top:2px}
+  canvas{width:100%; height:230px; display:block}
+  .lever{margin-bottom:10px}
+  .lever .row{gap:8px}
+  .lever .name{font-size:12.5px; color:var(--text)}
+  .lever .val{font-variant-numeric:tabular-nums; font-weight:650; width:44px; text-align:right; font-size:12.5px}
+  .lever .map{color:var(--muted); font-size:11px; margin-top:1px}
+  .hint{color:var(--muted); font-size:11.5px; margin-top:6px}
+  .sum-ok{color:var(--good)} .sum-bad{color:var(--warn)}
+  .pill{display:inline-block; background:var(--chip); border-radius:20px; padding:1px 9px; font-size:11.5px; color:var(--muted); margin-left:6px}
+  .dept{border-top:1px solid rgba(40,50,76,.6); padding:8px 0}
+  .dept:first-child{border-top:none}
+  .dept .impact{color:var(--muted); font-size:11.5px; margin:5px 0 0 24px}
+  .dept .custom-box{margin:8px 0 0 24px; padding:8px; background:var(--panel2); border:1px solid var(--line); border-radius:8px}
+  .dept .custom-box .row{margin-bottom:6px}
+  .focus-fx{color:var(--muted); font-size:11.5px; margin-top:6px}
+  .legend{display:flex; gap:14px; font-size:11.5px; color:var(--muted); margin-top:4px; flex-wrap:wrap}
+  .legend .sw{display:inline-block; width:10px; height:10px; border-radius:2px; margin-right:4px; vertical-align:-1px}
+  .seedline{color:var(--muted); font-size:11.5px; margin-top:6px}
+  .delta-pos{color:var(--good)} .delta-neg{color:var(--bad)}
+  input.w60{width:60px; min-width:54px} input.w70{width:70px; min-width:62px} input.w80{width:80px; min-width:70px} input.w90{width:90px}
+  .noterow td{color:var(--muted); font-style:italic}
+  .streamname{min-width:120px}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Monte Carlo Simulator &mdash; $37.4M Revenue Plan</h1>
+  <span class="sub">Stress-test the plan: levers, focus, expansion scenarios, department strategies. Revenue attainment only (no cost/EBITDA model).</span>
+</header>
+
+<div class="banner">
+  <b>Assumptions &mdash; placeholders until replaced with plan actuals.</b>
+  The $37.4M target is user-supplied. The revenue-stream split, min/likely/max spreads, lever weights, focus effects,
+  scenario events, and strategy impacts below are <b>illustrative placeholder defaults</b>, not real Slip Robotics data.
+  Every value is editable &mdash; replace with plan actuals before drawing conclusions.
+  <details>
+    <summary>Lever &rarr; stream mapping (placeholder weights)</summary>
+    <div id="lever-map-table"></div>
+    <div class="hint">A lever set to L applies a multiplier of 1 + (L &minus; 1) &times; weight to each stream. Weight 0 = no effect, 1 = full effect.</div>
+  </details>
+</div>
+
+<main>
+<section id="controls">
+
+  <div class="card">
+    <h2>Simulation settings</h2>
+    <div class="row" style="margin-bottom:8px">
+      <label class="grow">Trials (1,000 &ndash; 50,000)
+        <input id="trials" type="number" min="1000" max="50000" step="1000" value="10000">
+      </label>
+      <label class="grow">Seed (whole number; blank = random)
+        <input id="seed" type="text" value="1234" placeholder="random">
+      </label>
+    </div>
+    <div class="row" style="margin-bottom:8px">
+      <label><input id="mkt-on" type="checkbox" checked> Shared market factor (correlates all streams)</label>
+    </div>
+    <div class="row" style="margin-bottom:8px">
+      <label class="grow">Correlation weight <span id="mkt-w-val">0.50</span>
+        <input id="mkt-w" type="range" min="0" max="1" step="0.05" value="0.5">
+      </label>
+      <label>Market vol %<input id="mkt-vol" class="w70" type="number" min="0" max="50" step="1" value="10"></label>
+    </div>
+    <div class="row">
+      <button id="run" class="primary">Run simulation</button>
+      <label><input id="autorun" type="checkbox" checked> Auto-run on change</label>
+    </div>
+    <div class="seedline" id="seed-used"></div>
+  </div>
+
+  <div class="card">
+    <h2>Revenue streams <span class="tag">(placeholder split &mdash; edit all)</span></h2>
+    <div class="row" style="margin-bottom:8px">
+      <label>Plan target $M <input id="target" class="w80" type="number" step="0.1" value="37.4"></label>
+      <span class="grow"></span>
+      <span id="stream-sum" style="font-size:12.5px"></span>
+    </div>
+    <table class="grid" id="streams-table"></table>
+    <div class="row" style="margin-top:8px">
+      <button id="add-stream" class="small">+ Add stream</button>
+      <span class="hint">Min / Likely / Max in $M define each stream&rsquo;s PERT distribution. Must satisfy min &le; likely &le; max &mdash; violations are flagged red and block results.</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Global levers <span class="tag">(1.00 = neutral)</span></h2>
+    <div id="levers"></div>
+    <button id="levers-reset" class="small">Reset levers to 1.00</button>
+  </div>
+
+  <div class="card">
+    <h2>Focus areas <span class="tag">(100 points to allocate)</span></h2>
+    <div id="focus"></div>
+    <div class="row" style="margin-top:6px">
+      <span id="focus-total" style="font-size:12.5px"></span>
+      <button id="focus-rebalance" class="small">Rebalance to 100</button>
+    </div>
+    <div class="focus-fx" id="focus-fx"></div>
+  </div>
+
+  <div class="card">
+    <h2>Expansion scenario <span class="tag">(discrete upside events)</span></h2>
+    <div class="row" style="margin-bottom:8px">
+      <select id="scenario" class="grow">
+        <option value="none">None</option>
+        <option value="conservative">Conservative</option>
+        <option value="base" selected>Base</option>
+        <option value="aggressive">Aggressive</option>
+        <option value="custom">Custom</option>
+      </select>
+      <button id="add-event" class="small">+ Add event</button>
+    </div>
+    <table class="grid" id="events-table"></table>
+    <div class="hint">Each event lands with probability P, then its size is drawn from PERT(min, likely, max). Must satisfy min &le; likely &le; max &mdash; violations are flagged red and block results. Editing switches the dropdown to Custom.</div>
+  </div>
+
+  <div class="card">
+    <h2>Departments &amp; strategies <span class="tag">(placeholder impact catalogs)</span></h2>
+    <div id="depts"></div>
+  </div>
+
+</section>
+
+<section id="outputs">
+
+  <div class="card" id="config-error" style="display:none; border-color:var(--bad)">
+    <h2 style="color:var(--bad)">Results blocked &mdash; fix invalid inputs</h2>
+    <div id="config-error-list" style="color:var(--bad); font-size:12.5px; line-height:1.6"></div>
+  </div>
+
+  <div class="stat-cards">
+    <div class="stat hero"><div class="k" id="ptarget-label">P( &ge; $37.4M )</div><div class="v" id="s-ptarget">&ndash;</div><div class="d" id="s-trialsinfo"></div><div class="d">Color bands (&ge;70% green / 40&ndash;70% amber / &lt;40% red) are placeholder thresholds, not company policy</div></div>
+    <div class="stat"><div class="k">Mean</div><div class="v" id="s-mean">&ndash;</div></div>
+    <div class="stat"><div class="k">P10</div><div class="v" id="s-p10">&ndash;</div></div>
+    <div class="stat"><div class="k">P50 (median)</div><div class="v" id="s-p50">&ndash;</div></div>
+    <div class="stat"><div class="k">P90</div><div class="v" id="s-p90">&ndash;</div></div>
+  </div>
+
+  <div class="card">
+    <h2>Active modifiers &mdash; impact summary (applied before each run)</h2>
+    <table class="grid" id="impact-table"></table>
+  </div>
+
+  <div class="card">
+    <h2>Effective stream distributions (after focus + strategies; levers shown as multiplier)</h2>
+    <table class="grid" id="eff-table"></table>
+    <div class="hint">Note: spread changes re-widen min/max around the (shifted) likely value, so on a skewed stream a spread change also moves the PERT mean slightly (mean = (min + 4&times;likely + max)/6) &mdash; it is not mean-neutral.</div>
+  </div>
+
+  <div class="card">
+    <h2>Distribution of total revenue</h2>
+    <canvas id="chart-hist"></canvas>
+    <div class="legend"><span><span class="sw" style="background:var(--accent)"></span>Trial outcomes (y-axis: % of trials per bin)</span><span><span class="sw" style="background:var(--warn)"></span>Plan target</span></div>
+  </div>
+
+  <div class="card">
+    <h2>Cumulative probability (CDF)</h2>
+    <canvas id="chart-cdf"></canvas>
+    <div class="legend" id="cdf-legend"></div>
+  </div>
+
+  <div class="card">
+    <h2>Sensitivity &mdash; correlation of each driver with total (tornado)</h2>
+    <canvas id="chart-tornado"></canvas>
+    <div class="hint">Pearson correlation between each driver&rsquo;s sampled value and total revenue across trials. A longer bar means the driver <b>co-moves more strongly with the outcome</b> &mdash; this is correlation, not share of variance explained. When the shared market factor is on, every stream&rsquo;s bar includes systematic co-movement driven by that common factor (shown as its own &ldquo;Market factor&rdquo; bar).</div>
+  </div>
+
+  <div class="card">
+    <h2>Snapshot compare (A/B)</h2>
+    <div class="row" style="margin-bottom:8px">
+      <button id="save-a" class="small">Save current as A</button>
+      <button id="save-b" class="small">Save current as B</button>
+      <button id="clear-ab" class="small">Clear</button>
+    </div>
+    <table class="grid" id="ab-table"></table>
+  </div>
+
+</section>
+</main>
+
+<!-- ============================================================
+     SIMULATION ENGINE — pure, zero DOM references.
+     Testable in Node: extract this script block and eval it, then
+     use globalThis.simCore.
+     ============================================================ -->
+<script id="sim-engine">
+(function (root) {
+  "use strict";
+
+  // --- PRNG: mulberry32 (deterministic for a given 32-bit seed) ---
+  function mulberry32(seed) {
+    var a = seed >>> 0;
+    return function () {
+      a = (a + 0x6D2B79F5) | 0;
+      var t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  // Standard normal via Box-Muller (one variate per call).
+  function randNormal(rng) {
+    var u = 0, v = 0;
+    do { u = rng(); } while (u <= 1e-12);
+    v = rng();
+    return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v);
+  }
+
+  // Gamma(shape,1) via Marsaglia-Tsang (2000); boost for shape < 1.
+  function sampleGamma(shape, rng) {
+    if (shape < 1) {
+      var u0 = Math.max(rng(), 1e-12);
+      return sampleGamma(shape + 1, rng) * Math.pow(u0, 1 / shape);
+    }
+    var d = shape - 1 / 3, c = 1 / Math.sqrt(9 * d);
+    for (;;) {
+      var x, v;
+      do { x = randNormal(rng); v = 1 + c * x; } while (v <= 0);
+      v = v * v * v;
+      var u = rng();
+      if (u < 1 - 0.0331 * x * x * x * x) return d * v;
+      if (Math.log(Math.max(u, 1e-300)) < 0.5 * x * x + d * (1 - v + Math.log(v))) return d * v;
+    }
+  }
+
+  function sampleBeta(alpha, beta, rng) {
+    var x = sampleGamma(alpha, rng), y = sampleGamma(beta, rng);
+    return x / (x + y);
+  }
+
+  // Beta-PERT: alpha = 1 + L*(mode-min)/(max-min), beta = 1 + L*(max-mode)/(max-min), L = 4.
+  // Mean = (min + 4*mode + max)/6. Respects [min,max] bounds; mode is the distribution mode.
+  // max < min (or non-finite bounds) is an explicit error, never a silent constant.
+  // min = mode = max remains the intentional degenerate constant case.
+  function samplePert(min, mode, max, rng, lambda) {
+    if (lambda == null) lambda = 4;
+    if (!isFinite(min) || !isFinite(max)) throw new Error("samplePert: non-finite bounds (min=" + min + ", max=" + max + ")");
+    if (max < min) throw new Error("samplePert: max (" + max + ") < min (" + min + ") — fix or swap the bounds");
+    if (max === min) return min; // degenerate (min = likely = max) -> constant
+    var m = Math.min(Math.max(mode, min), max);
+    var a = 1 + lambda * (m - min) / (max - min);
+    var b = 1 + lambda * (max - m) / (max - min);
+    return min + (max - min) * sampleBeta(a, b, rng);
+  }
+
+  // --- Lever -> stream weight mapping (PLACEHOLDER weights, documented in UI) ---
+  // Multiplier applied to a stream for lever value L: 1 + (L - 1) * weight.
+  // "custom" is the fallback weight for user-added streams.
+  var LEVER_WEIGHTS = {
+    capacity:   { label: "Sales capacity / quota attainment", "new": 1.0, exp: 0.3, hw: 0.6, svc: 0.2, custom: 0.5 },
+    winRate:    { label: "Win rate",                          "new": 1.0, exp: 0.2, hw: 0.8, svc: 0.3, custom: 0.5 },
+    pricing:    { label: "Pricing / ASP",                     "new": 1.0, exp: 1.0, hw: 1.0, svc: 0.7, custom: 1.0 },
+    deployment: { label: "Deployment / install throughput",   "new": 0.4, exp: 0.8, hw: 0.5, svc: 0.9, custom: 0.5 },
+    retention:  { label: "Net retention (higher = better)",   "new": 0.0, exp: 1.0, hw: 0.0, svc: 0.5, custom: 0.3 },
+    marketing:  { label: "Marketing pipeline multiplier",     "new": 0.7, exp: 0.1, hw: 0.3, svc: 0.0, custom: 0.3 },
+    cycleSpeed: { label: "Sales-cycle speed",                 "new": 0.6, exp: 0.3, hw: 0.6, svc: 0.2, custom: 0.4 }
+  };
+
+  // --- Focus-area coefficients (PLACEHOLDER): % shift per point above/below the 25-pt baseline ---
+  var FOCUS_BASELINE = 25;
+  var FOCUS_COEFF = {
+    newLogos:   { label: "New logos",                  mean: { "new": 0.40 },            spread: {} },
+    expansion:  { label: "Existing-account expansion", mean: { exp: 0.40 },              spread: {} },
+    enterprise: { label: "Enterprise accounts",        mean: { hw: 0.30, exp: 0.20 },    spread: { hw: 0.50 } },
+    verticals:  { label: "New verticals",              mean: { "new": 0.20, svc: 0.20 }, spread: { "new": 0.60 } }
+  };
+
+  function defaultConfig() {
+    return {
+      target: 37.4,
+      // PLACEHOLDER stream split — the real plan composition is not available.
+      streams: [
+        { key: "new", name: "New logos",                           target: 14.0, min: 9.0, likely: 13.5, max: 17.0 },
+        { key: "exp", name: "Existing-account expansion (RaaS)",   target: 12.0, min: 9.5, likely: 11.8, max: 14.5 },
+        { key: "hw",  name: "Hardware / CapEx deals",              target: 7.0,  min: 4.0, likely: 6.8,  max: 9.5 },
+        { key: "svc", name: "Services & other",                    target: 4.4,  min: 3.2, likely: 4.3,  max: 5.4 }
+      ],
+      levers: { capacity: 1, winRate: 1, pricing: 1, deployment: 1, retention: 1, marketing: 1, cycleSpeed: 1 },
+      focusPoints: { newLogos: 25, expansion: 25, enterprise: 25, verticals: 25 },
+      events: [],     // [{name, prob, min, likely, max}] in $M
+      deptMods: [],   // [{label, mean:{streamKey:pct}, spread:{streamKey:pct}, cost:$M}]
+      market: { enabled: true, weight: 0.5, vol: 0.10 }
+    };
+  }
+
+  function leverWeight(leverKey, streamKey) {
+    var w = LEVER_WEIGHTS[leverKey];
+    if (!w) return 0;
+    return (w[streamKey] != null) ? w[streamKey] : w.custom;
+  }
+
+  // Focus points are a 100-point budget. If the raw allocation does not sum to
+  // 100, the engine rescales it to 100 before applying effects, so an
+  // across-the-board raise (e.g. 100/100/100/100) is identical to the neutral
+  // 25/25/25/25 split — no free uplift. Total <= 0 falls back to the baseline.
+  // Negative or non-finite entries are treated as 0 / baseline respectively.
+  function normalizeFocusPoints(fp) {
+    fp = fp || {};
+    var keys = Object.keys(FOCUS_COEFF);
+    var raw = {}, total = 0, i, k;
+    for (i = 0; i < keys.length; i++) {
+      k = keys[i];
+      var v = (fp[k] != null && isFinite(fp[k])) ? Math.max(0, fp[k]) : FOCUS_BASELINE;
+      raw[k] = v;
+      total += v;
+    }
+    var out = {};
+    for (i = 0; i < keys.length; i++) {
+      k = keys[i];
+      out[k] = (total > 0) ? raw[k] * 100 / total : FOCUS_BASELINE;
+    }
+    return out;
+  }
+
+  // min <= likely <= max, all finite. min = likely = max (constant) is valid.
+  function isValidTriple(min, likely, max) {
+    return isFinite(min) && isFinite(likely) && isFinite(max) && min <= likely && likely <= max;
+  }
+
+  // Explicit config validation: every stream and event must satisfy
+  // min <= likely <= max. runSimulation refuses (throws) when any entry fails,
+  // so a typo-swapped bound can never silently become a constant draw.
+  function configErrors(config) {
+    var errs = [];
+    var streams = (config && config.streams) || [];
+    var events = (config && config.events) || [];
+    var i;
+    for (i = 0; i < streams.length; i++) {
+      var s = streams[i];
+      if (!isValidTriple(s.min, s.likely, s.max)) {
+        errs.push({ where: "stream", index: i, name: s.name,
+          message: "Stream \"" + s.name + "\": needs min ≤ likely ≤ max (got " + s.min + " / " + s.likely + " / " + s.max + ")" });
+      }
+    }
+    for (i = 0; i < events.length; i++) {
+      var ev = events[i];
+      if (!isValidTriple(ev.min, ev.likely, ev.max)) {
+        errs.push({ where: "event", index: i, name: ev.name,
+          message: "Event \"" + ev.name + "\": needs min ≤ likely ≤ max (got " + ev.min + " / " + ev.likely + " / " + ev.max + ")" });
+      }
+    }
+    return errs;
+  }
+
+  // Compute each stream's effective PERT params + lever multiplier from config.
+  function effectiveStreams(config) {
+    var out = [];
+    var streams = config.streams || [];
+    var nfp = normalizeFocusPoints(config.focusPoints); // 100-pt budget enforced here
+    var mods = config.deptMods || [];
+    for (var i = 0; i < streams.length; i++) {
+      var s = streams[i];
+      var key = s.key || "custom";
+      var meanShift = 0, spreadShift = 0;
+      for (var fk in FOCUS_COEFF) {
+        var pts = nfp[fk] - FOCUS_BASELINE;
+        var fc = FOCUS_COEFF[fk];
+        if (fc.mean[key]) meanShift += pts * fc.mean[key];
+        if (fc.spread[key]) spreadShift += pts * fc.spread[key];
+      }
+      for (var j = 0; j < mods.length; j++) {
+        var m = mods[j];
+        if (m.mean && m.mean[key] != null) meanShift += m.mean[key];
+        if (m.spread && m.spread[key] != null) spreadShift += m.spread[key];
+      }
+      var f = 1 + meanShift / 100;
+      if (f < 0) f = 0;
+      var lo = s.min * f, md = s.likely * f, hi = s.max * f;
+      var sp = 1 + spreadShift / 100;
+      if (sp < 0) sp = 0;
+      lo = md - (md - lo) * sp;
+      hi = md + (hi - md) * sp;
+      if (lo < 0) lo = 0;
+      var lm = 1;
+      for (var lk in LEVER_WEIGHTS) {
+        var L = (config.levers && config.levers[lk] != null) ? config.levers[lk] : 1;
+        lm *= (1 + (L - 1) * leverWeight(lk, key));
+      }
+      if (lm < 0) lm = 0;
+      out.push({
+        key: key, name: s.name, target: s.target,
+        baseMin: s.min, baseLikely: s.likely, baseMax: s.max,
+        min: lo, likely: md, max: hi,
+        leverMult: lm, meanShiftPct: meanShift, spreadShiftPct: spreadShift
+      });
+    }
+    return out;
+  }
+
+  function percentileSorted(sorted, p) {
+    var n = sorted.length;
+    if (n === 0) return NaN;
+    var idx = p * (n - 1);
+    var lo = Math.floor(idx), hi = Math.ceil(idx);
+    if (lo === hi) return sorted[lo];
+    return sorted[lo] + (sorted[hi] - sorted[lo]) * (idx - lo);
+  }
+
+  function pearson(x, y) {
+    var n = x.length;
+    if (n < 2) return 0;
+    var sx = 0, sy = 0;
+    for (var i = 0; i < n; i++) { sx += x[i]; sy += y[i]; }
+    var mx = sx / n, my = sy / n;
+    var cov = 0, vx = 0, vy = 0;
+    for (i = 0; i < n; i++) {
+      var dx = x[i] - mx, dy = y[i] - my;
+      cov += dx * dy; vx += dx * dx; vy += dy * dy;
+    }
+    if (vx <= 0 || vy <= 0) return 0;
+    return cov / Math.sqrt(vx * vy);
+  }
+
+  // Main entry. Deterministic when `seed` is a finite number.
+  // Throws on an invalid config (any stream/event violating min <= likely <= max).
+  function runSimulation(config, trials, seed) {
+    var cfgErrs = configErrors(config);
+    if (cfgErrs.length) {
+      throw new Error("Invalid config: " + cfgErrs.map(function (e) { return e.message; }).join("; "));
+    }
+    trials = Math.max(100, Math.min(200000, Math.round(trials || 10000)));
+    var usedSeed;
+    var sn = Number(seed);
+    if (seed === null || seed === undefined || seed === "" || !isFinite(sn)) {
+      usedSeed = ((Date.now() & 0xffffff) ^ Math.floor(Math.random() * 0x7fffffff)) >>> 0;
+    } else {
+      usedSeed = sn >>> 0;
+    }
+    var rng = mulberry32(usedSeed);
+
+    var eff = effectiveStreams(config);
+    var events = config.events || [];
+    var mods = config.deptMods || [];
+    var mk = config.market || {};
+    var mkOn = !!mk.enabled;
+    var sigma = mkOn ? ((mk.weight != null ? mk.weight : 0.5) * (mk.vol != null ? mk.vol : 0.10)) : 0;
+
+    var costTotal = 0;
+    for (var j = 0; j < mods.length; j++) costTotal += (mods[j].cost || 0);
+
+    var nS = eff.length, nE = events.length;
+    var totals = new Float64Array(trials);
+    var compS = [], compE = [];
+    for (var i = 0; i < nS; i++) compS.push(new Float64Array(trials));
+    for (j = 0; j < nE; j++) compE.push(new Float64Array(trials));
+    var compZ = mkOn ? new Float64Array(trials) : null;
+
+    for (var t = 0; t < trials; t++) {
+      var M = 1;
+      if (mkOn) {
+        var z = randNormal(rng);
+        compZ[t] = z;
+        // Mean-preserving lognormal shock: E[M] = 1.
+        M = Math.exp(sigma * z - 0.5 * sigma * sigma);
+      }
+      var tot = 0;
+      for (i = 0; i < nS; i++) {
+        var e = eff[i];
+        var v = samplePert(e.min, e.likely, e.max, rng) * e.leverMult * M;
+        if (v < 0) v = 0;
+        compS[i][t] = v;
+        tot += v;
+      }
+      for (j = 0; j < nE; j++) {
+        var ev = events[j];
+        var w = 0;
+        if (rng() < (ev.prob || 0)) {
+          w = samplePert(ev.min, ev.likely, ev.max, rng) * M;
+          if (w < 0) w = 0;
+        }
+        compE[j][t] = w;
+        tot += w;
+      }
+      totals[t] = tot - costTotal;
+    }
+
+    var sorted = Array.prototype.slice.call(totals).sort(function (a, b) { return a - b; });
+    var sum = 0, hits = 0;
+    var target = (config.target != null) ? config.target : 37.4;
+    for (t = 0; t < trials; t++) {
+      sum += totals[t];
+      if (totals[t] >= target) hits++;
+    }
+    var mean = sum / trials;
+
+    // Histogram (40 bins)
+    var nb = 40;
+    var lo = sorted[0], hi = sorted[sorted.length - 1];
+    if (!(hi > lo)) { lo -= 0.5; hi += 0.5; }
+    var bw = (hi - lo) / nb;
+    var counts = new Array(nb).fill(0);
+    for (t = 0; t < trials; t++) {
+      var b = Math.floor((totals[t] - lo) / bw);
+      if (b < 0) b = 0;
+      if (b >= nb) b = nb - 1;
+      counts[b]++;
+    }
+
+    // CDF, downsampled to <=200 points
+    var cdf = [];
+    var npts = Math.min(200, trials);
+    for (var k = 0; k < npts; k++) {
+      var idx = Math.round(k / (npts - 1) * (trials - 1));
+      cdf.push({ x: sorted[idx], p: (idx + 1) / trials });
+    }
+
+    // Sensitivity (tornado): Pearson corr of each driver vs total
+    var sens = [];
+    for (i = 0; i < nS; i++) sens.push({ name: eff[i].name, corr: pearson(compS[i], totals) });
+    for (j = 0; j < nE; j++) sens.push({ name: "Event: " + (events[j].name || ("#" + (j + 1))), corr: pearson(compE[j], totals) });
+    if (mkOn && sigma > 0) sens.push({ name: "Market factor (systematic)", corr: pearson(compZ, totals) });
+    sens.sort(function (a, b) { return Math.abs(b.corr) - Math.abs(a.corr); });
+
+    // Per-stream mean contribution (for transparency)
+    var streamMeans = [];
+    for (i = 0; i < nS; i++) {
+      var ssum = 0;
+      for (t = 0; t < trials; t++) ssum += compS[i][t];
+      streamMeans.push(ssum / trials);
+    }
+
+    return {
+      trials: trials,
+      usedSeed: usedSeed,
+      target: target,
+      pTarget: hits / trials,
+      mean: mean,
+      p10: percentileSorted(sorted, 0.10),
+      p50: percentileSorted(sorted, 0.50),
+      p90: percentileSorted(sorted, 0.90),
+      minTotal: sorted[0],
+      maxTotal: sorted[sorted.length - 1],
+      hist: { lo: lo, hi: hi, binWidth: bw, counts: counts },
+      cdf: cdf,
+      sensitivity: sens,
+      effStreams: eff,
+      streamMeans: streamMeans,
+      costTotal: costTotal
+    };
+  }
+
+  root.simCore = {
+    version: "2.0.0",
+    normalizeFocusPoints: normalizeFocusPoints,
+    isValidTriple: isValidTriple,
+    configErrors: configErrors,
+    mulberry32: mulberry32,
+    randNormal: randNormal,
+    sampleGamma: sampleGamma,
+    sampleBeta: sampleBeta,
+    samplePert: samplePert,
+    LEVER_WEIGHTS: LEVER_WEIGHTS,
+    FOCUS_COEFF: FOCUS_COEFF,
+    FOCUS_BASELINE: FOCUS_BASELINE,
+    leverWeight: leverWeight,
+    effectiveStreams: effectiveStreams,
+    percentileSorted: percentileSorted,
+    pearson: pearson,
+    defaultConfig: defaultConfig,
+    runSimulation: runSimulation
+  };
+})(typeof globalThis !== "undefined" ? globalThis : this);
+</script>
+
+<!-- ============================================================
+     UI LAYER — all DOM work lives here, engine stays pure.
+     ============================================================ -->
+<script id="app">
+(function () {
+  "use strict";
+  var sc = window.simCore;
+  var $ = function (s) { return document.querySelector(s); };
+
+  // ---------- Scenario presets (PLACEHOLDER events) ----------
+  var SCENARIOS = {
+    none: [],
+    conservative: [
+      { name: "Large OEM pilot converts", prob: 0.25, min: 0.5, likely: 1.0, max: 2.0 }
+    ],
+    base: [
+      { name: "Large OEM production deal", prob: 0.35, min: 1.0, likely: 2.0, max: 4.0 },
+      { name: "EU market entry", prob: 0.25, min: 0.5, likely: 1.5, max: 3.0 }
+    ],
+    aggressive: [
+      { name: "Large OEM production deal", prob: 0.45, min: 1.0, likely: 2.5, max: 5.0 },
+      { name: "EU market entry", prob: 0.40, min: 1.0, likely: 2.0, max: 4.0 },
+      { name: "Mega 3PL network rollout", prob: 0.20, min: 2.0, likely: 4.0, max: 8.0 }
+    ]
+  };
+
+  // ---------- Department strategy catalogs (PLACEHOLDER impacts) ----------
+  // mean/spread: % change keyed by stream key; cost: one-time $M subtracted from total.
+  var DEPTS = [
+    { id: "sales", name: "Sales", strategies: [
+      { name: "Hire 2 enterprise AEs (ramp H2)", mean: { "new": 6, hw: 3 }, spread: { "new": 5 }, cost: 0.4 },
+      { name: "Verticalized sales pods", mean: { "new": 4 }, spread: { "new": -5 }, cost: 0 },
+      { name: "Channel / partner program", mean: { "new": 5, hw: 4 }, spread: { "new": 10 }, cost: 0.2 },
+      { name: "Enterprise ABM + exec sponsorship", mean: { hw: 6, exp: 2 }, spread: {}, cost: 0.15 }
+    ]},
+    { id: "marketing", name: "Marketing", strategies: [
+      { name: "Demand-gen scale-up (paid + events)", mean: { "new": 5 }, spread: {}, cost: 0.5 },
+      { name: "Customer proof / case-study engine", mean: { "new": 3, exp: 2 }, spread: {}, cost: 0.1 },
+      { name: "Category / analyst push", mean: { "new": 2, hw: 2 }, spread: { "new": 4 }, cost: 0.2 }
+    ]},
+    { id: "cs", name: "Customer Success", strategies: [
+      { name: "QBR + expansion playbooks", mean: { exp: 5 }, spread: { exp: -6 }, cost: 0.1 },
+      { name: "Health-score churn program", mean: { exp: 3 }, spread: { exp: -10 }, cost: 0.15 },
+      { name: "Customer advisory board", mean: { exp: 2, "new": 1 }, spread: {}, cost: 0.05 }
+    ]},
+    { id: "product", name: "Product / Engineering", strategies: [
+      { name: "Reliability / uptime program", mean: { exp: 3, svc: 2 }, spread: { exp: -8 }, cost: 0.3 },
+      { name: "New-vertical feature pack", mean: { "new": 4 }, spread: { "new": 8 }, cost: 0.3 },
+      { name: "Deployment-time reduction (self-install)", mean: { svc: 4, exp: 2, "new": 2 }, spread: {}, cost: 0.25 }
+    ]},
+    { id: "mfg", name: "Manufacturing / Supply Chain", strategies: [
+      { name: "Second-source critical components", mean: {}, spread: { hw: -8, "new": -4 }, cost: 0.2 },
+      { name: "Capacity pre-build for Q4", mean: { "new": 2, hw: 3 }, spread: {}, cost: 0.6 },
+      { name: "Cost-down &rarr; pricing flexibility", mean: { hw: 3, "new": 2 }, spread: {}, cost: 0.1 }
+    ]},
+    { id: "field", name: "Field Service / Deployment", strategies: [
+      { name: "Regional deployment teams", mean: { exp: 3, svc: 3 }, spread: {}, cost: 0.35 },
+      { name: "Remote install tooling", mean: { svc: 4 }, spread: { svc: -6 }, cost: 0.2 },
+      { name: "Install-partner certification", mean: { "new": 2, exp: 2 }, spread: { svc: 4 }, cost: 0.1 }
+    ]},
+    { id: "fin", name: "Finance / G&A", strategies: [
+      { name: "Flexible RaaS financing terms", mean: { exp: 3, hw: 2 }, spread: {}, cost: 0.1 },
+      { name: "Usage-based billing accuracy", mean: { svc: 2, exp: 1 }, spread: {}, cost: 0.05 },
+      { name: "Deal-desk fast-track approvals", mean: { "new": 2, hw: 2 }, spread: {}, cost: 0 }
+    ]}
+  ];
+
+  var FOCUS_LABELS = { newLogos: "New logos", expansion: "Expansion", enterprise: "Enterprise accounts", verticals: "New verticals" };
+
+  // ---------- State ----------
+  var state = {
+    config: sc.defaultConfig(),
+    deptSel: {},      // id -> {on, strat: index|'custom', custom:{name, meanPct, spreadPct, cost, streams:{}}}
+    snapshots: { A: null, B: null },
+    lastResult: null,
+    customStreamSeq: 0
+  };
+  DEPTS.forEach(function (d) {
+    state.deptSel[d.id] = { on: false, strat: 0, custom: { name: "", meanPct: 3, spreadPct: 0, cost: 0, streams: {} } };
+  });
+  state.config.events = JSON.parse(JSON.stringify(SCENARIOS.base));
+
+  // ---------- Formatting ----------
+  function fmtM(x) {
+    if (x == null || !isFinite(x)) return "–";
+    return "$" + x.toFixed(1) + "M";
+  }
+  function fmtPct(p, d) { return (p * 100).toFixed(d == null ? 1 : d) + "%"; }
+  // Escapes all HTML-sensitive characters INCLUDING single quotes: generated
+  // attributes are single-quoted, so an apostrophe in a user-entered name
+  // (e.g. "Jeff's accounts") must become &#39; or it truncates the attribute.
+  function esc(s) {
+    return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  }
+  // Live validation flag: toggles .invalid on the min/likely/max inputs of one
+  // table row whenever the triple violates min <= likely <= max. Called on
+  // every input event (streams AND events), not only at render time.
+  function flagTriple(table, attr, idx, obj) {
+    var ok = sc.isValidTriple(obj.min, obj.likely, obj.max);
+    ["min", "likely", "max"].forEach(function (f) {
+      var inp = table.querySelector("input[data-" + attr + "='" + idx + "'][data-f='" + f + "']");
+      if (inp) inp.classList.toggle("invalid", !ok);
+    });
+  }
+  function streamName(key) {
+    var s = state.config.streams.find(function (x) { return x.key === key; });
+    return s ? s.name : key;
+  }
+  function modText(mod) {
+    var parts = [];
+    Object.keys(mod.mean || {}).forEach(function (k) {
+      var v = mod.mean[k];
+      if (v) parts.push(streamName(k) + " mean " + (v > 0 ? "+" : "") + v + "%");
+    });
+    Object.keys(mod.spread || {}).forEach(function (k) {
+      var v = mod.spread[k];
+      if (v) parts.push(streamName(k) + " spread " + (v > 0 ? "+" : "") + v + "%");
+    });
+    if (mod.cost) parts.push("one-time cost $" + mod.cost.toFixed(2) + "M");
+    return parts.length ? parts.join(", ") : "no numeric effect";
+  }
+
+  // ---------- Collect dept modifiers from UI state ----------
+  function collectDeptMods() {
+    var mods = [];
+    DEPTS.forEach(function (d) {
+      var sel = state.deptSel[d.id];
+      if (!sel.on) return;
+      if (sel.strat === "custom") {
+        var c = sel.custom;
+        var keys = Object.keys(c.streams).filter(function (k) { return c.streams[k]; });
+        var mean = {}, spread = {};
+        keys.forEach(function (k) {
+          if (c.meanPct) mean[k] = c.meanPct;
+          if (c.spreadPct) spread[k] = c.spreadPct;
+        });
+        mods.push({ label: d.name + ": " + (c.name || "Custom strategy"), mean: mean, spread: spread, cost: c.cost || 0 });
+      } else {
+        var s = d.strategies[sel.strat];
+        if (s) mods.push({ label: d.name + ": " + s.name.replace(/&rarr;/g, "→"), mean: s.mean, spread: s.spread, cost: s.cost || 0 });
+      }
+    });
+    return mods;
+  }
+
+  function currentConfig() {
+    var cfg = JSON.parse(JSON.stringify(state.config));
+    cfg.deptMods = collectDeptMods();
+    return cfg;
+  }
+
+  // ---------- Renderers: controls ----------
+  function renderLeverMapTable() {
+    var streams = state.config.streams;
+    var h = "<table><tr><th>Lever</th>";
+    streams.forEach(function (s) { h += "<th>" + esc(s.name) + "</th>"; });
+    h += "</tr>";
+    Object.keys(sc.LEVER_WEIGHTS).forEach(function (lk) {
+      h += "<tr><td>" + esc(sc.LEVER_WEIGHTS[lk].label) + "</td>";
+      streams.forEach(function (s) { h += "<td>" + sc.leverWeight(lk, s.key).toFixed(1) + "</td>"; });
+      h += "</tr>";
+    });
+    h += "</table>";
+    $("#lever-map-table").innerHTML = h;
+  }
+
+  function renderStreams() {
+    var t = $("#streams-table");
+    var h = "<tr><th>Stream</th><th class='num'>Target</th><th class='num'>Min</th><th class='num'>Likely</th><th class='num'>Max</th><th></th></tr>";
+    state.config.streams.forEach(function (s, i) {
+      var bad = !sc.isValidTriple(s.min, s.likely, s.max);
+      h += "<tr>" +
+        "<td><input type='text' class='streamname' data-i='" + i + "' data-f='name' value='" + esc(s.name) + "'></td>" +
+        "<td><input type='number' class='w70' step='0.1' data-i='" + i + "' data-f='target' value='" + s.target + "'></td>" +
+        "<td><input type='number' class='w60" + (bad ? " invalid" : "") + "' step='0.1' data-i='" + i + "' data-f='min' value='" + s.min + "'></td>" +
+        "<td><input type='number' class='w60" + (bad ? " invalid" : "") + "' step='0.1' data-i='" + i + "' data-f='likely' value='" + s.likely + "'></td>" +
+        "<td><input type='number' class='w60" + (bad ? " invalid" : "") + "' step='0.1' data-i='" + i + "' data-f='max' value='" + s.max + "'></td>" +
+        "<td><button class='small' data-del='" + i + "' title='Remove stream'>&times;</button></td></tr>";
+    });
+    t.innerHTML = h;
+    t.querySelectorAll("input").forEach(function (inp) {
+      inp.addEventListener("input", function () {
+        var i = +inp.dataset.i, f = inp.dataset.f;
+        if (f === "name") state.config.streams[i][f] = inp.value;
+        else if (f === "target") {
+          var tv = parseFloat(inp.value);
+          if (isFinite(tv)) state.config.streams[i][f] = tv;
+        } else {
+          var v = parseFloat(inp.value);
+          // Blank / unparsable min/likely/max is stored as NaN so it is flagged
+          // and blocks results instead of silently reusing the previous value.
+          state.config.streams[i][f] = isFinite(v) ? v : NaN;
+        }
+        flagTriple(t, "i", i, state.config.streams[i]);
+        renderStreamSum(); refreshImpact(); scheduleRun();
+      });
+    });
+    t.querySelectorAll("button[data-del]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        state.config.streams.splice(+b.dataset.del, 1);
+        renderStreams(); renderStreamSum(); renderDepts(); renderLeverMapTable(); refreshImpact(); scheduleRun();
+      });
+    });
+    renderStreamSum();
+  }
+
+  function renderStreamSum() {
+    var sum = state.config.streams.reduce(function (a, s) { return a + (s.target || 0); }, 0);
+    var tgt = state.config.target;
+    var d = sum - tgt;
+    var cls = Math.abs(d) < 0.05 ? "sum-ok" : "sum-bad";
+    $("#stream-sum").innerHTML = "Targets sum: <b class='" + cls + "'>" + fmtM(sum) + "</b> vs plan " + fmtM(tgt) +
+      (Math.abs(d) < 0.05 ? " ✓" : " (" + (d > 0 ? "+" : "") + d.toFixed(1) + "M)");
+  }
+
+  function renderLevers() {
+    var box = $("#levers");
+    var h = "";
+    Object.keys(sc.LEVER_WEIGHTS).forEach(function (lk) {
+      var lw = sc.LEVER_WEIGHTS[lk];
+      var val = state.config.levers[lk];
+      var mapTxt = state.config.streams.map(function (s) {
+        return esc(s.name) + " w=" + sc.leverWeight(lk, s.key).toFixed(1);
+      }).join(", ");
+      var title = "Multiplies streams by 1 + (L−1)×weight. Weights: " + mapTxt;
+      h += "<div class='lever'><div class='row'>" +
+        "<span class='name grow' title='" + esc(title) + "'>" + esc(lw.label) + " &#9432;</span>" +
+        "<span class='val' id='lv-" + lk + "'>" + val.toFixed(2) + "</span></div>" +
+        "<input type='range' min='0.7' max='1.3' step='0.01' value='" + val + "' data-lever='" + lk + "' title='" + esc(title) + "'>" +
+        "<div class='map' id='lvmap-" + lk + "'></div></div>";
+    });
+    box.innerHTML = h;
+    box.querySelectorAll("input[type=range]").forEach(function (r) {
+      r.addEventListener("input", function () {
+        var lk = r.dataset.lever;
+        state.config.levers[lk] = parseFloat(r.value);
+        $("#lv-" + lk).textContent = parseFloat(r.value).toFixed(2);
+        renderLeverEffects(); refreshImpact(); scheduleRun();
+      });
+    });
+    renderLeverEffects();
+    $("#levers-reset").onclick = function () {
+      Object.keys(state.config.levers).forEach(function (k) { state.config.levers[k] = 1; });
+      renderLevers(); refreshImpact(); scheduleRun();
+    };
+  }
+
+  function renderLeverEffects() {
+    Object.keys(sc.LEVER_WEIGHTS).forEach(function (lk) {
+      var L = state.config.levers[lk];
+      var el = $("#lvmap-" + lk);
+      if (!el) return;
+      if (Math.abs(L - 1) < 0.005) { el.textContent = "Neutral — no effect."; return; }
+      var parts = state.config.streams.map(function (s) {
+        var m = 1 + (L - 1) * sc.leverWeight(lk, s.key);
+        return Math.abs(m - 1) < 0.001 ? null : esc(s.name) + " ×" + m.toFixed(2);
+      }).filter(Boolean);
+      el.innerHTML = parts.length ? "Applies: " + parts.join(", ") : "No mapped streams.";
+    });
+  }
+
+  function renderFocus() {
+    var box = $("#focus");
+    var h = "";
+    Object.keys(FOCUS_LABELS).forEach(function (fk) {
+      h += "<div class='row' style='margin-bottom:6px'>" +
+        "<span class='grow' style='font-size:12.5px'>" + FOCUS_LABELS[fk] + "</span>" +
+        "<input type='number' class='w60' min='0' max='100' step='5' data-focus='" + fk + "' value='" + state.config.focusPoints[fk] + "'>" +
+        "</div>";
+    });
+    box.innerHTML = h;
+    box.querySelectorAll("input").forEach(function (inp) {
+      inp.addEventListener("input", function () {
+        var v = parseFloat(inp.value);
+        if (isFinite(v)) state.config.focusPoints[inp.dataset.focus] = Math.max(0, Math.min(100, v));
+        renderFocusFx(); refreshImpact(); scheduleRun();
+      });
+    });
+    $("#focus-rebalance").onclick = function () {
+      var fp = state.config.focusPoints;
+      var tot = Object.keys(fp).reduce(function (a, k) { return a + fp[k]; }, 0);
+      if (tot <= 0) { Object.keys(fp).forEach(function (k) { fp[k] = 25; }); }
+      else {
+        var acc = 0, keys = Object.keys(fp);
+        keys.forEach(function (k, i) {
+          if (i === keys.length - 1) fp[k] = Math.max(0, 100 - acc);
+          else { fp[k] = Math.round(fp[k] / tot * 100); acc += fp[k]; }
+        });
+      }
+      renderFocus(); refreshImpact(); scheduleRun();
+    };
+    renderFocusFx();
+  }
+
+  function renderFocusFx() {
+    var fp = state.config.focusPoints;
+    var tot = Object.keys(fp).reduce(function (a, k) { return a + fp[k]; }, 0);
+    // The engine enforces a 100-pt budget: raw allocations are rescaled to sum
+    // to 100 before effects apply, so raising every area gives no free uplift.
+    var nfp = sc.normalizeFocusPoints(fp);
+    var norm = tot !== 100;
+    $("#focus-total").innerHTML = "Allocated: <b class='" + (norm ? "sum-bad" : "sum-ok") + "'>" + tot + " / 100</b>" +
+      (norm ? " — <span class='sum-bad'>rescaled to a 100-pt budget before applying (normalized points shown below)</span>" : "");
+    var lines = [];
+    Object.keys(sc.FOCUS_COEFF).forEach(function (fk) {
+      var pts = nfp[fk] - sc.FOCUS_BASELINE;
+      if (Math.abs(pts) < 0.05) return;
+      var fc = sc.FOCUS_COEFF[fk];
+      var fx = [];
+      Object.keys(fc.mean).forEach(function (k) { fx.push(streamName(k) + " mean " + (pts * fc.mean[k] > 0 ? "+" : "") + (pts * fc.mean[k]).toFixed(1) + "%"); });
+      Object.keys(fc.spread).forEach(function (k) { fx.push(streamName(k) + " spread " + (pts * fc.spread[k] > 0 ? "+" : "") + (pts * fc.spread[k]).toFixed(1) + "%"); });
+      lines.push("<b>" + FOCUS_LABELS[fk] + "</b> " + (pts > 0 ? "+" : "") + pts.toFixed(1) + (norm ? " normalized" : "") + " pts vs baseline 25: " + fx.join(", "));
+    });
+    $("#focus-fx").innerHTML = lines.length ? lines.join("<br>") : "All areas at the 25-pt baseline" + (norm ? " after normalization" : "") + " — no shift applied.";
+  }
+
+  function renderEvents() {
+    var t = $("#events-table");
+    var evs = state.config.events;
+    if (!evs.length) {
+      t.innerHTML = "<tr class='noterow'><td>No expansion events in this scenario.</td></tr>";
+      return;
+    }
+    var h = "<tr><th>Event</th><th class='num'>P %</th><th class='num'>Min</th><th class='num'>Likely</th><th class='num'>Max</th><th></th></tr>";
+    evs.forEach(function (ev, j) {
+      var bad = !sc.isValidTriple(ev.min, ev.likely, ev.max);
+      h += "<tr>" +
+        "<td><input type='text' data-j='" + j + "' data-f='name' value='" + esc(ev.name) + "'></td>" +
+        "<td><input type='number' class='w60' min='0' max='100' step='5' data-j='" + j + "' data-f='prob' value='" + Math.round(ev.prob * 100) + "'></td>" +
+        "<td><input type='number' class='w60" + (bad ? " invalid" : "") + "' step='0.5' data-j='" + j + "' data-f='min' value='" + ev.min + "'></td>" +
+        "<td><input type='number' class='w60" + (bad ? " invalid" : "") + "' step='0.5' data-j='" + j + "' data-f='likely' value='" + ev.likely + "'></td>" +
+        "<td><input type='number' class='w60" + (bad ? " invalid" : "") + "' step='0.5' data-j='" + j + "' data-f='max' value='" + ev.max + "'></td>" +
+        "<td><button class='small' data-del='" + j + "'>&times;</button></td></tr>";
+    });
+    t.innerHTML = h;
+    t.querySelectorAll("input").forEach(function (inp) {
+      inp.addEventListener("input", function () {
+        var j = +inp.dataset.j, f = inp.dataset.f;
+        var ev = state.config.events[j];
+        if (f === "name") ev.name = inp.value;
+        else if (f === "prob") { var p = parseFloat(inp.value); if (isFinite(p)) ev.prob = Math.max(0, Math.min(100, p)) / 100; }
+        else {
+          var v = parseFloat(inp.value);
+          // Blank / unparsable min/likely/max is stored as NaN so it is flagged
+          // and blocks results instead of silently reusing the previous value.
+          ev[f] = isFinite(v) ? v : NaN;
+        }
+        flagTriple(t, "j", j, ev);
+        $("#scenario").value = "custom";
+        refreshImpact(); scheduleRun();
+      });
+    });
+    t.querySelectorAll("button[data-del]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        state.config.events.splice(+b.dataset.del, 1);
+        $("#scenario").value = "custom";
+        renderEvents(); refreshImpact(); scheduleRun();
+      });
+    });
+  }
+
+  function renderDepts() {
+    var box = $("#depts");
+    var h = "";
+    DEPTS.forEach(function (d) {
+      var sel = state.deptSel[d.id];
+      h += "<div class='dept'><label style='color:var(--text)'><input type='checkbox' data-dept='" + d.id + "' " + (sel.on ? "checked" : "") + "> <b>" + esc(d.name) + "</b></label>";
+      if (sel.on) {
+        h += "<div style='margin:6px 0 0 24px'><select data-strat='" + d.id + "'>";
+        d.strategies.forEach(function (s, i) {
+          h += "<option value='" + i + "'" + (sel.strat === i ? " selected" : "") + ">" + s.name + "</option>";
+        });
+        h += "<option value='custom'" + (sel.strat === "custom" ? " selected" : "") + ">Custom…</option></select></div>";
+        if (sel.strat === "custom") {
+          var c = sel.custom;
+          h += "<div class='custom-box' data-cbox='" + d.id + "'>" +
+            "<div class='row'><label class='grow'>Strategy name / description<input type='text' data-cf='name' value='" + esc(c.name) + "' placeholder='Describe the strategy'></label></div>" +
+            "<div class='row'>" +
+            "<label>Mean shift %<input type='number' class='w60' step='1' data-cf='meanPct' value='" + c.meanPct + "'></label>" +
+            "<label>Spread change %<input type='number' class='w60' step='1' data-cf='spreadPct' value='" + c.spreadPct + "'></label>" +
+            "<label>One-time cost $M<input type='number' class='w60' step='0.05' data-cf='cost' value='" + c.cost + "'></label>" +
+            "</div><div class='row'>";
+          state.config.streams.forEach(function (s) {
+            h += "<label><input type='checkbox' data-cstream='" + esc(s.key) + "' " + (c.streams[s.key] ? "checked" : "") + "> " + esc(s.name) + "</label>";
+          });
+          h += "</div></div>";
+        } else {
+          var strat = d.strategies[sel.strat];
+          if (strat) h += "<div class='impact'>Impact: " + esc(modText(strat)) + "</div>";
+        }
+      }
+      h += "</div>";
+    });
+    box.innerHTML = h;
+    box.querySelectorAll("input[data-dept]").forEach(function (cb) {
+      cb.addEventListener("change", function () {
+        state.deptSel[cb.dataset.dept].on = cb.checked;
+        renderDepts(); refreshImpact(); scheduleRun();
+      });
+    });
+    box.querySelectorAll("select[data-strat]").forEach(function (s) {
+      s.addEventListener("change", function () {
+        var v = s.value;
+        state.deptSel[s.dataset.strat].strat = (v === "custom") ? "custom" : +v;
+        renderDepts(); refreshImpact(); scheduleRun();
+      });
+    });
+    box.querySelectorAll(".custom-box").forEach(function (cbx) {
+      var id = cbx.dataset.cbox;
+      cbx.querySelectorAll("input[data-cf]").forEach(function (inp) {
+        inp.addEventListener("input", function () {
+          var c = state.deptSel[id].custom, f = inp.dataset.cf;
+          if (f === "name") c.name = inp.value;
+          else { var v = parseFloat(inp.value); if (isFinite(v)) c[f] = v; }
+          refreshImpact(); scheduleRun();
+        });
+      });
+      cbx.querySelectorAll("input[data-cstream]").forEach(function (inp) {
+        inp.addEventListener("change", function () {
+          state.deptSel[id].custom.streams[inp.dataset.cstream] = inp.checked;
+          refreshImpact(); scheduleRun();
+        });
+      });
+    });
+  }
+
+  // ---------- Impact summary + effective streams tables ----------
+  function refreshImpact() {
+    var cfg = currentConfig();
+    var rows = [];
+    // Levers
+    Object.keys(sc.LEVER_WEIGHTS).forEach(function (lk) {
+      var L = cfg.levers[lk];
+      if (Math.abs(L - 1) < 0.005) return;
+      var fx = cfg.streams.map(function (s) {
+        var m = 1 + (L - 1) * sc.leverWeight(lk, s.key);
+        return Math.abs(m - 1) < 0.001 ? null : esc(s.name) + " ×" + m.toFixed(2);
+      }).filter(Boolean).join(", ");
+      rows.push(["Lever", esc(sc.LEVER_WEIGHTS[lk].label) + " = " + L.toFixed(2), fx || "—"]);
+    });
+    // Focus (normalized to the 100-pt budget, exactly as the engine applies it)
+    var nfpImpact = sc.normalizeFocusPoints(cfg.focusPoints);
+    var rawFocusTot = Object.keys(sc.FOCUS_COEFF).reduce(function (a, k) { return a + (isFinite(cfg.focusPoints[k]) ? Math.max(0, cfg.focusPoints[k]) : sc.FOCUS_BASELINE); }, 0);
+    Object.keys(sc.FOCUS_COEFF).forEach(function (fk) {
+      var pts = nfpImpact[fk] - sc.FOCUS_BASELINE;
+      if (Math.abs(pts) < 0.05) return;
+      var fc = sc.FOCUS_COEFF[fk], fx = [];
+      Object.keys(fc.mean).forEach(function (k) { fx.push(streamName(k) + " mean " + (pts * fc.mean[k] > 0 ? "+" : "") + (pts * fc.mean[k]).toFixed(1) + "%"); });
+      Object.keys(fc.spread).forEach(function (k) { fx.push(streamName(k) + " spread " + (pts * fc.spread[k] > 0 ? "+" : "") + (pts * fc.spread[k]).toFixed(1) + "%"); });
+      rows.push(["Focus", FOCUS_LABELS[fk] + " " + (pts > 0 ? "+" : "") + pts.toFixed(1) + (rawFocusTot !== 100 ? " pts (normalized)" : " pts"), esc(fx.join(", "))]);
+    });
+    // Events
+    cfg.events.forEach(function (ev) {
+      rows.push(["Scenario event", esc(ev.name), fmtPct(ev.prob, 0) + " × PERT(" + fmtM(ev.min) + ", " + fmtM(ev.likely) + ", " + fmtM(ev.max) + ") added to total"]);
+    });
+    // Dept strategies
+    cfg.deptMods.forEach(function (m) {
+      rows.push(["Strategy", esc(m.label), esc(modText(m))]);
+    });
+    // Market factor
+    if (cfg.market.enabled) {
+      var sig = cfg.market.weight * cfg.market.vol;
+      rows.push(["Correlation", "Shared market factor", "weight " + cfg.market.weight.toFixed(2) + " × vol " + fmtPct(cfg.market.vol, 0) + " → σ = " + fmtPct(sig, 1) + " common shock on all streams &amp; events (mean-preserving)"]);
+    }
+    var t = $("#impact-table");
+    if (!rows.length) {
+      t.innerHTML = "<tr class='noterow'><td>No active modifiers — baseline plan distributions only.</td></tr>";
+    } else {
+      var h = "<tr><th>Type</th><th>Modifier</th><th>Numeric effect</th></tr>";
+      rows.forEach(function (r) { h += "<tr><td>" + r[0] + "</td><td>" + r[1] + "</td><td>" + r[2] + "</td></tr>"; });
+      t.innerHTML = h;
+    }
+    // Effective streams
+    var eff = sc.effectiveStreams(cfg);
+    var h2 = "<tr><th>Stream</th><th class='num'>Target</th><th class='num'>Eff. min</th><th class='num'>Eff. likely</th><th class='num'>Eff. max</th><th class='num'>Lever &times;</th><th class='num'>Mean shift</th><th class='num'>Spread</th></tr>";
+    eff.forEach(function (e) {
+      h2 += "<tr><td>" + esc(e.name) + "</td><td class='num'>" + fmtM(e.target) + "</td>" +
+        "<td class='num'>" + fmtM(e.min) + "</td><td class='num'>" + fmtM(e.likely) + "</td><td class='num'>" + fmtM(e.max) + "</td>" +
+        "<td class='num'>" + e.leverMult.toFixed(3) + "</td>" +
+        "<td class='num'>" + (e.meanShiftPct >= 0 ? "+" : "") + e.meanShiftPct.toFixed(1) + "%</td>" +
+        "<td class='num'>" + (e.spreadShiftPct >= 0 ? "+" : "") + e.spreadShiftPct.toFixed(1) + "%</td></tr>";
+    });
+    var cost = cfg.deptMods.reduce(function (a, m) { return a + (m.cost || 0); }, 0);
+    if (cost > 0) h2 += "<tr><td colspan='8' style='color:var(--muted)'>One-time strategy costs subtracted from every trial: " + fmtM(cost) + "</td></tr>";
+    $("#eff-table").innerHTML = h2;
+  }
+
+  // ---------- Charts ----------
+  function setupCanvas(c) {
+    var dpr = window.devicePixelRatio || 1;
+    var w = c.clientWidth || 600, h = c.clientHeight || 230;
+    c.width = Math.round(w * dpr); c.height = Math.round(h * dpr);
+    var ctx = c.getContext("2d");
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, w, h);
+    return { ctx: ctx, w: w, h: h };
+  }
+  function niceTicks(lo, hi, n) {
+    if (!(hi > lo)) return [lo];
+    var span = hi - lo, step = Math.pow(10, Math.floor(Math.log10(span / n)));
+    var err = span / n / step;
+    if (err >= 7.5) step *= 10; else if (err >= 3.5) step *= 5; else if (err >= 1.5) step *= 2;
+    var ticks = [], t = Math.ceil(lo / step) * step;
+    for (; t <= hi + 1e-9; t += step) ticks.push(+t.toFixed(10));
+    return ticks;
+  }
+  var css = getComputedStyle(document.documentElement);
+  function cv(name) { return css.getPropertyValue(name).trim(); }
+
+  function drawHist(res) {
+    var s = setupCanvas($("#chart-hist")), ctx = s.ctx;
+    if (!res) return;
+    var mL = 46, mR = 12, mT = 10, mB = 26;
+    var W = s.w - mL - mR, H = s.h - mT - mB;
+    var hist = res.hist, maxC = Math.max.apply(null, hist.counts);
+    var x0 = Math.min(hist.lo, res.target - 1), x1 = Math.max(hist.hi, res.target + 1);
+    function X(x) { return mL + (x - x0) / (x1 - x0) * W; }
+    function Y(c) { return mT + H - (c / maxC) * H; }
+    // axes
+    ctx.strokeStyle = cv("--line"); ctx.fillStyle = cv("--muted"); ctx.font = "11px sans-serif"; ctx.lineWidth = 1;
+    niceTicks(x0, x1, 7).forEach(function (t) {
+      var x = X(t);
+      ctx.beginPath(); ctx.moveTo(x, mT); ctx.lineTo(x, mT + H); ctx.strokeStyle = "rgba(40,50,76,.5)"; ctx.stroke();
+      ctx.textAlign = "center"; ctx.fillText("$" + t + "M", x, s.h - 8);
+    });
+    // y-axis: % of trials per bin
+    var maxPct = maxC / res.trials * 100;
+    niceTicks(0, maxPct, 4).forEach(function (p) {
+      if (p <= 0 || p > maxPct) return;
+      var y = Y(p / 100 * res.trials);
+      ctx.strokeStyle = "rgba(40,50,76,.5)";
+      ctx.beginPath(); ctx.moveTo(mL, y); ctx.lineTo(mL + W, y); ctx.stroke();
+      ctx.fillStyle = cv("--muted"); ctx.textAlign = "right";
+      ctx.fillText(p + "%", mL - 5, y + 4);
+    });
+    // bars
+    ctx.fillStyle = "rgba(79,142,247,.75)";
+    for (var i = 0; i < hist.counts.length; i++) {
+      var bx0 = X(hist.lo + i * hist.binWidth), bx1 = X(hist.lo + (i + 1) * hist.binWidth);
+      var by = Y(hist.counts[i]);
+      ctx.fillRect(bx0 + 0.5, by, Math.max(1, bx1 - bx0 - 1), mT + H - by);
+    }
+    // target line
+    var tx = X(res.target);
+    ctx.strokeStyle = cv("--warn"); ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(tx, mT); ctx.lineTo(tx, mT + H); ctx.stroke();
+    ctx.fillStyle = cv("--warn"); ctx.textAlign = "left";
+    ctx.fillText("Target " + fmtM(res.target), Math.min(tx + 5, s.w - 90), mT + 12);
+  }
+
+  function drawCdf(res) {
+    var s = setupCanvas($("#chart-cdf")), ctx = s.ctx;
+    if (!res) return;
+    var mL = 46, mR = 12, mT = 10, mB = 26;
+    var W = s.w - mL - mR, H = s.h - mT - mB;
+    var allX = res.cdf.map(function (p) { return p.x; });
+    [state.snapshots.A, state.snapshots.B].forEach(function (sn) {
+      if (sn) sn.cdf.forEach(function (p) { allX.push(p.x); });
+    });
+    var x0 = Math.min(Math.min.apply(null, allX), res.target - 1);
+    var x1 = Math.max(Math.max.apply(null, allX), res.target + 1);
+    function X(x) { return mL + (x - x0) / (x1 - x0) * W; }
+    function Y(p) { return mT + H - p * H; }
+    ctx.font = "11px sans-serif"; ctx.lineWidth = 1;
+    [0, 0.25, 0.5, 0.75, 1].forEach(function (p) {
+      ctx.strokeStyle = "rgba(40,50,76,.5)";
+      ctx.beginPath(); ctx.moveTo(mL, Y(p)); ctx.lineTo(mL + W, Y(p)); ctx.stroke();
+      ctx.fillStyle = cv("--muted"); ctx.textAlign = "right";
+      ctx.fillText((p * 100) + "%", mL - 5, Y(p) + 4);
+    });
+    niceTicks(x0, x1, 7).forEach(function (t) {
+      ctx.fillStyle = cv("--muted"); ctx.textAlign = "center";
+      ctx.fillText("$" + t + "M", X(t), s.h - 8);
+    });
+    function line(cdf, color, dash) {
+      ctx.strokeStyle = color; ctx.lineWidth = 2; ctx.setLineDash(dash || []);
+      ctx.beginPath();
+      cdf.forEach(function (p, i) { var x = X(p.x), y = Y(p.p); if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y); });
+      ctx.stroke(); ctx.setLineDash([]);
+    }
+    if (state.snapshots.A) line(state.snapshots.A.cdf, cv("--good"), [5, 4]);
+    if (state.snapshots.B) line(state.snapshots.B.cdf, cv("--accent2"), [5, 4]);
+    line(res.cdf, cv("--accent"));
+    // target line
+    var tx = X(res.target);
+    ctx.strokeStyle = cv("--warn"); ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(tx, mT); ctx.lineTo(tx, mT + H); ctx.stroke();
+    ctx.fillStyle = cv("--warn"); ctx.textAlign = "left";
+    ctx.fillText("Target", Math.min(tx + 5, s.w - 50), mT + 12);
+    var leg = "<span><span class='sw' style='background:var(--accent)'></span>Current</span>";
+    if (state.snapshots.A) leg += "<span><span class='sw' style='background:var(--good)'></span>Snapshot A</span>";
+    if (state.snapshots.B) leg += "<span><span class='sw' style='background:var(--accent2)'></span>Snapshot B</span>";
+    $("#cdf-legend").innerHTML = leg;
+  }
+
+  function drawTornado(res) {
+    var s = setupCanvas($("#chart-tornado")), ctx = s.ctx;
+    if (!res) return;
+    var items = res.sensitivity.slice(0, 10);
+    // Label gutter adapts to canvas width so narrow layouts keep a usable plot.
+    var mL = Math.min(190, Math.max(80, Math.round(s.w * 0.35))), mR = 40, mT = 8, mB = 20;
+    var W = s.w - mL - mR, H = s.h - mT - mB;
+    var rowH = Math.min(26, H / Math.max(1, items.length));
+    var maxC = Math.max(0.01, Math.max.apply(null, items.map(function (i) { return Math.abs(i.corr); })));
+    var xZero = mL + W * 0.5;
+    function X(c) { return xZero + (c / maxC) * (W * 0.48); }
+    ctx.font = "11px sans-serif";
+    ctx.strokeStyle = "rgba(40,50,76,.8)";
+    ctx.beginPath(); ctx.moveTo(xZero, mT); ctx.lineTo(xZero, mT + items.length * rowH); ctx.stroke();
+    items.forEach(function (it, i) {
+      var y = mT + i * rowH + rowH * 0.15, bh = rowH * 0.7;
+      var x = X(it.corr);
+      ctx.fillStyle = it.corr >= 0 ? "rgba(79,142,247,.85)" : "rgba(255,97,97,.85)";
+      ctx.fillRect(Math.min(xZero, x), y, Math.max(1, Math.abs(x - xZero)), bh);
+      ctx.fillStyle = cv("--muted"); ctx.textAlign = "right";
+      var maxChars = Math.max(10, Math.floor((mL - 10) / 6));
+      var nm = it.name.length > maxChars ? it.name.slice(0, maxChars - 1) + "…" : it.name;
+      ctx.fillText(nm, mL - 6, y + bh - 3);
+      ctx.fillStyle = cv("--text"); ctx.textAlign = it.corr >= 0 ? "left" : "right";
+      ctx.fillText(it.corr.toFixed(2), it.corr >= 0 ? x + 4 : x - 4, y + bh - 3);
+    });
+    ctx.fillStyle = cv("--muted"); ctx.textAlign = "center";
+    ctx.fillText("correlation with total", xZero, s.h - 5);
+  }
+
+  // ---------- Results ----------
+  function renderResults(res) {
+    $("#ptarget-label").innerHTML = "P( ≥ " + fmtM(res.target) + " )";
+    var p = res.pTarget;
+    var el = $("#s-ptarget");
+    el.textContent = fmtPct(p, 1);
+    el.style.color = p >= 0.7 ? cv("--good") : (p >= 0.4 ? cv("--warn") : cv("--bad"));
+    $("#s-trialsinfo").textContent = res.trials.toLocaleString() + " trials";
+    $("#s-mean").textContent = fmtM(res.mean);
+    $("#s-p10").textContent = fmtM(res.p10);
+    $("#s-p50").textContent = fmtM(res.p50);
+    $("#s-p90").textContent = fmtM(res.p90);
+    $("#seed-used").textContent = "Last run: seed " + res.usedSeed + ", " + res.trials.toLocaleString() + " trials" + (res.costTotal ? ", strategy costs " + fmtM(res.costTotal) + " deducted per trial" : "");
+    drawHist(res); drawCdf(res); drawTornado(res);
+  }
+
+  function renderAB() {
+    var t = $("#ab-table");
+    var A = state.snapshots.A, B = state.snapshots.B, C = state.lastResult;
+    if (!A && !B) { t.innerHTML = "<tr class='noterow'><td>No snapshots saved. Configure a scenario, run, then save as A; change settings and save as B to compare.</td></tr>"; return; }
+    function col(sn, f) { return sn ? f(sn) : "–"; }
+    // Every column (incl. "Current") reads only values captured at run time, so
+    // stale stats are never mixed with the live, possibly-edited config.
+    var rows = [
+      ["P(≥ target)", function (s) { return fmtPct(s.pTarget, 1); }],
+      ["Mean", function (s) { return fmtM(s.mean); }],
+      ["P10", function (s) { return fmtM(s.p10); }],
+      ["P50", function (s) { return fmtM(s.p50); }],
+      ["P90", function (s) { return fmtM(s.p90); }],
+      ["Trials / seed", function (s) { return s.trials.toLocaleString() + " / " + s.usedSeed; }],
+      ["Active modifiers", function (s) { return s.modCount + ""; }],
+      ["Settings at run", function (s) { return "<span style='font-size:11px'>" + esc(s.settings || "–") + "</span>"; }]
+    ];
+    var h = "<tr><th>Metric</th><th>Snapshot A</th><th>Snapshot B</th><th>Current (last run)</th><th>B − A</th></tr>";
+    rows.forEach(function (r, i) {
+      var delta = "–";
+      if (A && B && i < 5) {
+        var keys = ["pTarget", "mean", "p10", "p50", "p90"];
+        var d = B[keys[i]] - A[keys[i]];
+        var txt = i === 0 ? (d * 100).toFixed(1) + " pp" : d.toFixed(1) + "M";
+        delta = "<span class='" + (d >= 0 ? "delta-pos" : "delta-neg") + "'>" + (d >= 0 ? "+" : "") + txt + "</span>";
+      }
+      h += "<tr><td>" + r[0] + "</td><td>" + col(A, r[1]) + "</td><td>" + col(B, r[1]) + "</td><td>" + col(C, r[1]) + "</td><td>" + delta + "</td></tr>";
+    });
+    t.innerHTML = h;
+  }
+
+  // ---------- Run ----------
+  var runTimer = null;
+  function scheduleRun() {
+    if (!$("#autorun").checked) return;
+    clearTimeout(runTimer);
+    runTimer = setTimeout(runSim, 300);
+  }
+  // One-line summary of the config a run used — stored on the result and on
+  // snapshots so the A/B table can say what each column actually represents.
+  function summarizeConfig(cfg) {
+    var parts = [];
+    var lv = Object.keys(sc.LEVER_WEIGHTS).filter(function (k) { return Math.abs((cfg.levers[k] != null ? cfg.levers[k] : 1) - 1) >= 0.005; })
+      .map(function (k) { return k + " " + cfg.levers[k].toFixed(2); });
+    parts.push(lv.length ? "levers: " + lv.join(", ") : "levers neutral");
+    var nfp = sc.normalizeFocusPoints(cfg.focusPoints);
+    parts.push("focus " + Object.keys(sc.FOCUS_COEFF).map(function (k) { return Math.round(nfp[k]); }).join("/"));
+    parts.push(cfg.events.length + " event" + (cfg.events.length === 1 ? "" : "s"));
+    parts.push(cfg.deptMods.length + (cfg.deptMods.length === 1 ? " strategy" : " strategies"));
+    parts.push(cfg.market.enabled ? "market w" + cfg.market.weight.toFixed(2) + "/vol" + Math.round(cfg.market.vol * 100) + "%" : "market off");
+    if (Math.abs(cfg.target - 37.4) > 1e-9) parts.push("target " + fmtM(cfg.target));
+    if (cfg.streams.length !== 4) parts.push(cfg.streams.length + " streams");
+    return parts.join("; ");
+  }
+
+  function isIntegerSeed(s) { return /^[+-]?\d+$/.test(s); }
+
+  // Blocks results while the config is invalid: visible message, dashed stats,
+  // cleared charts. Nothing silent — the engine would throw on this config too.
+  function showBlocked(msgs) {
+    $("#config-error").style.display = "";
+    $("#config-error-list").innerHTML = msgs.map(function (m) { return "&bull; " + esc(m); }).join("<br>");
+    ["#s-ptarget", "#s-mean", "#s-p10", "#s-p50", "#s-p90"].forEach(function (id) {
+      var el = $(id); el.textContent = "–"; el.style.color = "";
+    });
+    $("#s-trialsinfo").textContent = "results blocked — invalid inputs";
+    $("#seed-used").textContent = "Run blocked: fix the inputs flagged above/in red.";
+    state.lastResult = null;
+    setupCanvas($("#chart-hist")); setupCanvas($("#chart-cdf")); setupCanvas($("#chart-tornado"));
+    $("#cdf-legend").innerHTML = "";
+    renderAB();
+  }
+
+  function runSim() {
+    var cfg = currentConfig();
+    var trials = Math.max(1000, Math.min(50000, parseInt($("#trials").value, 10) || 10000));
+    $("#trials").value = trials;
+    var seedStr = $("#seed").value.trim();
+    var seedBad = seedStr !== "" && !isIntegerSeed(seedStr);
+    $("#seed").classList.toggle("invalid", seedBad);
+    var msgs = sc.configErrors(cfg).map(function (e) { return e.message; });
+    if (seedBad) msgs.push("Seed “" + seedStr + "” is not a whole number — enter an integer or leave blank for a random seed.");
+    if (msgs.length) { showBlocked(msgs); return; }
+    $("#config-error").style.display = "none";
+    var res = sc.runSimulation(cfg, trials, seedStr === "" ? null : seedStr);
+    res.settings = summarizeConfig(cfg);
+    res.modCount = cfg.deptMods.length + cfg.events.length;
+    state.lastResult = res;
+    renderResults(res);
+    renderAB();
+  }
+
+  function snapshot() {
+    var r = state.lastResult;
+    if (!r) return null;
+    return {
+      pTarget: r.pTarget, mean: r.mean, p10: r.p10, p50: r.p50, p90: r.p90,
+      trials: r.trials, usedSeed: r.usedSeed, cdf: r.cdf,
+      modCount: r.modCount, settings: r.settings
+    };
+  }
+
+  // ---------- Wiring ----------
+  $("#run").addEventListener("click", runSim);
+  $("#trials").addEventListener("change", scheduleRun);
+  $("#seed").addEventListener("change", scheduleRun);
+  $("#seed").addEventListener("input", function () {
+    var v = $("#seed").value.trim();
+    $("#seed").classList.toggle("invalid", v !== "" && !isIntegerSeed(v));
+  });
+  $("#target").addEventListener("input", function () {
+    var v = parseFloat($("#target").value);
+    if (isFinite(v)) state.config.target = v;
+    renderStreamSum(); scheduleRun();
+  });
+  $("#mkt-on").addEventListener("change", function () {
+    state.config.market.enabled = $("#mkt-on").checked;
+    refreshImpact(); scheduleRun();
+  });
+  $("#mkt-w").addEventListener("input", function () {
+    state.config.market.weight = parseFloat($("#mkt-w").value);
+    $("#mkt-w-val").textContent = state.config.market.weight.toFixed(2);
+    refreshImpact(); scheduleRun();
+  });
+  $("#mkt-vol").addEventListener("input", function () {
+    var v = parseFloat($("#mkt-vol").value);
+    if (isFinite(v)) state.config.market.vol = Math.max(0, v) / 100;
+    refreshImpact(); scheduleRun();
+  });
+  $("#add-stream").addEventListener("click", function () {
+    state.customStreamSeq++;
+    state.config.streams.push({ key: "s" + state.customStreamSeq, name: "New stream " + state.customStreamSeq, target: 1.0, min: 0.5, likely: 1.0, max: 1.5 });
+    renderStreams(); renderDepts(); renderLeverMapTable(); refreshImpact(); scheduleRun();
+  });
+  $("#scenario").addEventListener("change", function () {
+    var v = $("#scenario").value;
+    if (v !== "custom") state.config.events = JSON.parse(JSON.stringify(SCENARIOS[v]));
+    renderEvents(); refreshImpact(); scheduleRun();
+  });
+  $("#add-event").addEventListener("click", function () {
+    state.config.events.push({ name: "New upside event", prob: 0.25, min: 0.5, likely: 1.0, max: 2.0 });
+    $("#scenario").value = "custom";
+    renderEvents(); refreshImpact(); scheduleRun();
+  });
+  $("#save-a").addEventListener("click", function () { state.snapshots.A = snapshot(); renderAB(); if (state.lastResult) drawCdf(state.lastResult); });
+  $("#save-b").addEventListener("click", function () { state.snapshots.B = snapshot(); renderAB(); if (state.lastResult) drawCdf(state.lastResult); });
+  $("#clear-ab").addEventListener("click", function () { state.snapshots = { A: null, B: null }; renderAB(); if (state.lastResult) drawCdf(state.lastResult); });
+  window.addEventListener("resize", function () {
+    if (state.lastResult) { drawHist(state.lastResult); drawCdf(state.lastResult); drawTornado(state.lastResult); }
+  });
+
+  // ---------- Init ----------
+  renderLeverMapTable();
+  renderStreams();
+  renderLevers();
+  renderFocus();
+  renderEvents();
+  renderDepts();
+  refreshImpact();
+  renderAB();
+  runSim();
+})();
+</script>
+</body>
+</html>

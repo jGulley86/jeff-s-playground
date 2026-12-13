@@ -8,3 +8,4 @@
 - 2026-12-13: Verifier PASS (04-verify/04-verifier_report_v1.md). Critic: 3 BLOCKING + 8 OPTIONAL (03-review/03-critic_review_v1.md).
 - 2026-12-13: Dispatched builder v2 — fix 3 blocking + optionals 1,2,4,5,6,7. Status: IN PROGRESS. Push to remote still denied by session permissions; commits local.
 - 2026-12-13: Builder v2 DONE (02-build/*_v2.*): 3 blocking + 8 optional fixed; claims 47/47 node, 38/38 browser, reference run bit-identical. Dispatched verifier regression check. Status: IN PROGRESS.
+- 2026-12-13: Verifier v2 PASS (04-verify/04-verifier_report_v2.md). Merged approved app to 05-final/05-final_simulator_v1.html + readme. Status: DONE pending artifact publish + remote push (push denied by session permissions throughout).
