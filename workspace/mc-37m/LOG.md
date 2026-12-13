@@ -5,3 +5,5 @@
 - 2026-12-13: Dispatched builder → 02-build/02-builder_simulator_v1.html. Status: IN PROGRESS.
 - 2026-12-13: Builder DONE → 02-build/02-builder_simulator_v1.html, _decisions_v1.md, _smoketest_v1.js. Claims 24/24 node + 18/18 browser checks.
 - 2026-12-13: Dispatched critic (spec/logic review) and verifier (reproduce math + Playwright behavior) in parallel. Status: IN PROGRESS.
+- 2026-12-13: Verifier PASS (04-verify/04-verifier_report_v1.md). Critic: 3 BLOCKING + 8 OPTIONAL (03-review/03-critic_review_v1.md).
+- 2026-12-13: Dispatched builder v2 — fix 3 blocking + optionals 1,2,4,5,6,7. Status: IN PROGRESS. Push to remote still denied by session permissions; commits local.
