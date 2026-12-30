@@ -1,0 +1,4019 @@
+<!doctype html>
+<!--
+  Standalone copy made by build_standalone.py. Do not edit; regenerate.
+  Snapshot date: 2026-12-30
+  site/index.html sha256 e27dd29ed602ae52a3e1634bc9a2cbbfdfdcbc8aa776b422b762196d9d0c891a
+  site/app.css sha256 4a960fb6c7b368e7b9f3b7391ac7a5716523397221739c4c3eb881a08c23d8f3
+  site/app.js sha256 35a567ab632629b181cdef671ab7d59b932072da99abeb16de08effa69b981ac
+  data/latest.json sha256 9ebd68c98c798df49494fd1a43cacf199f6c40cba78a37e981852462d6a952f7
+  data/focus/latest.json sha256 190f25dad910022eeffddd4656ce72ced8035e6d609fe973912f9716b7d8e21e
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>2027 Ops Scoreboard</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-4/COKe8rniKKm/pEW502u+ta/hFIAiqGMgAcXLzPCcY=' 'sha256-NaVnq2MmKbGBze9nGrfVm5MgctqZq+sW3gjv+mm5gaw='; style-src 'sha256-SpYPtsezaOe587c5GselcWUjOXIhc5xMPriBoIwj2PM='; base-uri 'none'; form-action 'none'">
+  <style>/* 2027 Ops Scoreboard. Phone first (390px), scales to desktop. Light and dark.
+   No external fonts, images or imports. */
+
+:root {
+  --bg: #f4f5f7;
+  --surface: #ffffff;
+  --surface-2: #f0f2f5;
+  --text: #14171c;
+  --muted: #55606d;
+  --border: #d5dae1;
+  --link: #1f4fbf;
+
+  --green: #16703c;   --green-bg: #e0f3e7;
+  --yellow: #8a4e00;  --yellow-bg: #fdefc8;
+  --red: #b0221b;     --red-bg: #fde3e0;
+  --nodata: #55606d;  --nodata-bg: #e9ecf0;
+  --notset: #3b4a9e;  --notset-bg: #e4e8fb;
+  --ungraded: #6a3f9c; --ungraded-bg: #efe5fa;
+
+  --fact: #0b5c66;    --fact-bg: #dff1f3;
+  --judgment: #7a4a00; --judgment-bg: #f8ecd6;
+
+  --radius: 10px;
+  --gap: 12px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e1115;
+    --surface: #171b21;
+    --surface-2: #1f242c;
+    --text: #e7eaee;
+    --muted: #9ba6b3;
+    --border: #2b323c;
+    --link: #8fb0ff;
+
+    --green: #58c98f;   --green-bg: #12301f;
+    --yellow: #f0b84a;  --yellow-bg: #38290a;
+    --red: #ff8a80;     --red-bg: #3d1614;
+    --nodata: #9ba6b3;  --nodata-bg: #242a33;
+    --notset: #a3b1ff;  --notset-bg: #1d2447;
+    --ungraded: #caa8ff; --ungraded-bg: #2b1d42;
+
+    --fact: #7fd3dd;    --fact-bg: #0f2c30;
+    --judgment: #f0c27a; --judgment-bg: #33260e;
+  }
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  overflow-wrap: anywhere;
+}
+
+h1, h2, h3, h4, p { margin: 0; }
+h1 { font-size: 1.15rem; line-height: 1.25; }
+h2 { font-size: 1.05rem; margin: 22px 0 8px; }
+h3 { font-size: 1rem; }
+h4 { font-size: 0.86rem; margin: 12px 0 4px; }
+a { color: var(--link); }
+.muted { color: var(--muted); }
+.small { font-size: 0.82rem; }
+
+.top {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 10px 12px 0;
+}
+.top-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; }
+.top nav {
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  margin: 8px -12px 0;
+  padding: 0 8px;
+  scrollbar-width: none;
+}
+.top nav::-webkit-scrollbar { display: none; }
+.top nav a {
+  flex: 0 0 auto;
+  padding: 8px 8px 9px;
+  font-size: 0.86rem;
+  text-decoration: none;
+  color: var(--muted);
+  border-bottom: 2px solid transparent;
+}
+.top nav a:hover, .top nav a:focus-visible { color: var(--text); border-bottom-color: var(--link); }
+
+main, .foot { max-width: 1200px; margin: 0 auto; padding: 0 12px; }
+.foot { padding-top: 20px; padding-bottom: 32px; font-size: 0.8rem; }
+.foot p + p { margin-top: 4px; }
+
+section { scroll-margin-top: 8px; }
+
+/* ---- banner and counts --------------------------------------------------- */
+.banner {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--nodata);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.banner.error { border-left-color: var(--red); }
+.banner strong { display: block; }
+/* Old snapshot: a loud banner, and every status chip and tile colour is muted (see below). */
+.banner.stale { border: 2px solid var(--red); border-left-width: 8px; background: var(--red-bg); color: var(--text); font-size: 1rem; }
+.banner.stale strong { font-size: 1.1rem; color: var(--red); }
+
+.counts { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+
+/* ---- status chip: shape + word + colour ----------------------------------- */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 8px 2px 6px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.5;
+  white-space: nowrap;
+  background: var(--nodata-bg);
+  color: var(--nodata);
+  border: 1px solid transparent;
+}
+.chip .n { font-variant-numeric: tabular-nums; }
+.chip.plain { font-weight: 500; }
+.chip[data-status="green"] { background: var(--green-bg); color: var(--green); }
+.chip[data-status="yellow"] { background: var(--yellow-bg); color: var(--yellow); }
+.chip[data-status="red"] { background: var(--red-bg); color: var(--red); }
+.chip[data-status="no_data"] { background: var(--nodata-bg); color: var(--nodata); border: 1px dashed var(--nodata); }
+.chip[data-status="target_not_set"] { background: var(--notset-bg); color: var(--notset); }
+.chip[data-status="not_graded"] { background: var(--ungraded-bg); color: var(--ungraded); }
+
+.ico { width: 10px; height: 10px; flex: 0 0 10px; display: inline-block; background: currentColor; }
+.ico[data-status="green"] { border-radius: 50%; }                                   /* filled circle */
+.ico[data-status="yellow"] { clip-path: polygon(50% 0, 100% 100%, 0 100%); }        /* triangle */
+.ico[data-status="red"] { border-radius: 1px; }                                     /* square */
+.ico[data-status="no_data"] { background: none; border: 2px solid currentColor; border-radius: 50%; }   /* ring */
+.ico[data-status="target_not_set"] { background: none; border: 2px solid currentColor; transform: rotate(45deg) scale(0.82); } /* diamond outline */
+.ico[data-status="not_graded"] { border-radius: 50%; background: linear-gradient(90deg, currentColor 50%, transparent 50%); border: 2px solid currentColor; } /* half circle */
+
+/* Snapshot older than the limit: statuses describe a past day, so they lose their colour. */
+html[data-stale="true"] .chip[data-status] { background: var(--nodata-bg); color: var(--nodata); border: 1px dashed var(--nodata); opacity: 0.6; text-decoration: line-through; }
+html[data-stale="true"] .tile { border-top-color: var(--nodata); border-top-style: dashed; }
+html[data-stale="true"] .bar > .fill { background: var(--nodata); }
+html[data-stale="true"] .trend[data-good] { color: var(--muted); }
+
+/* ---- cards --------------------------------------------------------------- */
+.tiles { display: grid; grid-template-columns: 1fr; gap: var(--gap); }
+@media (min-width: 640px) { .tiles { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 1000px) { .tiles { grid-template-columns: 1fr 1fr 1fr; } }
+
+/* spacing helper */
+.mt { margin-top: 12px; }
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px;
+  min-width: 0;
+}
+.tile { border-top: 4px solid var(--nodata); }
+.tile[data-status="green"] { border-top-color: var(--green); }
+.tile[data-status="yellow"] { border-top-color: var(--yellow); }
+.tile[data-status="red"] { border-top-color: var(--red); }
+.tile[data-status="no_data"] { border-top-style: dashed; }
+.tile[data-status="target_not_set"] { border-top-color: var(--notset); }
+.tile[data-status="not_graded"] { border-top-color: var(--ungraded); }
+
+.tile-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 8px; }
+.tile-head .who { font-size: 0.82rem; color: var(--muted); width: 100%; }
+
+.metric { padding: 10px 0 2px; border-top: 1px solid var(--border); margin-top: 10px; }
+.metric-name { font-size: 0.86rem; color: var(--muted); }
+.metric-main { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin-top: 2px; }
+.value { font-size: 1.5rem; font-weight: 700; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.value.none { font-size: 1.15rem; font-weight: 600; color: var(--muted); }
+.metric-meta { display: flex; flex-wrap: wrap; gap: 2px 12px; margin-top: 4px; font-size: 0.84rem; }
+.metric-meta .k { color: var(--muted); }
+.trend[data-good="true"] { color: var(--green); }
+.trend[data-good="false"] { color: var(--red); }
+.reason { margin-top: 4px; font-size: 0.82rem; color: var(--muted); }
+.target-unset { margin-top: 6px; padding: 6px 8px; font-size: 0.86rem; border-left: 4px solid var(--notset); background: var(--notset-bg); border-radius: 4px; }
+.target-unset strong { color: var(--notset); }
+.pill.warn { border-style: dashed; border-color: var(--yellow); color: var(--yellow); background: var(--yellow-bg); }
+
+details { margin-top: 8px; }
+summary {
+  cursor: pointer;
+  font-size: 0.84rem;
+  color: var(--link);
+  padding: 6px 0;
+  min-height: 32px;
+}
+details.drill > summary { font-weight: 600; }
+details .inner { padding: 2px 0 4px; }
+.kv { display: grid; grid-template-columns: minmax(84px, 30%) 1fr; gap: 2px 10px; font-size: 0.82rem; margin: 0; }
+.kv dt { color: var(--muted); }
+.kv dd { margin: 0; }
+.rows { list-style: none; margin: 4px 0 0; padding: 0; font-size: 0.82rem; }
+.rows li { padding: 5px 0; border-top: 1px dashed var(--border); }
+
+/* supporting signals inside a tile are a little denser */
+.drill .metric { margin-top: 6px; padding-top: 8px; }
+.drill .value { font-size: 1.15rem; }
+.drill .value.none { font-size: 0.98rem; }
+
+/* ---- company strip -------------------------------------------------------- */
+.strip { display: grid; grid-template-columns: 1fr; gap: var(--gap); }
+@media (min-width: 640px) { .strip { grid-template-columns: 1fr 1fr; } }
+.strip .metric { border-top: 0; margin-top: 0; padding-top: 0; }
+.bar { position: relative; height: 10px; margin-top: 8px; border-radius: 5px; background: var(--surface-2); border: 1px solid var(--border); }
+.bar > .fill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 5px 0 0 5px; background: var(--nodata); }
+.bar > .fill[data-status="green"] { background: var(--green); }
+.bar > .fill[data-status="yellow"] { background: var(--yellow); }
+.bar > .fill[data-status="red"] { background: var(--red); }
+.bar > .fill[data-status="not_graded"] { background: var(--ungraded); }
+.bar > .mark { position: absolute; top: -4px; bottom: -4px; width: 2px; background: var(--text); }
+.bar-cap { font-size: 0.78rem; color: var(--muted); margin-top: 3px; }
+
+/* ---- off plan ------------------------------------------------------------- */
+.list { display: grid; gap: 8px; }
+.item-head { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+.item-title { font-weight: 600; flex: 1 1 200px; }
+.empty { font-weight: 600; }
+
+/* ---- focus ---------------------------------------------------------------- */
+.focus-section h3 { margin: 14px 0 6px; }
+.focus-item .tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
+.pill {
+  display: inline-block;
+  padding: 1px 7px;
+  border-radius: 4px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  background: var(--surface-2);
+  color: var(--muted);
+  border: 1px solid var(--border);
+  white-space: nowrap;
+}
+.pill.nodata { border-style: dashed; }
+.part { margin-top: 8px; font-size: 0.9rem; }
+.part .label { display: block; font-size: 0.74rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); }
+.sentence { display: block; margin-top: 2px; }
+.tag {
+  display: inline-block;
+  min-width: 2.2em;
+  margin-right: 6px;
+  padding: 0 5px;
+  border-radius: 3px;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  vertical-align: 1px;
+}
+.tag.FACT { background: var(--fact-bg); color: var(--fact); }
+.tag.JUDGMENT { background: var(--judgment-bg); color: var(--judgment); }
+
+/* The short note, as written to the .md file. 16 px type; sized to fit one phone screen. */
+.note-card { padding: 10px 12px; }
+/* These sizes are mirrored in focus_rules.yaml (markdown.fit.panel): focus.py uses them to
+   estimate how tall the note is here. Change one, change the other, and re-run
+   validation/run_ui_check_v2.sh, which measures both. */
+.note { font-size: 16px; line-height: 20px; }
+.note p { margin: 6px 0 0; }
+.note h4 { font-size: 16px; line-height: 20px; margin: 10px 0 0; padding-top: 6px; border-top: 1px solid var(--border); }
+.note ul, .note ol { margin: 4px 0 0; padding-left: 22px; }
+.focus-full-h { margin: 16px 0 6px; }
+
+/* ---- data quality --------------------------------------------------------- */
+.dq-grid { display: grid; grid-template-columns: 1fr; gap: var(--gap); }
+@media (min-width: 820px) { .dq-grid { grid-template-columns: 1fr 1fr; } .dq-grid .wide { grid-column: 1 / -1; } }
+.source-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 2px 8px; padding: 7px 0; border-top: 1px dashed var(--border); font-size: 0.84rem; }
+.source-row:first-of-type { border-top: 0; }
+.source-row .name { flex: 1 1 180px; min-width: 0; }
+.cov-row { margin-top: 8px; font-size: 0.84rem; }
+.cov-row .bar { margin-top: 3px; height: 8px; }
+.lastknown { border: 2px dashed var(--nodata); background: var(--surface-2); }
+.lastknown h3 { text-transform: none; }
+.lastknown ul { margin: 6px 0 0; padding-left: 18px; font-size: 0.86rem; }
+.lastknown li { margin-top: 4px; }
+</style>
+</head>
+<body>
+  <header class="top">
+    <div class="top-row">
+      <h1>2027 Ops Scoreboard</h1>
+      <p id="asof" class="muted">Loading</p>
+    </div>
+    <nav aria-label="Sections">
+      <a href="#teams">Teams</a>
+      <a href="#company">Company goal</a>
+      <a href="#offplan">Off plan</a>
+      <a href="#focus">Focus</a>
+      <a href="#quality">Data quality</a>
+    </nav>
+  </header>
+
+  <main id="app">
+    <div id="banner" role="status" aria-live="polite"></div>
+    <div id="counts" class="counts" aria-label="Metrics by status"></div>
+
+    <section id="teams" aria-labelledby="teams-h">
+      <h2 id="teams-h">Teams</h2>
+      <div id="tiles" class="tiles"></div>
+    </section>
+
+    <section id="company" aria-labelledby="company-h">
+      <h2 id="company-h">Company goal</h2>
+      <div id="company-strip"></div>
+    </section>
+
+    <section id="offplan" aria-labelledby="offplan-h">
+      <h2 id="offplan-h">Off plan</h2>
+      <div id="offplan-list"></div>
+    </section>
+
+    <section id="focus" aria-labelledby="focus-h">
+      <h2 id="focus-h">Today's focus</h2>
+      <div id="focus-note"></div>
+    </section>
+
+    <section id="quality" aria-labelledby="quality-h">
+      <h2 id="quality-h">Data quality</h2>
+      <div id="quality-panel"></div>
+    </section>
+  </main>
+
+  <footer class="foot muted">
+    <p>Status is shown as a shape and a word as well as a colour. Thresholds marked "proposed" are not agreed.
+      A metric with no data is never shown as zero.</p>
+    <p id="foot-source"></p>
+  </footer>
+
+  <noscript><p class="banner">This page needs JavaScript to read the snapshot file.</p></noscript>
+  <script type="application/json" data-inline-for="../data/latest.json">{
+  "data_quality": {
+    "crm_field_coverage": {
+      "expansion": {
+        "as_of": null,
+        "coverage": null,
+        "derivation": null,
+        "display": "no data",
+        "gap_reason": "no query result at data/raw/2026-12-30/dq_crm_expansion_completeness.json",
+        "metric_id": "dq_crm_expansion_completeness",
+        "name": "Expansion-deal data completeness",
+        "source": "RAW.SUPABASE_CRM.OPPORTUNITIES + RAW.SUPABASE_CRM.OPPORTUNITY_LINES",
+        "source_freshness": null,
+        "stale": false,
+        "tested": false,
+        "value": null
+      },
+      "late_stage": {
+        "as_of": null,
+        "coverage": null,
+        "derivation": null,
+        "display": "no data",
+        "gap_reason": "no query result at data/raw/2026-12-30/dq_crm_late_stage_completeness.json",
+        "metric_id": "dq_crm_late_stage_completeness",
+        "name": "Late-stage deal data completeness",
+        "source": "RAW.SUPABASE_CRM.OPPORTUNITIES + RAW.SUPABASE_CRM.OPPORTUNITY_LINES",
+        "source_freshness": null,
+        "stale": false,
+        "tested": false,
+        "value": null
+      }
+    },
+    "lead_time_coverage": {
+      "as_of": null,
+      "coverage": null,
+      "derivation": null,
+      "display": "no data",
+      "gap_reason": "no query result at data/raw/2026-12-30/sc_lead_time_coverage.json",
+      "metric_id": "sc_lead_time_coverage",
+      "name": "Supplier lead-time coverage",
+      "source": "RAW.SUPABASE_PURCHASING.AVL",
+      "source_freshness": null,
+      "stale": false,
+      "tested": false,
+      "value": null
+    },
+    "no_data_metrics": [
+      {
+        "code": "table_empty",
+        "metric_id": "ops_on_time_deployments",
+        "name": "Deployments delivered on or before contracted date",
+        "owner": "Jeff",
+        "reason": "manual/deployments.csv has no usable rows on or before 2026-12-30",
+        "source": "manual entry (manual/deployments.csv)",
+        "tier": "headline"
+      },
+      {
+        "code": "table_empty",
+        "metric_id": "ops_delivered_paid_revenue",
+        "name": "Delivered-and-paid revenue",
+        "owner": "Jeff",
+        "reason": "manual/deployments.csv has no usable rows on or before 2026-12-30",
+        "source": "manual entry (manual/deployments.csv)",
+        "tier": "headline"
+      },
+      {
+        "code": "table_empty",
+        "metric_id": "sd_would_recommend_share",
+        "name": "Site leads who would recommend Slip to another site",
+        "owner": "Rasheen",
+        "reason": "manual/would_recommend_responses.csv has no usable rows on or before 2026-12-30",
+        "source": "manual entry (manual/would_recommend_responses.csv)",
+        "tier": "headline"
+      },
+      {
+        "code": "raw_missing",
+        "metric_id": "sd_fleet_availability",
+        "name": "Fleet availability (floor)",
+        "owner": "Rasheen",
+        "reason": "no query result at data/raw/2026-12-30/sd_fleet_availability.json",
+        "source": "Slip-OS metrics catalog (find_metric), via Slip Lens",
+        "tier": "headline"
+      },
+      {
+        "code": "table_empty",
+        "metric_id": "prod_robots_ready_early",
+        "name": "Robots ready to ship ahead of committed ship date",
+        "owner": "Drew",
+        "reason": "manual/robots_ready_early.csv has no usable rows on or before 2026-12-30",
+        "source": "manual entry (manual/robots_ready_early.csv)",
+        "tier": "headline"
+      },
+      {
+        "code": "table_empty",
+        "metric_id": "qual_expansion_lost_to_quality",
+        "name": "Product-caused \"no\" not root-caused within 30 days",
+        "owner": "Marques",
+        "reason": "manual/site_no_log.csv has no usable rows on or before 2026-12-30",
+        "source": "manual entry (manual/site_no_log.csv)",
+        "tier": "headline"
+      },
+      {
+        "code": "table_empty",
+        "metric_id": "qual_carrier_mod_gates_off_schedule",
+        "name": "Carrier modification gates off schedule",
+        "owner": "Marques",
+        "reason": "manual/carrier_mod_gates.csv has no usable rows on or before 2026-12-30",
+        "source": "manual entry (manual/carrier_mod_gates.csv)",
+        "tier": "headline"
+      },
+      {
+        "code": "table_empty",
+        "metric_id": "sc_deployments_late_parts",
+        "name": "Deployments late because of parts",
+        "owner": null,
+        "reason": "manual/deployments.csv has no usable rows on or before 2026-12-30",
+        "source": "manual entry (manual/deployments.csv)",
+        "tier": "headline"
+      },
+      {
+        "code": "table_empty",
+        "metric_id": "sc_inventory_days_on_hand",
+        "name": "Inventory days on hand",
+        "owner": null,
+        "reason": "manual/inventory_health.csv has no usable rows on or before 2026-12-30",
+        "source": "manual entry (manual/inventory_health.csv)",
+        "tier": "headline"
+      },
+      {
+        "code": "table_empty",
+        "metric_id": "fin_close_days",
+        "name": "Month-end close, business days",
+        "owner": "Gaby, Hannah",
+        "reason": "manual/month_end_close.csv has no usable rows on or before 2026-12-30",
+        "source": "manual entry (manual/month_end_close.csv)",
+        "tier": "headline"
+      },
+      {
+        "code": "table_empty",
+        "metric_id": "fin_commitment_cash_check",
+        "name": "Commitments cash-checked before signing",
+        "owner": "Gaby, Hannah",
+        "reason": "manual/commitment_cash_checks.csv has no usable rows on or before 2026-12-30",
+        "source": "manual entry (manual/commitment_cash_checks.csv)",
+        "tier": "headline"
+      },
+      {
+        "code": "raw_missing",
+        "metric_id": "co_carr_total",
+        "name": "CARR signed (total)",
+        "owner": null,
+        "reason": "no query result at data/raw/2026-12-30/co_carr_total.json",
+        "source": "RAW.SUPABASE_CRM.OPPORTUNITIES",
+        "tier": "company_goal"
+      },
+      {
+        "code": "raw_missing",
+        "metric_id": "co_expansion_share",
+        "name": "Expansion share of new CARR",
+        "owner": null,
+        "reason": "no query result at data/raw/2026-12-30/co_expansion_share.json",
+        "source": "RAW.SUPABASE_CRM.OPPORTUNITIES",
+        "tier": "company_goal"
+      },
+      {
+        "code": "raw_missing",
+        "metric_id": "co_carr_new_2027",
+        "name": "New CARR signed in 2027",
+        "owner": null,
+        "reason": "no query result at data/raw/2026-12-30/co_carr_new_2027.json",
+        "source": "RAW.SUPABASE_CRM.OPPORTUNITIES",
+        "tier": "supporting"
+      },
+      {
+        "code": "raw_missing",
+        "metric_id": "co_carr_new_logo_2027",
+        "name": "New-logo CARR signed in 2027",
+        "owner": null,
+        "reason": "no query result at data/raw/2026-12-30/co_carr_new_logo_2027.json",
+        "source": "RAW.SUPABASE_CRM.OPPORTUNITIES",
+        "tier": "supporting"
+      },
+      {
+        "code": "raw_missing",
+        "metric_id": "co_carr_expansion_2027",
+        "name": "Expansion CARR signed in 2027",
+        "owner": null,
+        "reason": "no query result at data/raw/2026-12-30/co_carr_expansion_2027.json",
+        "source": "RAW.SUPABASE_CRM.OPPORTUNITIES",
+        "tier": "supporting"
+      },
+      {
+        "code": "raw_missing",
+        "metric_id": "dq_crm_expansion_completeness",
+        "name": "Expansion-deal data completeness",
+        "owner": null,
+        "reason": "no query result at data/raw/2026-12-30/dq_crm_expansion_completeness.json",
+        "source": "RAW.SUPABASE_CRM.OPPORTUNITIES + RAW.SUPABASE_CRM.OPPORTUNITY_LINES",
+        "tier": "supporting"
+      },
+      {
+        "code": "raw_missing",
+        "metric_id": "dq_crm_late_stage_completeness",
+        "name": "Late-stage deal data completeness",
+        "owner": null,
+        "reason": "no query result at data/raw/2026-12-30/dq_crm_late_stage_completeness.json",
+        "source": "RAW.SUPABASE_CRM.OPPORTUNITIES + RAW.SUPABASE_CRM.OPPORTUNITY_LINES",
+        "tier": "data_quality"
+      },
+      {
+        "code": "table_empty",
+        "metric_id": "sd_site_no_open",
+        "name": "Open \"no\"s from sites",
+        "owner": "Rasheen",
+        "reason": "manual/site_no_log.csv has no usable rows on or before 2026-12-30",
+        "source": "manual entry (manual/site_no_log.csv)",
+        "tier": "supporting"
+      },
+      {
+        "code": "table_empty",
+        "metric_id": "sc_expedite_spend",
+        "name": "Expedite spend by reason (2027 to date)",
+        "owner": null,
+        "reason": "manual/expedite_spend.csv has no usable rows on or before 2026-12-30",
+        "source": "manual entry (manual/expedite_spend.csv)",
+        "tier": "supporting"
+      },
+      {
+        "code": "raw_missing",
+        "metric_id": "sc_expedite_spend_short_lead_est",
+        "name": "Short-lead PO spend, estimate (2027 to date)",
+        "owner": null,
+        "reason": "no query result at data/raw/2026-12-30/sc_expedite_spend_short_lead_est.json",
+        "source": "PO_LINE_DISTRIBUTIONS (schema RAW.SUPABASE_PURCHASING assumed)",
+        "tier": "supporting"
+      },
+      {
+        "code": "raw_missing",
+        "metric_id": "sc_lead_time_coverage",
+        "name": "Supplier lead-time coverage",
+        "owner": null,
+        "reason": "no query result at data/raw/2026-12-30/sc_lead_time_coverage.json",
+        "source": "RAW.SUPABASE_PURCHASING.AVL",
+        "tier": "supporting"
+      },
+      {
+        "code": "raw_missing",
+        "metric_id": "sc_reorder_point_coverage",
+        "name": "Reorder-point coverage",
+        "owner": null,
+        "reason": "no query result at data/raw/2026-12-30/sc_reorder_point_coverage.json",
+        "source": "ITEM_PLANNING_PARAMETERS (schema RAW.SUPABASE_PURCHASING assumed)",
+        "tier": "supporting"
+      },
+      {
+        "code": "table_empty",
+        "metric_id": "sc_inventory_accuracy",
+        "name": "Inventory accuracy",
+        "owner": null,
+        "reason": "manual/inventory_health.csv has no usable rows on or before 2026-12-30",
+        "source": "manual entry (manual/inventory_health.csv)",
+        "tier": "supporting"
+      },
+      {
+        "code": "table_empty",
+        "metric_id": "hc_headcount_over_baseline",
+        "name": "Headcount over start-of-year baseline (excluding field technicians)",
+        "owner": "Jeff",
+        "reason": "manual/headcount.csv has no usable rows on or before 2026-12-30",
+        "source": "manual entry (manual/headcount.csv)",
+        "tier": "supporting"
+      },
+      {
+        "code": "table_empty",
+        "metric_id": "hc_field_technicians",
+        "name": "Field technician headcount",
+        "owner": "Jeff",
+        "reason": "manual/headcount.csv has no usable rows on or before 2026-12-30",
+        "source": "manual entry (manual/headcount.csv)",
+        "tier": "supporting"
+      },
+      {
+        "code": "table_empty",
+        "metric_id": "ops_off_plan_items_open",
+        "name": "Open off-plan items from leaders' plans",
+        "owner": "Jeff",
+        "reason": "manual/off_plan_items.csv has no usable rows on or before 2026-12-30",
+        "source": "manual entry (manual/off_plan_items.csv)",
+        "tier": "supporting"
+      }
+    ],
+    "reorder_point_coverage": {
+      "as_of": null,
+      "coverage": null,
+      "derivation": null,
+      "display": "no data",
+      "gap_reason": "no query result at data/raw/2026-12-30/sc_reorder_point_coverage.json",
+      "metric_id": "sc_reorder_point_coverage",
+      "name": "Reorder-point coverage",
+      "source": "ITEM_PLANNING_PARAMETERS (schema RAW.SUPABASE_PURCHASING assumed)",
+      "source_freshness": null,
+      "stale": false,
+      "tested": false,
+      "value": null
+    },
+    "sources": [
+      {
+        "as_of": null,
+        "freshness_display": "no data",
+        "metrics": [
+          "sc_reorder_point_coverage"
+        ],
+        "source": "ITEM_PLANNING_PARAMETERS (schema RAW.SUPABASE_PURCHASING assumed)",
+        "source_freshness": null,
+        "source_type": "warehouse",
+        "state": "no_data"
+      },
+      {
+        "as_of": null,
+        "freshness_display": "no data",
+        "metrics": [
+          "sc_expedite_spend_short_lead_est"
+        ],
+        "source": "PO_LINE_DISTRIBUTIONS (schema RAW.SUPABASE_PURCHASING assumed)",
+        "source_freshness": null,
+        "source_type": "warehouse",
+        "state": "no_data"
+      },
+      {
+        "as_of": null,
+        "freshness_display": "no data",
+        "metrics": [
+          "co_carr_total",
+          "co_expansion_share",
+          "co_carr_new_2027",
+          "co_carr_new_logo_2027",
+          "co_carr_expansion_2027"
+        ],
+        "source": "RAW.SUPABASE_CRM.OPPORTUNITIES",
+        "source_freshness": null,
+        "source_type": "warehouse",
+        "state": "no_data"
+      },
+      {
+        "as_of": null,
+        "freshness_display": "no data",
+        "metrics": [
+          "dq_crm_expansion_completeness",
+          "dq_crm_late_stage_completeness"
+        ],
+        "source": "RAW.SUPABASE_CRM.OPPORTUNITIES + RAW.SUPABASE_CRM.OPPORTUNITY_LINES",
+        "source_freshness": null,
+        "source_type": "warehouse",
+        "state": "no_data"
+      },
+      {
+        "as_of": null,
+        "freshness_display": "no data",
+        "metrics": [
+          "sc_lead_time_coverage"
+        ],
+        "source": "RAW.SUPABASE_PURCHASING.AVL",
+        "source_freshness": null,
+        "source_type": "warehouse",
+        "state": "no_data"
+      },
+      {
+        "as_of": null,
+        "freshness_display": "no data",
+        "metrics": [
+          "sd_fleet_availability"
+        ],
+        "source": "Slip-OS metrics catalog (find_metric), via Slip Lens",
+        "source_freshness": null,
+        "source_type": "catalog",
+        "state": "no_data"
+      },
+      {
+        "as_of": null,
+        "freshness_display": "no data",
+        "metrics": [
+          "qual_carrier_mod_gates_off_schedule"
+        ],
+        "source": "manual entry (manual/carrier_mod_gates.csv)",
+        "source_freshness": null,
+        "source_type": "manual",
+        "state": "no_data"
+      },
+      {
+        "as_of": null,
+        "freshness_display": "no data",
+        "metrics": [
+          "fin_commitment_cash_check"
+        ],
+        "source": "manual entry (manual/commitment_cash_checks.csv)",
+        "source_freshness": null,
+        "source_type": "manual",
+        "state": "no_data"
+      },
+      {
+        "as_of": null,
+        "freshness_display": "no data",
+        "metrics": [
+          "ops_on_time_deployments",
+          "ops_delivered_paid_revenue",
+          "sc_deployments_late_parts"
+        ],
+        "source": "manual entry (manual/deployments.csv)",
+        "source_freshness": null,
+        "source_type": "manual",
+        "state": "no_data"
+      },
+      {
+        "as_of": null,
+        "freshness_display": "no data",
+        "metrics": [
+          "sc_expedite_spend"
+        ],
+        "source": "manual entry (manual/expedite_spend.csv)",
+        "source_freshness": null,
+        "source_type": "manual",
+        "state": "no_data"
+      },
+      {
+        "as_of": null,
+        "freshness_display": "no data",
+        "metrics": [
+          "hc_headcount_over_baseline",
+          "hc_field_technicians"
+        ],
+        "source": "manual entry (manual/headcount.csv)",
+        "source_freshness": null,
+        "source_type": "manual",
+        "state": "no_data"
+      },
+      {
+        "as_of": null,
+        "freshness_display": "no data",
+        "metrics": [
+          "sc_inventory_days_on_hand",
+          "sc_inventory_accuracy"
+        ],
+        "source": "manual entry (manual/inventory_health.csv)",
+        "source_freshness": null,
+        "source_type": "manual",
+        "state": "no_data"
+      },
+      {
+        "as_of": null,
+        "freshness_display": "no data",
+        "metrics": [
+          "fin_close_days"
+        ],
+        "source": "manual entry (manual/month_end_close.csv)",
+        "source_freshness": null,
+        "source_type": "manual",
+        "state": "no_data"
+      },
+      {
+        "as_of": null,
+        "freshness_display": "no data",
+        "metrics": [
+          "ops_off_plan_items_open"
+        ],
+        "source": "manual entry (manual/off_plan_items.csv)",
+        "source_freshness": null,
+        "source_type": "manual",
+        "state": "no_data"
+      },
+      {
+        "as_of": null,
+        "freshness_display": "no data",
+        "metrics": [
+          "prod_robots_ready_early"
+        ],
+        "source": "manual entry (manual/robots_ready_early.csv)",
+        "source_freshness": null,
+        "source_type": "manual",
+        "state": "no_data"
+      },
+      {
+        "as_of": null,
+        "freshness_display": "no data",
+        "metrics": [
+          "qual_expansion_lost_to_quality",
+          "sd_site_no_open"
+        ],
+        "source": "manual entry (manual/site_no_log.csv)",
+        "source_freshness": null,
+        "source_type": "manual",
+        "state": "no_data"
+      },
+      {
+        "as_of": null,
+        "freshness_display": "no data",
+        "metrics": [
+          "sd_would_recommend_share"
+        ],
+        "source": "manual entry (manual/would_recommend_responses.csv)",
+        "source_freshness": null,
+        "source_type": "manual",
+        "state": "no_data"
+      }
+    ],
+    "untested_queries": [
+      "co_carr_expansion_2027",
+      "co_carr_new_2027",
+      "co_carr_new_logo_2027",
+      "co_carr_total",
+      "co_expansion_share",
+      "dq_crm_expansion_completeness",
+      "dq_crm_late_stage_completeness",
+      "sc_expedite_spend_short_lead_est",
+      "sc_lead_time_coverage",
+      "sc_reorder_point_coverage"
+    ]
+  },
+  "dictionary_version": "1.2.0",
+  "gaps": [
+    {
+      "kind": "no_data",
+      "metric_id": "ops_on_time_deployments",
+      "name": "Deployments delivered on or before contracted date",
+      "owner": "Jeff",
+      "reason": "manual/deployments.csv has no usable rows on or before 2026-12-30",
+      "source": "manual entry (manual/deployments.csv)",
+      "team": "ops",
+      "tier": "headline"
+    },
+    {
+      "kind": "no_data",
+      "metric_id": "ops_delivered_paid_revenue",
+      "name": "Delivered-and-paid revenue",
+      "owner": "Jeff",
+      "reason": "manual/deployments.csv has no usable rows on or before 2026-12-30",
+      "source": "manual entry (manual/deployments.csv)",
+      "team": "ops",
+      "tier": "headline"
+    },
+    {
+      "kind": "no_data",
+      "metric_id": "sd_would_recommend_share",
+      "name": "Site leads who would recommend Slip to another site",
+      "owner": "Rasheen",
+      "reason": "manual/would_recommend_responses.csv has no usable rows on or before 2026-12-30",
+      "source": "manual entry (manual/would_recommend_responses.csv)",
+      "team": "service_delivery",
+      "tier": "headline"
+    },
+    {
+      "kind": "no_data",
+      "metric_id": "sd_fleet_availability",
+      "name": "Fleet availability (floor)",
+      "owner": "Rasheen",
+      "reason": "no query result at data/raw/2026-12-30/sd_fleet_availability.json",
+      "source": "Slip-OS metrics catalog (find_metric), via Slip Lens",
+      "team": "service_delivery",
+      "tier": "headline"
+    },
+    {
+      "kind": "no_data",
+      "metric_id": "prod_robots_ready_early",
+      "name": "Robots ready to ship ahead of committed ship date",
+      "owner": "Drew",
+      "reason": "manual/robots_ready_early.csv has no usable rows on or before 2026-12-30",
+      "source": "manual entry (manual/robots_ready_early.csv)",
+      "team": "production",
+      "tier": "headline"
+    },
+    {
+      "kind": "no_data",
+      "metric_id": "qual_expansion_lost_to_quality",
+      "name": "Product-caused \"no\" not root-caused within 30 days",
+      "owner": "Marques",
+      "reason": "manual/site_no_log.csv has no usable rows on or before 2026-12-30",
+      "source": "manual entry (manual/site_no_log.csv)",
+      "team": "quality",
+      "tier": "headline"
+    },
+    {
+      "kind": "no_data",
+      "metric_id": "qual_carrier_mod_gates_off_schedule",
+      "name": "Carrier modification gates off schedule",
+      "owner": "Marques",
+      "reason": "manual/carrier_mod_gates.csv has no usable rows on or before 2026-12-30",
+      "source": "manual entry (manual/carrier_mod_gates.csv)",
+      "team": "quality",
+      "tier": "headline"
+    },
+    {
+      "kind": "no_data",
+      "metric_id": "sc_deployments_late_parts",
+      "name": "Deployments late because of parts",
+      "owner": null,
+      "reason": "manual/deployments.csv has no usable rows on or before 2026-12-30",
+      "source": "manual entry (manual/deployments.csv)",
+      "team": "supply_chain",
+      "tier": "headline"
+    },
+    {
+      "kind": "no_data",
+      "metric_id": "sc_inventory_days_on_hand",
+      "name": "Inventory days on hand",
+      "owner": null,
+      "reason": "manual/inventory_health.csv has no usable rows on or before 2026-12-30",
+      "source": "manual entry (manual/inventory_health.csv)",
+      "team": "supply_chain",
+      "tier": "headline"
+    },
+    {
+      "kind": "no_data",
+      "metric_id": "fin_close_days",
+      "name": "Month-end close, business days",
+      "owner": "Gaby, Hannah",
+      "reason": "manual/month_end_close.csv has no usable rows on or before 2026-12-30",
+      "source": "manual entry (manual/month_end_close.csv)",
+      "team": "finance",
+      "tier": "headline"
+    },
+    {
+      "kind": "no_data",
+      "metric_id": "fin_commitment_cash_check",
+      "name": "Commitments cash-checked before signing",
+      "owner": "Gaby, Hannah",
+      "reason": "manual/commitment_cash_checks.csv has no usable rows on or before 2026-12-30",
+      "source": "manual entry (manual/commitment_cash_checks.csv)",
+      "team": "finance",
+      "tier": "headline"
+    },
+    {
+      "kind": "no_data",
+      "metric_id": "co_carr_total",
+      "name": "CARR signed (total)",
+      "owner": null,
+      "reason": "no query result at data/raw/2026-12-30/co_carr_total.json",
+      "source": "RAW.SUPABASE_CRM.OPPORTUNITIES",
+      "team": "company",
+      "tier": "company_goal"
+    },
+    {
+      "kind": "no_data",
+      "metric_id": "co_expansion_share",
+      "name": "Expansion share of new CARR",
+      "owner": null,
+      "reason": "no query result at data/raw/2026-12-30/co_expansion_share.json",
+      "source": "RAW.SUPABASE_CRM.OPPORTUNITIES",
+      "team": "company",
+      "tier": "company_goal"
+    },
+    {
+      "kind": "no_data",
+      "metric_id": "co_carr_new_2027",
+      "name": "New CARR signed in 2027",
+      "owner": null,
+      "reason": "no query result at data/raw/2026-12-30/co_carr_new_2027.json",
+      "source": "RAW.SUPABASE_CRM.OPPORTUNITIES",
+      "team": "company",
+      "tier": "supporting"
+    },
+    {
+      "kind": "no_data",
+      "metric_id": "co_carr_new_logo_2027",
+      "name": "New-logo CARR signed in 2027",
+      "owner": null,
+      "reason": "no query result at data/raw/2026-12-30/co_carr_new_logo_2027.json",
+      "source": "RAW.SUPABASE_CRM.OPPORTUNITIES",
+      "team": "company",
+      "tier": "supporting"
+    },
+    {
+      "kind": "no_data",
+      "metric_id": "co_carr_expansion_2027",
+      "name": "Expansion CARR signed in 2027",
+      "owner": null,
+      "reason": "no query result at data/raw/2026-12-30/co_carr_expansion_2027.json",
+      "source": "RAW.SUPABASE_CRM.OPPORTUNITIES",
+      "team": "company",
+      "tier": "supporting"
+    },
+    {
+      "kind": "no_data",
+      "metric_id": "dq_crm_expansion_completeness",
+      "name": "Expansion-deal data completeness",
+      "owner": null,
+      "reason": "no query result at data/raw/2026-12-30/dq_crm_expansion_completeness.json",
+      "source": "RAW.SUPABASE_CRM.OPPORTUNITIES + RAW.SUPABASE_CRM.OPPORTUNITY_LINES",
+      "team": "company",
+      "tier": "supporting"
+    },
+    {
+      "kind": "no_data",
+      "metric_id": "dq_crm_late_stage_completeness",
+      "name": "Late-stage deal data completeness",
+      "owner": null,
+      "reason": "no query result at data/raw/2026-12-30/dq_crm_late_stage_completeness.json",
+      "source": "RAW.SUPABASE_CRM.OPPORTUNITIES + RAW.SUPABASE_CRM.OPPORTUNITY_LINES",
+      "team": "company",
+      "tier": "data_quality"
+    },
+    {
+      "kind": "no_data",
+      "metric_id": "sd_site_no_open",
+      "name": "Open \"no\"s from sites",
+      "owner": "Rasheen",
+      "reason": "manual/site_no_log.csv has no usable rows on or before 2026-12-30",
+      "source": "manual entry (manual/site_no_log.csv)",
+      "team": "service_delivery",
+      "tier": "supporting"
+    },
+    {
+      "kind": "no_data",
+      "metric_id": "sc_expedite_spend",
+      "name": "Expedite spend by reason (2027 to date)",
+      "owner": null,
+      "reason": "manual/expedite_spend.csv has no usable rows on or before 2026-12-30",
+      "source": "manual entry (manual/expedite_spend.csv)",
+      "team": "supply_chain",
+      "tier": "supporting"
+    },
+    {
+      "kind": "no_data",
+      "metric_id": "sc_expedite_spend_short_lead_est",
+      "name": "Short-lead PO spend, estimate (2027 to date)",
+      "owner": null,
+      "reason": "no query result at data/raw/2026-12-30/sc_expedite_spend_short_lead_est.json",
+      "source": "PO_LINE_DISTRIBUTIONS (schema RAW.SUPABASE_PURCHASING assumed)",
+      "team": "supply_chain",
+      "tier": "supporting"
+    },
+    {
+      "kind": "no_data",
+      "metric_id": "sc_lead_time_coverage",
+      "name": "Supplier lead-time coverage",
+      "owner": null,
+      "reason": "no query result at data/raw/2026-12-30/sc_lead_time_coverage.json",
+      "source": "RAW.SUPABASE_PURCHASING.AVL",
+      "team": "supply_chain",
+      "tier": "supporting"
+    },
+    {
+      "kind": "no_data",
+      "metric_id": "sc_reorder_point_coverage",
+      "name": "Reorder-point coverage",
+      "owner": null,
+      "reason": "no query result at data/raw/2026-12-30/sc_reorder_point_coverage.json",
+      "source": "ITEM_PLANNING_PARAMETERS (schema RAW.SUPABASE_PURCHASING assumed)",
+      "team": "supply_chain",
+      "tier": "supporting"
+    },
+    {
+      "kind": "no_data",
+      "metric_id": "sc_inventory_accuracy",
+      "name": "Inventory accuracy",
+      "owner": null,
+      "reason": "manual/inventory_health.csv has no usable rows on or before 2026-12-30",
+      "source": "manual entry (manual/inventory_health.csv)",
+      "team": "supply_chain",
+      "tier": "supporting"
+    },
+    {
+      "kind": "no_data",
+      "metric_id": "hc_headcount_over_baseline",
+      "name": "Headcount over start-of-year baseline (excluding field technicians)",
+      "owner": "Jeff",
+      "reason": "manual/headcount.csv has no usable rows on or before 2026-12-30",
+      "source": "manual entry (manual/headcount.csv)",
+      "team": "ops",
+      "tier": "supporting"
+    },
+    {
+      "kind": "no_data",
+      "metric_id": "hc_field_technicians",
+      "name": "Field technician headcount",
+      "owner": "Jeff",
+      "reason": "manual/headcount.csv has no usable rows on or before 2026-12-30",
+      "source": "manual entry (manual/headcount.csv)",
+      "team": "ops",
+      "tier": "supporting"
+    },
+    {
+      "kind": "no_data",
+      "metric_id": "ops_off_plan_items_open",
+      "name": "Open off-plan items from leaders' plans",
+      "owner": "Jeff",
+      "reason": "manual/off_plan_items.csv has no usable rows on or before 2026-12-30",
+      "source": "manual entry (manual/off_plan_items.csv)",
+      "team": "ops",
+      "tier": "supporting"
+    }
+  ],
+  "metrics": [
+    {
+      "as_of": null,
+      "derivation": null,
+      "direction": "higher_better",
+      "display": "no data",
+      "gap_code": "table_empty",
+      "gap_kind": "no_data",
+      "gap_reason": "manual/deployments.csv has no usable rows on or before 2026-12-30",
+      "grading_basis_missing": null,
+      "id": "ops_on_time_deployments",
+      "last_known": null,
+      "metric_status": "manual",
+      "name": "Deployments delivered on or before contracted date",
+      "owner": "Jeff",
+      "owner_proposed_note": null,
+      "owner_status": "set",
+      "proposed_note": null,
+      "query_untested": false,
+      "source": "manual entry (manual/deployments.csv)",
+      "source_freshness": null,
+      "source_stale_after_days": null,
+      "source_type": "manual",
+      "stale": false,
+      "stale_after_days": 7,
+      "status": "no_data",
+      "status_reason": null,
+      "target": 100,
+      "target_display": "100.0%",
+      "target_not_set_reason": null,
+      "target_parameters_not_set": [],
+      "target_status": "set",
+      "team": "ops",
+      "tested": false,
+      "threshold_status": "proposed",
+      "thresholds": {
+        "green": 100,
+        "yellow": 95
+      },
+      "tier": "headline",
+      "trend": "none",
+      "trend_good": null,
+      "trend_vs": null,
+      "unit": "percent",
+      "value": null,
+      "warnings": []
+    },
+    {
+      "as_of": null,
+      "derivation": null,
+      "direction": "higher_better",
+      "display": "no data",
+      "gap_code": "table_empty",
+      "gap_kind": "no_data",
+      "gap_reason": "manual/deployments.csv has no usable rows on or before 2026-12-30",
+      "grading_basis_missing": null,
+      "id": "ops_delivered_paid_revenue",
+      "last_known": null,
+      "metric_status": "manual",
+      "name": "Delivered-and-paid revenue",
+      "owner": "Jeff",
+      "owner_proposed_note": null,
+      "owner_status": "set",
+      "proposed_note": "[target, to set with Finance]",
+      "query_untested": false,
+      "source": "manual entry (manual/deployments.csv)",
+      "source_freshness": null,
+      "source_stale_after_days": null,
+      "source_type": "manual",
+      "stale": false,
+      "stale_after_days": 7,
+      "status": "no_data",
+      "status_reason": null,
+      "target": null,
+      "target_display": "target not set",
+      "target_not_set_reason": null,
+      "target_parameters_not_set": [],
+      "target_status": "not_set",
+      "team": "ops",
+      "tested": false,
+      "threshold_status": "not_set",
+      "thresholds": null,
+      "tier": "headline",
+      "trend": "none",
+      "trend_good": null,
+      "trend_vs": null,
+      "unit": "usd",
+      "value": null,
+      "warnings": []
+    },
+    {
+      "as_of": null,
+      "derivation": null,
+      "direction": "higher_better",
+      "display": "no data",
+      "gap_code": "table_empty",
+      "gap_kind": "no_data",
+      "gap_reason": "manual/would_recommend_responses.csv has no usable rows on or before 2026-12-30",
+      "grading_basis_missing": null,
+      "id": "sd_would_recommend_share",
+      "last_known": null,
+      "metric_status": "manual",
+      "name": "Site leads who would recommend Slip to another site",
+      "owner": "Rasheen",
+      "owner_proposed_note": null,
+      "owner_status": "set",
+      "proposed_note": "Target to be set after the Q1 baseline",
+      "query_untested": false,
+      "source": "manual entry (manual/would_recommend_responses.csv)",
+      "source_freshness": null,
+      "source_stale_after_days": null,
+      "source_type": "manual",
+      "stale": false,
+      "stale_after_days": 100,
+      "status": "no_data",
+      "status_reason": null,
+      "target": null,
+      "target_display": "target not set",
+      "target_not_set_reason": null,
+      "target_parameters_not_set": [],
+      "target_status": "not_set",
+      "team": "service_delivery",
+      "tested": false,
+      "threshold_status": "not_set",
+      "thresholds": null,
+      "tier": "headline",
+      "trend": "none",
+      "trend_good": null,
+      "trend_vs": null,
+      "unit": "percent",
+      "value": null,
+      "warnings": []
+    },
+    {
+      "as_of": null,
+      "derivation": null,
+      "direction": "higher_better",
+      "display": "no data",
+      "gap_code": "raw_missing",
+      "gap_kind": "no_data",
+      "gap_reason": "no query result at data/raw/2026-12-30/sd_fleet_availability.json",
+      "grading_basis_missing": null,
+      "id": "sd_fleet_availability",
+      "last_known": null,
+      "metric_status": "partial",
+      "name": "Fleet availability (floor)",
+      "owner": "Rasheen",
+      "owner_proposed_note": null,
+      "owner_status": "set",
+      "proposed_note": null,
+      "query_untested": false,
+      "source": "Slip-OS metrics catalog (find_metric), via Slip Lens",
+      "source_freshness": null,
+      "source_stale_after_days": 2,
+      "source_type": "catalog",
+      "stale": false,
+      "stale_after_days": 2,
+      "status": "no_data",
+      "status_reason": null,
+      "target": 98.5,
+      "target_display": "98.5% floor",
+      "target_not_set_reason": null,
+      "target_parameters_not_set": [],
+      "target_status": "set",
+      "team": "service_delivery",
+      "tested": false,
+      "threshold_status": "derived_from_stated_target",
+      "thresholds": {
+        "green": 98.5,
+        "yellow": null
+      },
+      "tier": "headline",
+      "trend": "none",
+      "trend_good": null,
+      "trend_vs": null,
+      "unit": "percent",
+      "value": null,
+      "warnings": []
+    },
+    {
+      "as_of": null,
+      "derivation": null,
+      "direction": "higher_better",
+      "display": "no data",
+      "gap_code": "table_empty",
+      "gap_kind": "no_data",
+      "gap_reason": "manual/robots_ready_early.csv has no usable rows on or before 2026-12-30",
+      "grading_basis_missing": null,
+      "id": "prod_robots_ready_early",
+      "last_known": null,
+      "metric_status": "manual",
+      "name": "Robots ready to ship ahead of committed ship date",
+      "owner": "Drew",
+      "owner_proposed_note": null,
+      "owner_status": "set",
+      "parameters": {
+        "ready_lead_days": {
+          "label": "the ready window (how many days before the committed ship date a robot must be ready)",
+          "proposed_note": "[2 weeks]",
+          "status": "not_set",
+          "value": null
+        }
+      },
+      "proposed_note": null,
+      "query_untested": false,
+      "source": "manual entry (manual/robots_ready_early.csv)",
+      "source_freshness": null,
+      "source_stale_after_days": null,
+      "source_type": "manual",
+      "stale": false,
+      "stale_after_days": 7,
+      "status": "no_data",
+      "status_reason": null,
+      "target": 100,
+      "target_display": "100.0%",
+      "target_not_set_reason": "the ready window (how many days before the committed ship date a robot must be ready) (source prompt shows [2 weeks], which is not a decision)",
+      "target_parameters_not_set": [
+        {
+          "label": "the ready window (how many days before the committed ship date a robot must be ready)",
+          "name": "ready_lead_days",
+          "proposed_note": "[2 weeks]"
+        }
+      ],
+      "target_status": "set",
+      "team": "production",
+      "tested": false,
+      "threshold_status": "proposed",
+      "thresholds": {
+        "green": 100,
+        "yellow": 90
+      },
+      "tier": "headline",
+      "trend": "none",
+      "trend_good": null,
+      "trend_vs": null,
+      "unit": "percent",
+      "value": null,
+      "warnings": []
+    },
+    {
+      "as_of": null,
+      "derivation": null,
+      "direction": "lower_better",
+      "display": "no data",
+      "gap_code": "table_empty",
+      "gap_kind": "no_data",
+      "gap_reason": "manual/site_no_log.csv has no usable rows on or before 2026-12-30",
+      "grading_basis_missing": null,
+      "id": "qual_expansion_lost_to_quality",
+      "last_known": null,
+      "metric_status": "manual",
+      "name": "Product-caused \"no\" not root-caused within 30 days",
+      "owner": "Marques",
+      "owner_proposed_note": null,
+      "owner_status": "set",
+      "proposed_note": null,
+      "query_untested": false,
+      "source": "manual entry (manual/site_no_log.csv)",
+      "source_freshness": null,
+      "source_stale_after_days": null,
+      "source_type": "manual",
+      "stale": false,
+      "stale_after_days": 7,
+      "status": "no_data",
+      "status_reason": null,
+      "target": 0,
+      "target_display": "0",
+      "target_not_set_reason": null,
+      "target_parameters_not_set": [],
+      "target_status": "set",
+      "team": "quality",
+      "tested": false,
+      "threshold_status": "derived_from_stated_target",
+      "thresholds": {
+        "green": 0,
+        "yellow": null
+      },
+      "tier": "headline",
+      "trend": "none",
+      "trend_good": null,
+      "trend_vs": null,
+      "unit": "count",
+      "value": null,
+      "warnings": []
+    },
+    {
+      "as_of": null,
+      "derivation": null,
+      "direction": "lower_better",
+      "display": "no data",
+      "gap_code": "table_empty",
+      "gap_kind": "no_data",
+      "gap_reason": "manual/carrier_mod_gates.csv has no usable rows on or before 2026-12-30",
+      "grading_basis_missing": null,
+      "id": "qual_carrier_mod_gates_off_schedule",
+      "last_known": null,
+      "metric_status": "manual",
+      "name": "Carrier modification gates off schedule",
+      "owner": "Marques",
+      "owner_proposed_note": null,
+      "owner_status": "set",
+      "proposed_note": null,
+      "query_untested": false,
+      "source": "manual entry (manual/carrier_mod_gates.csv)",
+      "source_freshness": null,
+      "source_stale_after_days": null,
+      "source_type": "manual",
+      "stale": false,
+      "stale_after_days": 14,
+      "status": "no_data",
+      "status_reason": null,
+      "target": 0,
+      "target_display": "0",
+      "target_not_set_reason": null,
+      "target_parameters_not_set": [],
+      "target_status": "set",
+      "team": "quality",
+      "tested": false,
+      "threshold_status": "derived_from_stated_target",
+      "thresholds": {
+        "green": 0,
+        "yellow": null
+      },
+      "tier": "headline",
+      "trend": "none",
+      "trend_good": null,
+      "trend_vs": null,
+      "unit": "count",
+      "value": null,
+      "warnings": []
+    },
+    {
+      "as_of": null,
+      "derivation": null,
+      "direction": "lower_better",
+      "display": "no data",
+      "gap_code": "table_empty",
+      "gap_kind": "no_data",
+      "gap_reason": "manual/deployments.csv has no usable rows on or before 2026-12-30",
+      "grading_basis_missing": null,
+      "id": "sc_deployments_late_parts",
+      "last_known": null,
+      "metric_status": "manual",
+      "name": "Deployments late because of parts",
+      "owner": null,
+      "owner_proposed_note": "[Kendricks or Lan]",
+      "owner_status": "not_set",
+      "proposed_note": null,
+      "query_untested": false,
+      "source": "manual entry (manual/deployments.csv)",
+      "source_freshness": null,
+      "source_stale_after_days": null,
+      "source_type": "manual",
+      "stale": false,
+      "stale_after_days": 7,
+      "status": "no_data",
+      "status_reason": null,
+      "target": 0,
+      "target_display": "0",
+      "target_not_set_reason": null,
+      "target_parameters_not_set": [],
+      "target_status": "set",
+      "team": "supply_chain",
+      "tested": false,
+      "threshold_status": "derived_from_stated_target",
+      "thresholds": {
+        "green": 0,
+        "yellow": null
+      },
+      "tier": "headline",
+      "trend": "none",
+      "trend_good": null,
+      "trend_vs": null,
+      "unit": "count",
+      "value": null,
+      "warnings": []
+    },
+    {
+      "as_of": null,
+      "derivation": null,
+      "direction": "lower_better",
+      "display": "no data",
+      "gap_code": "table_empty",
+      "gap_kind": "no_data",
+      "gap_reason": "manual/inventory_health.csv has no usable rows on or before 2026-12-30",
+      "grading_basis_missing": null,
+      "id": "sc_inventory_days_on_hand",
+      "last_known": null,
+      "metric_status": "manual",
+      "name": "Inventory days on hand",
+      "owner": null,
+      "owner_proposed_note": "[Kendricks or Lan]",
+      "owner_status": "not_set",
+      "proposed_note": "at or below [X] days on hand",
+      "query_untested": false,
+      "source": "manual entry (manual/inventory_health.csv)",
+      "source_freshness": null,
+      "source_stale_after_days": null,
+      "source_type": "manual",
+      "stale": false,
+      "stale_after_days": 35,
+      "status": "no_data",
+      "status_reason": null,
+      "target": null,
+      "target_display": "target not set",
+      "target_not_set_reason": null,
+      "target_parameters_not_set": [],
+      "target_status": "not_set",
+      "team": "supply_chain",
+      "tested": false,
+      "threshold_status": "not_set",
+      "thresholds": null,
+      "tier": "headline",
+      "trend": "none",
+      "trend_good": null,
+      "trend_vs": null,
+      "unit": "days",
+      "value": null,
+      "warnings": []
+    },
+    {
+      "as_of": null,
+      "derivation": null,
+      "direction": "lower_better",
+      "display": "no data",
+      "gap_code": "table_empty",
+      "gap_kind": "no_data",
+      "gap_reason": "manual/month_end_close.csv has no usable rows on or before 2026-12-30",
+      "grading_basis_missing": null,
+      "id": "fin_close_days",
+      "last_known": null,
+      "metric_status": "manual",
+      "name": "Month-end close, business days",
+      "owner": "Gaby, Hannah",
+      "owner_proposed_note": null,
+      "owner_status": "set",
+      "proposed_note": "[10] business days",
+      "query_untested": false,
+      "source": "manual entry (manual/month_end_close.csv)",
+      "source_freshness": null,
+      "source_stale_after_days": null,
+      "source_type": "manual",
+      "stale": false,
+      "stale_after_days": 45,
+      "status": "no_data",
+      "status_reason": null,
+      "target": null,
+      "target_display": "target not set",
+      "target_not_set_reason": null,
+      "target_parameters_not_set": [],
+      "target_status": "not_set",
+      "team": "finance",
+      "tested": false,
+      "threshold_status": "not_set",
+      "thresholds": null,
+      "tier": "headline",
+      "trend": "none",
+      "trend_good": null,
+      "trend_vs": null,
+      "unit": "days",
+      "value": null,
+      "warnings": []
+    },
+    {
+      "as_of": null,
+      "derivation": null,
+      "direction": "higher_better",
+      "display": "no data",
+      "gap_code": "table_empty",
+      "gap_kind": "no_data",
+      "gap_reason": "manual/commitment_cash_checks.csv has no usable rows on or before 2026-12-30",
+      "grading_basis_missing": null,
+      "id": "fin_commitment_cash_check",
+      "last_known": null,
+      "metric_status": "manual",
+      "name": "Commitments cash-checked before signing",
+      "owner": "Gaby, Hannah",
+      "owner_proposed_note": null,
+      "owner_status": "set",
+      "parameters": {
+        "commitment_threshold_usd": {
+          "label": "the dollar threshold above which a commitment needs a cash check",
+          "proposed_note": "over $[X]",
+          "status": "not_set",
+          "value": null
+        }
+      },
+      "proposed_note": null,
+      "query_untested": false,
+      "source": "manual entry (manual/commitment_cash_checks.csv)",
+      "source_freshness": null,
+      "source_stale_after_days": null,
+      "source_type": "manual",
+      "stale": false,
+      "stale_after_days": 14,
+      "status": "no_data",
+      "status_reason": null,
+      "target": 100,
+      "target_display": "100.0%",
+      "target_not_set_reason": "the dollar threshold above which a commitment needs a cash check (source prompt shows over $[X], which is not a decision)",
+      "target_parameters_not_set": [
+        {
+          "label": "the dollar threshold above which a commitment needs a cash check",
+          "name": "commitment_threshold_usd",
+          "proposed_note": "over $[X]"
+        }
+      ],
+      "target_status": "set",
+      "team": "finance",
+      "tested": false,
+      "threshold_status": "derived_from_stated_target",
+      "thresholds": {
+        "green": 100,
+        "yellow": null
+      },
+      "tier": "headline",
+      "trend": "none",
+      "trend_good": null,
+      "trend_vs": null,
+      "unit": "percent",
+      "value": null,
+      "warnings": []
+    },
+    {
+      "as_of": null,
+      "derivation": null,
+      "direction": "higher_better",
+      "display": "no data",
+      "gap_code": "raw_missing",
+      "gap_kind": "no_data",
+      "gap_reason": "no query result at data/raw/2026-12-30/co_carr_total.json",
+      "grading_basis_missing": "plan-to-date not supplied (no plan row for 2026-12 in manual/carr_plan.csv), so progress against the target cannot be graded",
+      "id": "co_carr_total",
+      "last_known": null,
+      "metric_status": "partial",
+      "name": "CARR signed (total)",
+      "owner": null,
+      "owner_proposed_note": "Sales owns signing; owner not named in the source prompt",
+      "owner_status": "not_set",
+      "proposed_note": null,
+      "query_untested": false,
+      "source": "RAW.SUPABASE_CRM.OPPORTUNITIES",
+      "source_freshness": null,
+      "source_stale_after_days": 7,
+      "source_type": "warehouse",
+      "stale": false,
+      "stale_after_days": 2,
+      "status": "no_data",
+      "status_reason": null,
+      "target": 37400000,
+      "target_display": "$37,400,000 by 2027-12-31",
+      "target_not_set_reason": null,
+      "target_parameters_not_set": [],
+      "target_status": "set",
+      "team": "company",
+      "tested": false,
+      "threshold_status": "proposed",
+      "thresholds": {
+        "green": 100,
+        "yellow": 90
+      },
+      "tier": "company_goal",
+      "trend": "none",
+      "trend_good": null,
+      "trend_vs": null,
+      "unit": "usd",
+      "value": null,
+      "warnings": []
+    },
+    {
+      "as_of": null,
+      "derivation": null,
+      "direction": "higher_better",
+      "display": "no data",
+      "gap_code": "raw_missing",
+      "gap_kind": "no_data",
+      "gap_reason": "no query result at data/raw/2026-12-30/co_expansion_share.json",
+      "grading_basis_missing": null,
+      "id": "co_expansion_share",
+      "last_known": null,
+      "metric_status": "partial",
+      "name": "Expansion share of new CARR",
+      "owner": null,
+      "owner_proposed_note": "Sales owns signing; owner not named in the source prompt",
+      "owner_status": "not_set",
+      "proposed_note": null,
+      "query_untested": false,
+      "source": "RAW.SUPABASE_CRM.OPPORTUNITIES",
+      "source_freshness": null,
+      "source_stale_after_days": 7,
+      "source_type": "warehouse",
+      "stale": false,
+      "stale_after_days": 2,
+      "status": "no_data",
+      "status_reason": null,
+      "target": 70,
+      "target_display": "70.0%",
+      "target_not_set_reason": null,
+      "target_parameters_not_set": [],
+      "target_status": "set",
+      "team": "company",
+      "tested": false,
+      "threshold_status": "proposed",
+      "thresholds": {
+        "green": 70,
+        "yellow": 60
+      },
+      "tier": "company_goal",
+      "trend": "none",
+      "trend_good": null,
+      "trend_vs": null,
+      "unit": "percent",
+      "value": null,
+      "warnings": []
+    },
+    {
+      "as_of": null,
+      "derivation": null,
+      "direction": "higher_better",
+      "display": "no data",
+      "gap_code": "raw_missing",
+      "gap_kind": "no_data",
+      "gap_reason": "no query result at data/raw/2026-12-30/co_carr_new_2027.json",
+      "grading_basis_missing": null,
+      "id": "co_carr_new_2027",
+      "last_known": null,
+      "metric_status": "partial",
+      "name": "New CARR signed in 2027",
+      "owner": null,
+      "owner_proposed_note": "Sales owns signing; owner not named in the source prompt",
+      "owner_status": "not_set",
+      "proposed_note": "about $27M of new CARR in 2027 (source prompt section 1; approximate, and no monthly plan was provided)",
+      "query_untested": false,
+      "source": "RAW.SUPABASE_CRM.OPPORTUNITIES",
+      "source_freshness": null,
+      "source_stale_after_days": 7,
+      "source_type": "warehouse",
+      "stale": false,
+      "stale_after_days": 2,
+      "status": "no_data",
+      "status_reason": null,
+      "target": null,
+      "target_display": "target not set",
+      "target_not_set_reason": null,
+      "target_parameters_not_set": [],
+      "target_status": "not_set",
+      "team": "company",
+      "tested": false,
+      "threshold_status": "not_set",
+      "thresholds": null,
+      "tier": "supporting",
+      "trend": "none",
+      "trend_good": null,
+      "trend_vs": null,
+      "unit": "usd",
+      "value": null,
+      "warnings": []
+    },
+    {
+      "as_of": null,
+      "derivation": null,
+      "direction": "higher_better",
+      "display": "no data",
+      "gap_code": "raw_missing",
+      "gap_kind": "no_data",
+      "gap_reason": "no query result at data/raw/2026-12-30/co_carr_new_logo_2027.json",
+      "grading_basis_missing": null,
+      "id": "co_carr_new_logo_2027",
+      "last_known": null,
+      "metric_status": "partial",
+      "name": "New-logo CARR signed in 2027",
+      "owner": null,
+      "owner_proposed_note": "Sales owns signing; owner not named in the source prompt",
+      "owner_status": "not_set",
+      "proposed_note": "No new-logo plan figure was given. Implied by 'about 70% from expansion' but not stated.",
+      "query_untested": false,
+      "source": "RAW.SUPABASE_CRM.OPPORTUNITIES",
+      "source_freshness": null,
+      "source_stale_after_days": 7,
+      "source_type": "warehouse",
+      "stale": false,
+      "stale_after_days": 2,
+      "status": "no_data",
+      "status_reason": null,
+      "target": null,
+      "target_display": "target not set",
+      "target_not_set_reason": null,
+      "target_parameters_not_set": [],
+      "target_status": "not_set",
+      "team": "company",
+      "tested": false,
+      "threshold_status": "not_set",
+      "thresholds": null,
+      "tier": "supporting",
+      "trend": "none",
+      "trend_good": null,
+      "trend_vs": null,
+      "unit": "usd",
+      "value": null,
+      "warnings": []
+    },
+    {
+      "as_of": null,
+      "derivation": null,
+      "direction": "higher_better",
+      "display": "no data",
+      "gap_code": "raw_missing",
+      "gap_kind": "no_data",
+      "gap_reason": "no query result at data/raw/2026-12-30/co_carr_expansion_2027.json",
+      "grading_basis_missing": null,
+      "id": "co_carr_expansion_2027",
+      "last_known": null,
+      "metric_status": "partial",
+      "name": "Expansion CARR signed in 2027",
+      "owner": null,
+      "owner_proposed_note": "Sales owns signing; owner not named in the source prompt",
+      "owner_status": "not_set",
+      "proposed_note": "No expansion plan figure was given. Implied by 'about 70% from expansion' but not stated.",
+      "query_untested": false,
+      "source": "RAW.SUPABASE_CRM.OPPORTUNITIES",
+      "source_freshness": null,
+      "source_stale_after_days": 7,
+      "source_type": "warehouse",
+      "stale": false,
+      "stale_after_days": 2,
+      "status": "no_data",
+      "status_reason": null,
+      "target": null,
+      "target_display": "target not set",
+      "target_not_set_reason": null,
+      "target_parameters_not_set": [],
+      "target_status": "not_set",
+      "team": "company",
+      "tested": false,
+      "threshold_status": "not_set",
+      "thresholds": null,
+      "tier": "supporting",
+      "trend": "none",
+      "trend_good": null,
+      "trend_vs": null,
+      "unit": "usd",
+      "value": null,
+      "warnings": []
+    },
+    {
+      "as_of": null,
+      "derivation": null,
+      "direction": "higher_better",
+      "display": "no data",
+      "gap_code": "raw_missing",
+      "gap_kind": "no_data",
+      "gap_reason": "no query result at data/raw/2026-12-30/dq_crm_expansion_completeness.json",
+      "grading_basis_missing": null,
+      "id": "dq_crm_expansion_completeness",
+      "last_known": null,
+      "metric_status": "partial",
+      "name": "Expansion-deal data completeness",
+      "owner": null,
+      "owner_proposed_note": "Sales or RevOps; owner not named in the source prompt",
+      "owner_status": "not_set",
+      "proposed_note": "No target stated. The definition of 'complete' is itself a proposal.",
+      "query_untested": false,
+      "source": "RAW.SUPABASE_CRM.OPPORTUNITIES + RAW.SUPABASE_CRM.OPPORTUNITY_LINES",
+      "source_freshness": null,
+      "source_stale_after_days": 7,
+      "source_type": "warehouse",
+      "stale": false,
+      "stale_after_days": 2,
+      "status": "no_data",
+      "status_reason": null,
+      "target": null,
+      "target_display": "target not set",
+      "target_not_set_reason": null,
+      "target_parameters_not_set": [],
+      "target_status": "not_set",
+      "team": "company",
+      "tested": false,
+      "threshold_status": "not_set",
+      "thresholds": null,
+      "tier": "supporting",
+      "trend": "none",
+      "trend_good": null,
+      "trend_vs": null,
+      "unit": "percent",
+      "value": null,
+      "warnings": []
+    },
+    {
+      "as_of": null,
+      "derivation": null,
+      "direction": "higher_better",
+      "display": "no data",
+      "gap_code": "raw_missing",
+      "gap_kind": "no_data",
+      "gap_reason": "no query result at data/raw/2026-12-30/dq_crm_late_stage_completeness.json",
+      "grading_basis_missing": null,
+      "id": "dq_crm_late_stage_completeness",
+      "last_known": null,
+      "metric_status": "partial",
+      "name": "Late-stage deal data completeness",
+      "owner": null,
+      "owner_proposed_note": "Sales or RevOps; owner not named in the source prompt",
+      "owner_status": "not_set",
+      "proposed_note": "No target stated. Which stages count as late-stage is not defined in the source prompt.",
+      "query_untested": false,
+      "source": "RAW.SUPABASE_CRM.OPPORTUNITIES + RAW.SUPABASE_CRM.OPPORTUNITY_LINES",
+      "source_freshness": null,
+      "source_stale_after_days": 7,
+      "source_type": "warehouse",
+      "stale": false,
+      "stale_after_days": 2,
+      "status": "no_data",
+      "status_reason": null,
+      "target": null,
+      "target_display": "target not set",
+      "target_not_set_reason": null,
+      "target_parameters_not_set": [],
+      "target_status": "not_set",
+      "team": "company",
+      "tested": false,
+      "threshold_status": "not_set",
+      "thresholds": null,
+      "tier": "data_quality",
+      "trend": "none",
+      "trend_good": null,
+      "trend_vs": null,
+      "unit": "percent",
+      "value": null,
+      "warnings": []
+    },
+    {
+      "as_of": null,
+      "derivation": null,
+      "direction": "lower_better",
+      "display": "no data",
+      "gap_code": "table_empty",
+      "gap_kind": "no_data",
+      "gap_reason": "manual/site_no_log.csv has no usable rows on or before 2026-12-30",
+      "grading_basis_missing": null,
+      "id": "sd_site_no_open",
+      "last_known": null,
+      "metric_status": "manual",
+      "name": "Open \"no\"s from sites",
+      "owner": "Rasheen",
+      "owner_proposed_note": null,
+      "owner_status": "proposed",
+      "proposed_note": "No target stated",
+      "query_untested": false,
+      "source": "manual entry (manual/site_no_log.csv)",
+      "source_freshness": null,
+      "source_stale_after_days": null,
+      "source_type": "manual",
+      "stale": false,
+      "stale_after_days": 7,
+      "status": "no_data",
+      "status_reason": null,
+      "target": null,
+      "target_display": "target not set",
+      "target_not_set_reason": null,
+      "target_parameters_not_set": [],
+      "target_status": "not_set",
+      "team": "service_delivery",
+      "tested": false,
+      "threshold_status": "not_set",
+      "thresholds": null,
+      "tier": "supporting",
+      "trend": "none",
+      "trend_good": null,
+      "trend_vs": null,
+      "unit": "count",
+      "value": null,
+      "warnings": []
+    },
+    {
+      "as_of": null,
+      "baseline": {
+        "basis": "Source prompt section 1: about $360K last year, estimated as POs issued under 14 days against a 20-day average supplier lead time",
+        "display": "about $360K",
+        "label": "estimate",
+        "period": "last year",
+        "unit": "usd",
+        "value": 360000
+      },
+      "derivation": null,
+      "direction": "lower_better",
+      "display": "no data",
+      "gap_code": "table_empty",
+      "gap_kind": "no_data",
+      "gap_reason": "manual/expedite_spend.csv has no usable rows on or before 2026-12-30",
+      "grading_basis_missing": null,
+      "id": "sc_expedite_spend",
+      "last_known": null,
+      "metric_status": "manual",
+      "name": "Expedite spend by reason (2027 to date)",
+      "owner": null,
+      "owner_proposed_note": "[Kendricks or Lan]",
+      "owner_status": "not_set",
+      "proposed_note": "No target stated. A baseline exists; it is not a target.",
+      "query_untested": false,
+      "source": "manual entry (manual/expedite_spend.csv)",
+      "source_freshness": null,
+      "source_stale_after_days": null,
+      "source_type": "manual",
+      "stale": false,
+      "stale_after_days": 35,
+      "status": "no_data",
+      "status_reason": null,
+      "target": null,
+      "target_display": "target not set",
+      "target_not_set_reason": null,
+      "target_parameters_not_set": [],
+      "target_status": "not_set",
+      "team": "supply_chain",
+      "tested": false,
+      "threshold_status": "not_set",
+      "thresholds": null,
+      "tier": "supporting",
+      "trend": "none",
+      "trend_good": null,
+      "trend_vs": null,
+      "unit": "usd",
+      "value": null,
+      "warnings": []
+    },
+    {
+      "as_of": null,
+      "baseline": {
+        "basis": "Source prompt section 1: about $360K last year, estimated as POs issued under 14 days against a 20-day average supplier lead time",
+        "display": "about $360K",
+        "label": "estimate",
+        "period": "last year",
+        "unit": "usd",
+        "value": 360000
+      },
+      "derivation": null,
+      "direction": "lower_better",
+      "display": "no data",
+      "gap_code": "raw_missing",
+      "gap_kind": "no_data",
+      "gap_reason": "no query result at data/raw/2026-12-30/sc_expedite_spend_short_lead_est.json",
+      "grading_basis_missing": null,
+      "id": "sc_expedite_spend_short_lead_est",
+      "last_known": null,
+      "metric_status": "partial",
+      "name": "Short-lead PO spend, estimate (2027 to date)",
+      "owner": null,
+      "owner_proposed_note": "[Kendricks or Lan]",
+      "owner_status": "not_set",
+      "proposed_note": "No target stated. A baseline exists; it is not a target.",
+      "query_untested": false,
+      "source": "PO_LINE_DISTRIBUTIONS (schema RAW.SUPABASE_PURCHASING assumed)",
+      "source_freshness": null,
+      "source_stale_after_days": 7,
+      "source_type": "warehouse",
+      "stale": false,
+      "stale_after_days": 2,
+      "status": "no_data",
+      "status_reason": null,
+      "target": null,
+      "target_display": "target not set",
+      "target_not_set_reason": null,
+      "target_parameters_not_set": [],
+      "target_status": "not_set",
+      "team": "supply_chain",
+      "tested": false,
+      "threshold_status": "not_set",
+      "thresholds": null,
+      "tier": "supporting",
+      "trend": "none",
+      "trend_good": null,
+      "trend_vs": null,
+      "unit": "usd",
+      "value": null,
+      "warnings": []
+    },
+    {
+      "as_of": null,
+      "derivation": null,
+      "direction": "higher_better",
+      "display": "no data",
+      "gap_code": "raw_missing",
+      "gap_kind": "no_data",
+      "gap_reason": "no query result at data/raw/2026-12-30/sc_lead_time_coverage.json",
+      "grading_basis_missing": null,
+      "id": "sc_lead_time_coverage",
+      "last_known": null,
+      "metric_status": "partial",
+      "name": "Supplier lead-time coverage",
+      "owner": null,
+      "owner_proposed_note": "[Kendricks or Lan]",
+      "owner_status": "not_set",
+      "proposed_note": "No target stated",
+      "query_untested": false,
+      "source": "RAW.SUPABASE_PURCHASING.AVL",
+      "source_freshness": null,
+      "source_stale_after_days": null,
+      "source_type": "warehouse",
+      "stale": false,
+      "stale_after_days": 2,
+      "status": "no_data",
+      "status_reason": null,
+      "target": null,
+      "target_display": "target not set",
+      "target_not_set_reason": null,
+      "target_parameters_not_set": [],
+      "target_status": "not_set",
+      "team": "supply_chain",
+      "tested": false,
+      "threshold_status": "not_set",
+      "thresholds": null,
+      "tier": "supporting",
+      "trend": "none",
+      "trend_good": null,
+      "trend_vs": null,
+      "unit": "percent",
+      "value": null,
+      "warnings": []
+    },
+    {
+      "as_of": null,
+      "derivation": null,
+      "direction": "higher_better",
+      "display": "no data",
+      "gap_code": "raw_missing",
+      "gap_kind": "no_data",
+      "gap_reason": "no query result at data/raw/2026-12-30/sc_reorder_point_coverage.json",
+      "grading_basis_missing": null,
+      "id": "sc_reorder_point_coverage",
+      "last_known": null,
+      "metric_status": "partial",
+      "name": "Reorder-point coverage",
+      "owner": null,
+      "owner_proposed_note": "[Kendricks or Lan]",
+      "owner_status": "not_set",
+      "proposed_note": "No target stated",
+      "query_untested": false,
+      "source": "ITEM_PLANNING_PARAMETERS (schema RAW.SUPABASE_PURCHASING assumed)",
+      "source_freshness": null,
+      "source_stale_after_days": null,
+      "source_type": "warehouse",
+      "stale": false,
+      "stale_after_days": 2,
+      "status": "no_data",
+      "status_reason": null,
+      "target": null,
+      "target_display": "target not set",
+      "target_not_set_reason": null,
+      "target_parameters_not_set": [],
+      "target_status": "not_set",
+      "team": "supply_chain",
+      "tested": false,
+      "threshold_status": "not_set",
+      "thresholds": null,
+      "tier": "supporting",
+      "trend": "none",
+      "trend_good": null,
+      "trend_vs": null,
+      "unit": "percent",
+      "value": null,
+      "warnings": []
+    },
+    {
+      "as_of": null,
+      "derivation": null,
+      "direction": "higher_better",
+      "display": "no data",
+      "gap_code": "table_empty",
+      "gap_kind": "no_data",
+      "gap_reason": "manual/inventory_health.csv has no usable rows on or before 2026-12-30",
+      "grading_basis_missing": null,
+      "id": "sc_inventory_accuracy",
+      "last_known": null,
+      "metric_status": "manual",
+      "name": "Inventory accuracy",
+      "owner": null,
+      "owner_proposed_note": "[Kendricks or Lan]",
+      "owner_status": "not_set",
+      "proposed_note": "No target stated",
+      "query_untested": false,
+      "source": "manual entry (manual/inventory_health.csv)",
+      "source_freshness": null,
+      "source_stale_after_days": null,
+      "source_type": "manual",
+      "stale": false,
+      "stale_after_days": 35,
+      "status": "no_data",
+      "status_reason": null,
+      "target": null,
+      "target_display": "target not set",
+      "target_not_set_reason": null,
+      "target_parameters_not_set": [],
+      "target_status": "not_set",
+      "team": "supply_chain",
+      "tested": false,
+      "threshold_status": "not_set",
+      "thresholds": null,
+      "tier": "supporting",
+      "trend": "none",
+      "trend_good": null,
+      "trend_vs": null,
+      "unit": "percent",
+      "value": null,
+      "warnings": []
+    },
+    {
+      "as_of": null,
+      "derivation": null,
+      "direction": "lower_better",
+      "display": "no data",
+      "gap_code": "table_empty",
+      "gap_kind": "no_data",
+      "gap_reason": "manual/headcount.csv has no usable rows on or before 2026-12-30",
+      "grading_basis_missing": null,
+      "id": "hc_headcount_over_baseline",
+      "last_known": null,
+      "metric_status": "manual",
+      "name": "Headcount over start-of-year baseline (excluding field technicians)",
+      "owner": "Jeff",
+      "owner_proposed_note": null,
+      "owner_status": "set",
+      "proposed_note": null,
+      "query_untested": false,
+      "source": "manual entry (manual/headcount.csv)",
+      "source_freshness": null,
+      "source_stale_after_days": null,
+      "source_type": "manual",
+      "stale": false,
+      "stale_after_days": 35,
+      "status": "no_data",
+      "status_reason": null,
+      "target": 0,
+      "target_display": "0",
+      "target_not_set_reason": null,
+      "target_parameters_not_set": [],
+      "target_status": "set",
+      "team": "ops",
+      "tested": false,
+      "threshold_status": "derived_from_stated_target",
+      "thresholds": {
+        "green": 0,
+        "yellow": null
+      },
+      "tier": "supporting",
+      "trend": "none",
+      "trend_good": null,
+      "trend_vs": null,
+      "unit": "count",
+      "value": null,
+      "warnings": []
+    },
+    {
+      "as_of": null,
+      "derivation": null,
+      "direction": "neutral",
+      "display": "no data",
+      "gap_code": "table_empty",
+      "gap_kind": "no_data",
+      "gap_reason": "manual/headcount.csv has no usable rows on or before 2026-12-30",
+      "grading_basis_missing": null,
+      "id": "hc_field_technicians",
+      "last_known": null,
+      "metric_status": "manual",
+      "name": "Field technician headcount",
+      "owner": "Jeff",
+      "owner_proposed_note": null,
+      "owner_status": "set",
+      "proposed_note": "No target stated; field technicians are the exception to the cap",
+      "query_untested": false,
+      "source": "manual entry (manual/headcount.csv)",
+      "source_freshness": null,
+      "source_stale_after_days": null,
+      "source_type": "manual",
+      "stale": false,
+      "stale_after_days": 35,
+      "status": "no_data",
+      "status_reason": null,
+      "target": null,
+      "target_display": "target not set",
+      "target_not_set_reason": null,
+      "target_parameters_not_set": [],
+      "target_status": "not_set",
+      "team": "ops",
+      "tested": false,
+      "threshold_status": "not_set",
+      "thresholds": null,
+      "tier": "supporting",
+      "trend": "none",
+      "trend_good": null,
+      "trend_vs": null,
+      "unit": "count",
+      "value": null,
+      "warnings": []
+    },
+    {
+      "as_of": null,
+      "derivation": null,
+      "direction": "lower_better",
+      "display": "no data",
+      "gap_code": "table_empty",
+      "gap_kind": "no_data",
+      "gap_reason": "manual/off_plan_items.csv has no usable rows on or before 2026-12-30",
+      "grading_basis_missing": null,
+      "id": "ops_off_plan_items_open",
+      "last_known": null,
+      "metric_status": "manual",
+      "name": "Open off-plan items from leaders' plans",
+      "owner": "Jeff",
+      "owner_proposed_note": null,
+      "owner_status": "set",
+      "proposed_note": "No target stated",
+      "query_untested": false,
+      "source": "manual entry (manual/off_plan_items.csv)",
+      "source_freshness": null,
+      "source_stale_after_days": null,
+      "source_type": "manual",
+      "stale": false,
+      "stale_after_days": 10,
+      "status": "no_data",
+      "status_reason": null,
+      "target": null,
+      "target_display": "target not set",
+      "target_not_set_reason": null,
+      "target_parameters_not_set": [],
+      "target_status": "not_set",
+      "team": "ops",
+      "tested": false,
+      "threshold_status": "not_set",
+      "thresholds": null,
+      "tier": "supporting",
+      "trend": "none",
+      "trend_good": null,
+      "trend_vs": null,
+      "unit": "count",
+      "value": null,
+      "warnings": []
+    }
+  ],
+  "off_plan": [],
+  "period": {
+    "end": "2027-12-31",
+    "start": "2027-01-01"
+  },
+  "snapshot_date": "2026-12-30",
+  "status_counts": {
+    "green": 0,
+    "no_data": 27,
+    "not_graded": 0,
+    "red": 0,
+    "target_not_set": 0,
+    "yellow": 0
+  },
+  "targets_not_set": [
+    {
+      "label": "target",
+      "metric_id": "ops_delivered_paid_revenue",
+      "name": "Delivered-and-paid revenue",
+      "proposed_note": "[target, to set with Finance]",
+      "what": "target"
+    },
+    {
+      "label": "target",
+      "metric_id": "sd_would_recommend_share",
+      "name": "Site leads who would recommend Slip to another site",
+      "proposed_note": "Target to be set after the Q1 baseline",
+      "what": "target"
+    },
+    {
+      "label": "the ready window (how many days before the committed ship date a robot must be ready)",
+      "metric_id": "prod_robots_ready_early",
+      "name": "Robots ready to ship ahead of committed ship date",
+      "proposed_note": "[2 weeks]",
+      "what": "ready_lead_days"
+    },
+    {
+      "label": "target",
+      "metric_id": "sc_inventory_days_on_hand",
+      "name": "Inventory days on hand",
+      "proposed_note": "at or below [X] days on hand",
+      "what": "target"
+    },
+    {
+      "label": "target",
+      "metric_id": "fin_close_days",
+      "name": "Month-end close, business days",
+      "proposed_note": "[10] business days",
+      "what": "target"
+    },
+    {
+      "label": "the dollar threshold above which a commitment needs a cash check",
+      "metric_id": "fin_commitment_cash_check",
+      "name": "Commitments cash-checked before signing",
+      "proposed_note": "over $[X]",
+      "what": "commitment_threshold_usd"
+    },
+    {
+      "label": "target",
+      "metric_id": "co_carr_new_2027",
+      "name": "New CARR signed in 2027",
+      "proposed_note": "about $27M of new CARR in 2027 (source prompt section 1; approximate, and no monthly plan was provided)",
+      "what": "target"
+    },
+    {
+      "label": "target",
+      "metric_id": "co_carr_new_logo_2027",
+      "name": "New-logo CARR signed in 2027",
+      "proposed_note": "No new-logo plan figure was given. Implied by 'about 70% from expansion' but not stated.",
+      "what": "target"
+    },
+    {
+      "label": "target",
+      "metric_id": "co_carr_expansion_2027",
+      "name": "Expansion CARR signed in 2027",
+      "proposed_note": "No expansion plan figure was given. Implied by 'about 70% from expansion' but not stated.",
+      "what": "target"
+    },
+    {
+      "label": "target",
+      "metric_id": "dq_crm_expansion_completeness",
+      "name": "Expansion-deal data completeness",
+      "proposed_note": "No target stated. The definition of 'complete' is itself a proposal.",
+      "what": "target"
+    },
+    {
+      "label": "target",
+      "metric_id": "dq_crm_late_stage_completeness",
+      "name": "Late-stage deal data completeness",
+      "proposed_note": "No target stated. Which stages count as late-stage is not defined in the source prompt.",
+      "what": "target"
+    },
+    {
+      "label": "target",
+      "metric_id": "sd_site_no_open",
+      "name": "Open \"no\"s from sites",
+      "proposed_note": "No target stated",
+      "what": "target"
+    },
+    {
+      "label": "target",
+      "metric_id": "sc_expedite_spend",
+      "name": "Expedite spend by reason (2027 to date)",
+      "proposed_note": "No target stated. A baseline exists; it is not a target.",
+      "what": "target"
+    },
+    {
+      "label": "target",
+      "metric_id": "sc_expedite_spend_short_lead_est",
+      "name": "Short-lead PO spend, estimate (2027 to date)",
+      "proposed_note": "No target stated. A baseline exists; it is not a target.",
+      "what": "target"
+    },
+    {
+      "label": "target",
+      "metric_id": "sc_lead_time_coverage",
+      "name": "Supplier lead-time coverage",
+      "proposed_note": "No target stated",
+      "what": "target"
+    },
+    {
+      "label": "target",
+      "metric_id": "sc_reorder_point_coverage",
+      "name": "Reorder-point coverage",
+      "proposed_note": "No target stated",
+      "what": "target"
+    },
+    {
+      "label": "target",
+      "metric_id": "sc_inventory_accuracy",
+      "name": "Inventory accuracy",
+      "proposed_note": "No target stated",
+      "what": "target"
+    },
+    {
+      "label": "target",
+      "metric_id": "hc_field_technicians",
+      "name": "Field technician headcount",
+      "proposed_note": "No target stated; field technicians are the exception to the cap",
+      "what": "target"
+    },
+    {
+      "label": "target",
+      "metric_id": "ops_off_plan_items_open",
+      "name": "Open off-plan items from leaders' plans",
+      "proposed_note": "No target stated",
+      "what": "target"
+    }
+  ],
+  "teams": [
+    {
+      "headline": [
+        "ops_on_time_deployments",
+        "ops_delivered_paid_revenue"
+      ],
+      "id": "ops",
+      "name": "Ops",
+      "owner": "Jeff",
+      "owner_proposed_note": null,
+      "owner_status": "set",
+      "supporting": [
+        "hc_headcount_over_baseline",
+        "hc_field_technicians",
+        "ops_off_plan_items_open"
+      ],
+      "worst_status": "no_data"
+    },
+    {
+      "headline": [
+        "sd_would_recommend_share",
+        "sd_fleet_availability"
+      ],
+      "id": "service_delivery",
+      "name": "Service Delivery",
+      "owner": "Rasheen",
+      "owner_proposed_note": null,
+      "owner_status": "set",
+      "supporting": [
+        "sd_site_no_open"
+      ],
+      "worst_status": "no_data"
+    },
+    {
+      "headline": [
+        "prod_robots_ready_early"
+      ],
+      "id": "production",
+      "name": "Production",
+      "owner": "Drew",
+      "owner_proposed_note": null,
+      "owner_status": "set",
+      "supporting": [],
+      "worst_status": "no_data"
+    },
+    {
+      "headline": [
+        "qual_expansion_lost_to_quality",
+        "qual_carrier_mod_gates_off_schedule"
+      ],
+      "id": "quality",
+      "name": "Quality",
+      "owner": "Marques",
+      "owner_proposed_note": null,
+      "owner_status": "set",
+      "supporting": [],
+      "worst_status": "no_data"
+    },
+    {
+      "headline": [
+        "sc_deployments_late_parts",
+        "sc_inventory_days_on_hand"
+      ],
+      "id": "supply_chain",
+      "name": "Supply Chain",
+      "owner": null,
+      "owner_proposed_note": "[Kendricks or Lan]",
+      "owner_status": "not_set",
+      "supporting": [
+        "sc_expedite_spend",
+        "sc_expedite_spend_short_lead_est",
+        "sc_lead_time_coverage",
+        "sc_reorder_point_coverage",
+        "sc_inventory_accuracy"
+      ],
+      "worst_status": "no_data"
+    },
+    {
+      "headline": [
+        "fin_close_days",
+        "fin_commitment_cash_check"
+      ],
+      "id": "finance",
+      "name": "Finance",
+      "owner": "Gaby, Hannah",
+      "owner_proposed_note": null,
+      "owner_status": "set",
+      "supporting": [],
+      "worst_status": "no_data"
+    },
+    {
+      "headline": [
+        "co_carr_total",
+        "co_expansion_share"
+      ],
+      "id": "company",
+      "name": "Company goal",
+      "owner": null,
+      "owner_proposed_note": "Sales owns signing; not named in the source prompt",
+      "owner_status": "not_set",
+      "supporting": [
+        "co_carr_new_2027",
+        "co_carr_new_logo_2027",
+        "co_carr_expansion_2027",
+        "dq_crm_expansion_completeness",
+        "dq_crm_late_stage_completeness"
+      ],
+      "worst_status": "no_data"
+    }
+  ],
+  "trend_history_points": 1
+}
+</script>
+  <script type="application/json" data-inline-for="../data/focus/latest.json">{
+  "all_items_are_absence_of_data": true,
+  "constraint_of_the_day": {
+    "action": "30-minute block: enter each contracted deployment and date, or name who keeps the table.",
+    "basis": "absence_of_data",
+    "level": 1,
+    "note": "Top-ranked focus item. Proposed input for the brief's Constraint of the Day; the brief decides.",
+    "rule_id": "L1-BLIND",
+    "subject_id": "ops_on_time_deployments",
+    "tier": "P1 Drum",
+    "title": "List the contracted deployments"
+  },
+  "counts": {
+    "metrics_no_value": 27,
+    "metrics_total": 27
+  },
+  "derived_counts": [
+    {
+      "how": "headline metrics with status no_data",
+      "value": 11
+    },
+    {
+      "how": "headline metrics in the snapshot",
+      "value": 11
+    },
+    {
+      "how": "targets_not_set rows whose metric is a headline",
+      "value": 6
+    },
+    {
+      "how": "metrics in the snapshot",
+      "value": 27
+    },
+    {
+      "how": "metrics in the snapshot with value null",
+      "value": 27
+    }
+  ],
+  "dictionary_version": "1.2.0",
+  "failed": false,
+  "focus_date": "2026-12-30",
+  "generated_from": "data/snapshots/2026-12-30.json",
+  "headline": [
+    {
+      "in_md": true,
+      "md": "27 of 27 metrics have no data.",
+      "tag": "FACT",
+      "text": "No metric has a value in this snapshot (27 of 27 have no data)."
+    },
+    {
+      "in_md": true,
+      "md": "Every item below is about missing data, not a measured problem.",
+      "tag": "JUDGMENT",
+      "text": "Every item below is recommended because data is missing, not because a problem was measured."
+    }
+  ],
+  "labels": {
+    "FACT": "Read from the snapshot (or the off-plan table inside it). Traceable to a named source.",
+    "JUDGMENT": "The engine's rule, proposed line or reading. A proposal, not a measurement."
+  },
+  "last_checked": {
+    "facts": [
+      {
+        "id": "crm_open",
+        "related_metrics": [
+          "dq_crm_late_stage_completeness"
+        ],
+        "source": null,
+        "text": "169 open opportunities, about $55.8M annual value. Units by product on 37, target ship date on 3, forecast category on 2, payment terms on 1, close date missing on 19.",
+        "topic": "CRM, all open opportunities"
+      },
+      {
+        "id": "crm_expansion",
+        "related_metrics": [
+          "dq_crm_expansion_completeness"
+        ],
+        "source": null,
+        "text": "65 expansion deals ($22.1M): 9 have units, 2 have ship dates, 0 have a forecast category.",
+        "topic": "CRM, expansion deals"
+      },
+      {
+        "id": "fleet",
+        "related_metrics": [
+          "sd_fleet_availability"
+        ],
+        "source": null,
+        "text": "29 SlipLifts deployed at customers; all 29 show IN_ROTATION = false, so that flag is not used for lifts. 97 carriers (trays) deployed at customers; the 9 at SpaceX and the 1 at Wayfair are marked not operational.",
+        "topic": "Fleet"
+      },
+      {
+        "id": "csat",
+        "related_metrics": [
+          "sd_would_recommend_share"
+        ],
+        "source": null,
+        "text": "12 responses in six months, none since Sep 24, no customer names. Too thin for a metric.",
+        "topic": "CSAT"
+      },
+      {
+        "id": "lead_times",
+        "related_metrics": [
+          "sc_lead_time_coverage"
+        ],
+        "source": null,
+        "text": "Lead times on about 63% of parts (2,149 of 3,394), median 14 days.",
+        "topic": "Supplier lead times"
+      },
+      {
+        "id": "reorder_points",
+        "related_metrics": [
+          "sc_reorder_point_coverage"
+        ],
+        "source": null,
+        "text": "Reorder points on 2 of 797 items.",
+        "topic": "Reorder points"
+      },
+      {
+        "id": "expedite_baseline",
+        "related_metrics": [
+          "sc_expedite_spend",
+          "sc_expedite_spend_short_lead_est"
+        ],
+        "source": "00-brief/source_prompt.md, section 1 (Supporting signals). Stated there as a baseline; it is not one of the section 3 facts checked Dec 21-28.",
+        "text": "About $360K last year, an estimate: POs issued under 14 days against a 20-day average supplier lead time.",
+        "topic": "Expedite spend baseline"
+      }
+    ],
+    "file": "data/context/last_known_2026-12-28.json",
+    "label": "Last checked Dec 21-28, 2026, not re-verified",
+    "line_in_markdown": null,
+    "reverified": false,
+    "reverify_attempt": "2026-12-30: blocked. No CRM or warehouse tool was reachable, so none of these figures was re-checked.",
+    "source": "00-brief/source_prompt.md, section 3 (Known data facts, checked Dec 21-28, 2026; re-verify)",
+    "use": "Context only. These are never metric values and are never graded or trended. snapshot.py does not read this file."
+  },
+  "markdown": {
+    "chars": 1231,
+    "est_height_px": 830.5,
+    "est_panel_height_px": 818,
+    "file": "data/focus/2026-12-30.md",
+    "fits_one_screen": true,
+    "hard_cap_chars": 1600,
+    "height_basis": "est_height_px: the note as plain markdown at 390 px wide, 16 px type. est_panel_height_px: the note in the scoreboard's focus panel, heading to end of note. Text metrics: Chromium 159.0.8154.112, deviceScaleFactor 1, font-family system-ui,sans-serif; validation/font_metrics_v2.json, 2026-12-30",
+    "items_as_title_only": 3,
+    "items_counted_only": 0,
+    "items_in_full": 2,
+    "items_with_do_line_only": 0,
+    "max_height_px": 844,
+    "sections_within_target_words": true,
+    "target_words": 180,
+    "target_words_applies_to": "each section",
+    "text": "**Focus 2026-12-30.** FACT 27 of 27 metrics have no data. JUDGMENT Every item below is about missing data, not a measured problem.\n\n## Today\n**1. List the contracted deployments** (L1-BLIND, P1)\n**Why:** FACT On-time deployments: no data, the table is empty (manual/deployments.csv). JUDGMENT Until listed, a threatened date cannot be seen.\n**Owner:** FACT Jeff. JUDGMENT Jeff acts: his decision.\n**Do:** JUDGMENT 30-minute block: enter each contracted deployment and date, or name who keeps the table.\n**Change:** JUDGMENT Drops when the table is current.\n\n**2. Get the expansion-deal CRM check run** (L2-BLIND-EXP, P1)\n**Why:** FACT Expansion-deal CRM completeness: no data, no query result for this date (OPPORTUNITIES + OPPORTUNITY_LINES). JUDGMENT Nobody can say if builds and buys are planned blind.\n**Owner:** FACT No owner named. JUDGMENT Jeff acts: crosses teams.\n**Do:** JUDGMENT Decide who runs the read-only CRM completeness query, and by when.\n**Change:** JUDGMENT Drops when the check has a current result.\n\n## This week\n3. Get the headline tables started\n\n## This month\n4. Set the open headline targets\n5. Record the headcount baseline\n\nFull detail for This week and This month is on the scoreboard and in the JSON.\n",
+    "words": 191,
+    "words_by_section": {
+      "month": 11,
+      "today": 128,
+      "week": 6
+    }
+  },
+  "not_recommended": [],
+  "not_shown": [],
+  "quiet": false,
+  "ranked": [
+    {
+      "basis": "absence_of_data",
+      "level": 1,
+      "rank": 1,
+      "rule_id": "L1-BLIND",
+      "section": "today",
+      "subject_id": "ops_on_time_deployments",
+      "tier": "P1 Drum"
+    },
+    {
+      "basis": "absence_of_data",
+      "level": 2,
+      "rank": 2,
+      "rule_id": "L2-BLIND-EXP",
+      "section": "today",
+      "subject_id": "dq_crm_expansion_completeness",
+      "tier": "P1 Drum"
+    },
+    {
+      "basis": "absence_of_data",
+      "level": 3,
+      "rank": 3,
+      "rule_id": "L3-BLIND",
+      "section": "week",
+      "subject_id": "L3-BLIND",
+      "tier": "P2 Buffer"
+    },
+    {
+      "basis": "absence_of_data",
+      "level": 3,
+      "rank": 4,
+      "rule_id": "L3-TARGETS",
+      "section": "month",
+      "subject_id": "L3-TARGETS",
+      "tier": "P3 Release"
+    },
+    {
+      "basis": "absence_of_data",
+      "level": 5,
+      "rank": 5,
+      "rule_id": "L5-BLIND",
+      "section": "month",
+      "subject_id": "hc_headcount_over_baseline",
+      "tier": "P3 Release"
+    }
+  ],
+  "rules_version": "1.0.0",
+  "rules_without_signal": [
+    {
+      "id": "L4-HANDOFF",
+      "level": 4,
+      "needs": "A handoff metric or table. None is defined in metrics.yaml.",
+      "what": "Solutions Engineering to Service Delivery handoff"
+    },
+    {
+      "id": "L1-EARLY",
+      "level": 1,
+      "needs": "A leading signal. Level 1 fires on on-time deployments only after a contracted date has passed; before that it relies on robots-ready-early and on leaders' off-plan items. No rule looks ahead at upcoming contracted dates.",
+      "what": "A contracted deployment date that is under threat but not yet missed"
+    },
+    {
+      "id": "L2-BLIND-CARR",
+      "level": 2,
+      "needs": "A rule. Today nothing is raised when the two company-goal metrics have no value; only the CRM completeness checks have a no-data rule at level 2.",
+      "what": "CARR signed or expansion share with no data"
+    }
+  ],
+  "sections": {
+    "month": {
+      "cap": 3,
+      "items": [
+        {
+          "action": {
+            "by": "Jeff",
+            "sends_anything": false,
+            "sentences": [
+              {
+                "in_md": true,
+                "tag": "JUDGMENT",
+                "text": "30-minute block: set or assign each open target and parameter."
+              }
+            ],
+            "type": "block_30"
+          },
+          "basis": "absence_of_data",
+          "change": [
+            {
+              "in_md": true,
+              "tag": "JUDGMENT",
+              "text": "Drops when all are set."
+            }
+          ],
+          "horizon": "month",
+          "in_markdown_in_full": false,
+          "level": 3,
+          "markdown_form": "title",
+          "metric": null,
+          "number": 4,
+          "off_plan_item": null,
+          "owner": {
+            "jeff_reason": "his_decision",
+            "jeff_role": "personal",
+            "name": "Jeff",
+            "note": null,
+            "sentences": [
+              {
+                "in_md": true,
+                "md": "Jeff acts: his decision.",
+                "tag": "JUDGMENT",
+                "text": "Jeff acts himself: it needs his decision."
+              }
+            ]
+          },
+          "rank": 4,
+          "rule_id": "L3-TARGETS",
+          "section": "month",
+          "subject": {
+            "id": "L3-TARGETS",
+            "kind": "group",
+            "metric_ids": [
+              "ops_delivered_paid_revenue",
+              "sd_would_recommend_share",
+              "prod_robots_ready_early",
+              "sc_inventory_days_on_hand",
+              "fin_close_days",
+              "fin_commitment_cash_check"
+            ]
+          },
+          "tier": "P3 Release",
+          "tier_code": "P3",
+          "title": "Set the open headline targets",
+          "why": [
+            {
+              "in_md": true,
+              "tag": "FACT",
+              "text": "6 headline targets or parameters are not set."
+            },
+            {
+              "in_md": false,
+              "tag": "FACT",
+              "text": "They are: Delivered-and-paid revenue (target, note: [target, to set with Finance]); Would-recommend share (target, note: Target to be set after the Q1 baseline); Robots ready early (the ready window (how many days before the committed ship date a robot must be ready), note: [2 weeks]); Inventory days on hand (target, note: at or below [X] days on hand); Month-end close (target, note: [10] business days); Commitments cash-checked (the dollar threshold above which a commitment needs a cash check, note: over $[X])."
+            },
+            {
+              "in_md": true,
+              "tag": "JUDGMENT",
+              "text": "A headline with no target cannot be graded."
+            },
+            {
+              "in_md": false,
+              "tag": "JUDGMENT",
+              "text": "This is recommended because data is missing, not because a problem was measured."
+            }
+          ]
+        },
+        {
+          "action": {
+            "by": "Jeff",
+            "sends_anything": false,
+            "sentences": [
+              {
+                "in_md": true,
+                "tag": "JUDGMENT",
+                "text": "30-minute block: enter baseline and current headcount per team."
+              }
+            ],
+            "type": "block_30"
+          },
+          "basis": "absence_of_data",
+          "change": [
+            {
+              "in_md": true,
+              "tag": "JUDGMENT",
+              "text": "Drops when both are entered."
+            }
+          ],
+          "horizon": "month",
+          "in_markdown_in_full": false,
+          "level": 5,
+          "markdown_form": "title",
+          "metric": {
+            "as_of": null,
+            "display": "no data",
+            "gap_code": "table_empty",
+            "gap_reason": "manual/headcount.csv has no usable rows on or before 2026-12-30",
+            "id": "hc_headcount_over_baseline",
+            "name": "Headcount over start-of-year baseline (excluding field technicians)",
+            "source": "manual entry (manual/headcount.csv)",
+            "source_freshness": null,
+            "stale": false,
+            "status": "no_data",
+            "status_reason": null,
+            "target_display": "0",
+            "team": "ops",
+            "threshold_status": "derived_from_stated_target",
+            "tier": "supporting",
+            "trend": "none",
+            "trend_good": null,
+            "trend_vs": null,
+            "value": null
+          },
+          "number": 5,
+          "off_plan_item": null,
+          "owner": {
+            "jeff_reason": "his_decision",
+            "jeff_role": "personal",
+            "name": "Jeff",
+            "note": null,
+            "sentences": [
+              {
+                "in_md": true,
+                "md": "Jeff.",
+                "tag": "FACT",
+                "text": "Jeff owns it."
+              },
+              {
+                "in_md": true,
+                "md": "Jeff acts: his decision.",
+                "tag": "JUDGMENT",
+                "text": "Jeff acts himself: it needs his decision."
+              }
+            ]
+          },
+          "rank": 5,
+          "rule_id": "L5-BLIND",
+          "section": "month",
+          "subject": {
+            "id": "hc_headcount_over_baseline",
+            "kind": "metric",
+            "metric_ids": [
+              "hc_headcount_over_baseline"
+            ]
+          },
+          "tier": "P3 Release",
+          "tier_code": "P3",
+          "title": "Record the headcount baseline",
+          "why": [
+            {
+              "in_md": true,
+              "md": "Headcount over baseline: no data, the table is empty (manual/headcount.csv).",
+              "tag": "FACT",
+              "text": "Headcount over baseline: no data, the table is empty (source: manual/headcount.csv)."
+            },
+            {
+              "in_md": true,
+              "tag": "JUDGMENT",
+              "text": "Without baseline and current counts the cap cannot be checked."
+            },
+            {
+              "in_md": false,
+              "tag": "JUDGMENT",
+              "text": "This is recommended because data is missing, not because a problem was measured."
+            }
+          ]
+        }
+      ],
+      "title": "This month"
+    },
+    "today": {
+      "cap": 2,
+      "items": [
+        {
+          "action": {
+            "by": "Jeff",
+            "sends_anything": false,
+            "sentences": [
+              {
+                "in_md": true,
+                "tag": "JUDGMENT",
+                "text": "30-minute block: enter each contracted deployment and date, or name who keeps the table."
+              }
+            ],
+            "type": "block_30"
+          },
+          "basis": "absence_of_data",
+          "change": [
+            {
+              "in_md": true,
+              "tag": "JUDGMENT",
+              "text": "Drops when the table is current."
+            }
+          ],
+          "horizon": "today",
+          "in_markdown_in_full": true,
+          "level": 1,
+          "markdown_form": "full",
+          "metric": {
+            "as_of": null,
+            "display": "no data",
+            "gap_code": "table_empty",
+            "gap_reason": "manual/deployments.csv has no usable rows on or before 2026-12-30",
+            "id": "ops_on_time_deployments",
+            "name": "Deployments delivered on or before contracted date",
+            "source": "manual entry (manual/deployments.csv)",
+            "source_freshness": null,
+            "stale": false,
+            "status": "no_data",
+            "status_reason": null,
+            "target_display": "100.0%",
+            "team": "ops",
+            "threshold_status": "proposed",
+            "tier": "headline",
+            "trend": "none",
+            "trend_good": null,
+            "trend_vs": null,
+            "value": null
+          },
+          "number": 1,
+          "off_plan_item": null,
+          "owner": {
+            "jeff_reason": "his_decision",
+            "jeff_role": "personal",
+            "name": "Jeff",
+            "note": null,
+            "sentences": [
+              {
+                "in_md": true,
+                "md": "Jeff.",
+                "tag": "FACT",
+                "text": "Jeff owns it."
+              },
+              {
+                "in_md": true,
+                "md": "Jeff acts: his decision.",
+                "tag": "JUDGMENT",
+                "text": "Jeff acts himself: it needs his decision."
+              }
+            ]
+          },
+          "rank": 1,
+          "rule_id": "L1-BLIND",
+          "section": "today",
+          "subject": {
+            "id": "ops_on_time_deployments",
+            "kind": "metric",
+            "metric_ids": [
+              "ops_on_time_deployments"
+            ]
+          },
+          "tier": "P1 Drum",
+          "tier_code": "P1",
+          "title": "List the contracted deployments",
+          "why": [
+            {
+              "in_md": true,
+              "md": "On-time deployments: no data, the table is empty (manual/deployments.csv).",
+              "tag": "FACT",
+              "text": "On-time deployments: no data, the table is empty (source: manual/deployments.csv)."
+            },
+            {
+              "in_md": true,
+              "tag": "JUDGMENT",
+              "text": "Until listed, a threatened date cannot be seen."
+            },
+            {
+              "in_md": false,
+              "tag": "JUDGMENT",
+              "text": "This is recommended because data is missing, not because a problem was measured."
+            }
+          ]
+        },
+        {
+          "action": {
+            "by": "Jeff",
+            "sends_anything": false,
+            "sentences": [
+              {
+                "in_md": true,
+                "tag": "JUDGMENT",
+                "text": "Decide who runs the read-only CRM completeness query, and by when."
+              }
+            ],
+            "type": "decision"
+          },
+          "basis": "absence_of_data",
+          "change": [
+            {
+              "in_md": true,
+              "tag": "JUDGMENT",
+              "text": "Drops when the check has a current result."
+            }
+          ],
+          "horizon": "today",
+          "in_markdown_in_full": true,
+          "level": 2,
+          "markdown_form": "full",
+          "metric": {
+            "as_of": null,
+            "display": "no data",
+            "gap_code": "raw_missing",
+            "gap_reason": "no query result at data/raw/2026-12-30/dq_crm_expansion_completeness.json",
+            "id": "dq_crm_expansion_completeness",
+            "name": "Expansion-deal data completeness",
+            "source": "RAW.SUPABASE_CRM.OPPORTUNITIES + RAW.SUPABASE_CRM.OPPORTUNITY_LINES",
+            "source_freshness": null,
+            "stale": false,
+            "status": "no_data",
+            "status_reason": null,
+            "target_display": "target not set",
+            "team": "company",
+            "threshold_status": "not_set",
+            "tier": "supporting",
+            "trend": "none",
+            "trend_good": null,
+            "trend_vs": null,
+            "value": null
+          },
+          "number": 2,
+          "off_plan_item": null,
+          "owner": {
+            "jeff_reason": "crosses_teams",
+            "jeff_role": "personal",
+            "name": null,
+            "note": "Sales or RevOps; owner not named in the source prompt",
+            "sentences": [
+              {
+                "in_md": true,
+                "md": "No owner named.",
+                "tag": "FACT",
+                "text": "No owner is named (note in the dictionary: Sales or RevOps; owner not named in the source prompt)."
+              },
+              {
+                "in_md": true,
+                "md": "Jeff acts: crosses teams.",
+                "tag": "JUDGMENT",
+                "text": "Jeff acts himself: it crosses teams."
+              }
+            ]
+          },
+          "rank": 2,
+          "rule_id": "L2-BLIND-EXP",
+          "section": "today",
+          "subject": {
+            "id": "dq_crm_expansion_completeness",
+            "kind": "metric",
+            "metric_ids": [
+              "dq_crm_expansion_completeness"
+            ]
+          },
+          "tier": "P1 Drum",
+          "tier_code": "P1",
+          "title": "Get the expansion-deal CRM check run",
+          "why": [
+            {
+              "in_md": true,
+              "md": "Expansion-deal CRM completeness: no data, no query result for this date (OPPORTUNITIES + OPPORTUNITY_LINES).",
+              "tag": "FACT",
+              "text": "Expansion-deal CRM completeness: no data, no query result for this date (source: RAW.SUPABASE_CRM.OPPORTUNITIES + RAW.SUPABASE_CRM.OPPORTUNITY_LINES)."
+            },
+            {
+              "in_md": true,
+              "tag": "JUDGMENT",
+              "text": "Nobody can say if builds and buys are planned blind."
+            },
+            {
+              "in_md": false,
+              "tag": "JUDGMENT",
+              "text": "This is recommended because data is missing, not because a problem was measured."
+            }
+          ]
+        }
+      ],
+      "title": "Today"
+    },
+    "week": {
+      "cap": 3,
+      "items": [
+        {
+          "action": {
+            "by": "Jeff",
+            "sends_anything": false,
+            "sentences": [
+              {
+                "in_md": true,
+                "tag": "JUDGMENT",
+                "text": "Draft one message to the leaders: who keeps each table, first entry by when."
+              }
+            ],
+            "type": "message"
+          },
+          "basis": "absence_of_data",
+          "change": [
+            {
+              "in_md": true,
+              "tag": "JUDGMENT",
+              "text": "Drops when every headline has a value."
+            }
+          ],
+          "horizon": "week",
+          "in_markdown_in_full": false,
+          "level": 3,
+          "markdown_form": "title",
+          "metric": null,
+          "number": 3,
+          "off_plan_item": null,
+          "owner": {
+            "jeff_reason": "crosses_teams",
+            "jeff_role": "personal",
+            "name": "Jeff",
+            "note": null,
+            "sentences": [
+              {
+                "in_md": true,
+                "md": "Jeff acts: crosses teams.",
+                "tag": "JUDGMENT",
+                "text": "Jeff acts himself: it crosses teams."
+              }
+            ]
+          },
+          "rank": 3,
+          "rule_id": "L3-BLIND",
+          "section": "week",
+          "subject": {
+            "id": "L3-BLIND",
+            "kind": "group",
+            "metric_ids": [
+              "ops_on_time_deployments",
+              "ops_delivered_paid_revenue",
+              "sd_would_recommend_share",
+              "sd_fleet_availability",
+              "prod_robots_ready_early",
+              "qual_expansion_lost_to_quality",
+              "qual_carrier_mod_gates_off_schedule",
+              "sc_deployments_late_parts",
+              "sc_inventory_days_on_hand",
+              "fin_close_days",
+              "fin_commitment_cash_check"
+            ]
+          },
+          "tier": "P2 Buffer",
+          "tier_code": "P2",
+          "title": "Get the headline tables started",
+          "why": [
+            {
+              "in_md": true,
+              "tag": "FACT",
+              "text": "11 of 11 headline components have no data."
+            },
+            {
+              "in_md": false,
+              "tag": "FACT",
+              "text": "They are: On-time deployments; Delivered-and-paid revenue; Would-recommend share; Fleet availability; Robots ready early; Product \"no\"s past 30 days; Carrier-mod gates off schedule; Deployments late for parts; Inventory days on hand; Month-end close; Commitments cash-checked."
+            },
+            {
+              "in_md": false,
+              "tag": "FACT",
+              "text": "Already covered by an item above: On-time deployments."
+            },
+            {
+              "in_md": true,
+              "tag": "JUDGMENT",
+              "text": "A headline with no data cannot go red."
+            },
+            {
+              "in_md": false,
+              "tag": "JUDGMENT",
+              "text": "This is recommended because data is missing, not because a problem was measured."
+            }
+          ]
+        }
+      ],
+      "title": "This week"
+    }
+  },
+  "sends_anything": false,
+  "snapshot_date": "2026-12-30",
+  "suppressed": [
+    {
+      "by": "L2-BLIND-EXP",
+      "reason": "one ask covers both; see L2-BLIND-EXP",
+      "rule_id": "L2-BLIND-LATE"
+    }
+  ]
+}
+</script>
+  <script>(function () {
+  "use strict";
+  var blocks = document.querySelectorAll('script[type="application/json"][data-inline-for]');
+  var inlined = {};
+  for (var i = 0; i < blocks.length; i++) inlined[blocks[i].getAttribute("data-inline-for")] = blocks[i];
+  var missing = [];
+  window.fetch = function (url) {
+    var key = String(url);
+    if (Object.prototype.hasOwnProperty.call(inlined, key)) {
+      var text = inlined[key].textContent;
+      return Promise.resolve({
+        ok: true, status: 200,
+        json: function () { return Promise.resolve(JSON.parse(text)); },
+        text: function () { return Promise.resolve(text); }
+      });
+    }
+    if (missing.indexOf(key) !== -1) {
+      return Promise.resolve({ ok: false, status: 404 });
+    }
+    return Promise.reject(new TypeError("standalone file: no request is made for " + key));
+  };
+})();</script>
+  <script>/* 2027 Ops Scoreboard. Vanilla JS, no dependencies, no external requests.
+   Reads two JSON files and renders them. It computes no metric: every number shown is a
+   value, count or text that is already in those files. */
+"use strict";
+
+/* The only place paths live. To port to a SlipOS Custom App, change these two lines
+   (or replace loadJson) so the snapshot and focus JSON come from wherever the scheduled
+   job puts them. See site/README.md. */
+const CONFIG = {
+  snapshotUrl: "../data/latest.json",
+  focusUrl: "../data/focus/latest.json",
+  /* A snapshot older than this many days (by the viewer's own calendar date) is shown with a
+     "not current" banner and muted status chips. One day allows for a run late the night before. */
+  staleAfterDays: 1,
+};
+
+const STATUS = {
+  red: "Off target",
+  yellow: "At risk",
+  green: "On target",
+  not_graded: "Not graded",
+  target_not_set: "Target not set",
+  no_data: "No data",
+};
+const STATUS_ORDER = ["red", "yellow", "green", "not_graded", "target_not_set", "no_data"];
+const SOURCE_STATE = { fresh: "Current", partial: "Partly current", stale: "Has a stale input", no_data: "No data" };
+const SOURCE_STATE_STATUS = { fresh: "green", partial: "yellow", stale: "red", no_data: "no_data" };
+const ACTION_LABEL = { message: "A message to draft", decision: "A decision", block_30: "A 30-minute block" };
+const JEFF_REASON = { crosses_teams: "it crosses teams", his_decision: "it needs his decision", constraint: "it is the constraint" };
+
+/* ---------- tiny DOM helpers (text is always set as text, never as HTML) ---------- */
+function el(tag, attrs, ...children) {
+  const node = document.createElement(tag);
+  if (attrs) {
+    for (const [k, v] of Object.entries(attrs)) {
+      if (v === null || v === undefined || v === false) continue;
+      if (k === "class") node.className = v;
+      else if (k === "text") node.textContent = v;
+      else if (k === "style") node.style.cssText = v;   // CSSOM, so it works under a strict CSP
+      else node.setAttribute(k, v === true ? "" : String(v));
+    }
+  }
+  for (const child of children.flat()) {
+    if (child === null || child === undefined || child === false) continue;
+    node.append(child instanceof Node ? child : document.createTextNode(String(child)));
+  }
+  return node;
+}
+function clear(node) { while (node.firstChild) node.removeChild(node.firstChild); return node; }
+function byId(id) { return document.getElementById(id); }
+function has(v) { return v !== null && v !== undefined && v !== ""; }
+function plural(n, one, many) { return n === 1 ? one : many; }
+
+/* ---------- how old is the snapshot, by the viewer's own date ---------- */
+/* "Today" is the viewer's local calendar date. FOR TESTING ONLY it can be overridden with
+   ?today=YYYY-MM-DD in the page address; the banner then says the date was overridden. */
+function viewerToday() {
+  const forced = new URLSearchParams(window.location.search).get("today");
+  if (forced && /^\d{4}-\d{2}-\d{2}$/.test(forced) && !Number.isNaN(Date.parse(forced + "T00:00:00Z"))) {
+    return { date: forced, overridden: true };
+  }
+  const now = new Date();
+  const pad = (n) => String(n).padStart(2, "0");
+  return { date: now.getFullYear() + "-" + pad(now.getMonth() + 1) + "-" + pad(now.getDate()), overridden: false };
+}
+function ageInDays(dateText, today) {
+  const a = Date.parse(dateText + "T00:00:00Z"), b = Date.parse(today + "T00:00:00Z");
+  if (Number.isNaN(a) || Number.isNaN(b)) return null;
+  return Math.round((b - a) / 86400000);
+}
+function staleBanner(what, dateText) {
+  const today = viewerToday();
+  const age = ageInDays(dateText, today.date);
+  if (age === null || age <= CONFIG.staleAfterDays) return null;
+  return el("div", { class: "banner stale", role: "alert", "data-stale-days": age },
+    el("strong", { text: what + " is " + age + " days old. Values are not current." }),
+    "It is dated " + dateText + "; today is " + today.date + (today.overridden ? " (date set in the page address, for testing)" : "") +
+    ". Colours and statuses below describe that day, not today. Run the snapshot again before acting on them.");
+}
+
+function chip(status, text, extraClass) {
+  return el("span", { class: "chip" + (extraClass ? " " + extraClass : ""), "data-status": status },
+    el("span", { class: "ico", "data-status": status, "aria-hidden": "true" }),
+    el("span", { text: text || STATUS[status] || status }));
+}
+
+function kv(pairs) {
+  const dl = el("dl", { class: "kv" });
+  for (const [k, v] of pairs) {
+    if (!has(v)) continue;
+    dl.append(el("dt", { text: k }), el("dd", null, v));
+  }
+  return dl;
+}
+
+/* ---------- metric pieces ---------- */
+function ownerText(m) {
+  if (has(m.owner)) return m.owner + (m.owner_status === "proposed" ? " (proposed)" : "");
+  return "Owner not set" + (has(m.owner_proposed_note) ? " (" + m.owner_proposed_note + ")" : "");
+}
+
+function trendNode(m) {
+  if (!m.trend || m.trend === "none") return el("span", { class: "trend muted", text: "No trend yet" });
+  const arrow = { up: "\u2191", down: "\u2193", flat: "\u2192" }[m.trend] || "";
+  let word = { up: "Up", down: "Down", flat: "Flat" }[m.trend] || m.trend;
+  if (m.trend_good === true) word += ", better";
+  if (m.trend_good === false) word += ", worse";
+  const since = m.trend_vs && m.trend_vs.date ? " since " + m.trend_vs.date : "";
+  return el("span", { class: "trend", "data-good": m.trend_good === null || m.trend_good === undefined ? null : String(m.trend_good) },
+    arrow + " " + word + since);
+}
+
+function valueText(m) {
+  if (m.value === null || m.value === undefined) {
+    return m.display === "target not set" ? "Not computed" : "No data";
+  }
+  return m.display;
+}
+
+function thresholdText(m) {
+  const t = m.thresholds;
+  if (!t) return null;
+  const up = m.direction !== "lower_better";
+  const sign = up ? "at or above " : "at or under ";
+  let text = "Green " + sign + t.green;
+  text += has(t.yellow) ? "; yellow " + sign + t.yellow + "; otherwise red" : "; otherwise red (no yellow band)";
+  if (m.plan_to_date !== undefined) text += ". Measured as percent of plan-to-date";
+  const how = { proposed: "proposed, not agreed", derived_from_stated_target: "taken from the stated target, not yet signed off" }[m.threshold_status];
+  return text + (how ? " (" + how + ")" : "");
+}
+
+function rowsList(rows) {
+  const ul = el("ul", { class: "rows" });
+  for (const row of rows) {
+    const bits = Object.entries(row).filter(([, v]) => has(v)).map(([k, v]) => k.replace(/_/g, " ") + ": " + v);
+    ul.append(el("li", { text: bits.join(" \u00b7 ") }));
+  }
+  return ul;
+}
+
+function howDetails(m) {
+  const inner = el("div", { class: "inner" });
+  const lk = m.last_known;
+  const base = m.baseline;
+  inner.append(kv([
+    ["Owner", ownerText(m)],
+    ["How computed", m.derivation],
+    ["Why no value", m.value === null || m.value === undefined ? m.gap_reason : null],
+    ["Source", m.source],
+    ["Source data as of", m.source_freshness],
+    ["Target", targetText(m) + (has(m.proposed_note) && m.target_status !== "set" ? ". Note, not a target: " + m.proposed_note : "")],
+    ["Grading basis", has(m.grading_basis_missing) ? "Not supplied: " + m.grading_basis_missing : null],
+    ["Bands", thresholdText(m)],
+    ["Grading", m.status_reason && m.status_reason !== m.gap_reason ? m.status_reason : null],
+    ["Last known", lk ? lk.display + " as of " + (lk.as_of || "unknown date") + ". Stale, shown for context only" : null],
+    ["Baseline", base ? baselineText(base) : null],
+    ["Query", m.source_type === "manual" ? null : (m.query_untested ? "Untested query: this value comes from SQL that has not been run and checked against the warehouse" : (m.tested ? "tested" : "not yet tested against the warehouse"))],
+  ]));
+  if (m.breakdown && Object.keys(m.breakdown).length) {
+    inner.append(el("h4", { text: "Breakdown" }), kv(Object.entries(m.breakdown).map(([k, v]) => [k, String(v)])));
+  }
+  if (Array.isArray(m.coverage) && m.coverage.length) {
+    inner.append(el("h4", { text: "Field coverage" }), coverageRows(m.coverage));
+  }
+  if (Array.isArray(m.details) && m.details.length) {
+    inner.append(el("h4", { text: "Rows behind this number" }), rowsList(m.details));
+  }
+  if (Array.isArray(m.warnings) && m.warnings.length) {
+    inner.append(el("h4", { text: "Warnings" }), el("ul", { class: "rows" }, m.warnings.map((w) => el("li", { text: w }))));
+  }
+  return el("details", { class: "how" }, el("summary", { text: "Source and how it is computed" }), inner);
+}
+
+/* A target that needs a parameter nobody has set is not a usable target, so the tile never
+   shows it bare. It says which parameter is missing, in every state including "no data". */
+function paramsNotSet(m) { return Array.isArray(m.target_parameters_not_set) ? m.target_parameters_not_set : []; }
+function targetText(m) {
+  if (m.target_status !== "set") return "not set";
+  if (paramsNotSet(m).length) return "not set: " + m.target_not_set_reason + ". Stated part: " + m.target_display;
+  return m.target_display;
+}
+/* The baseline is an estimate stated in round terms, so it is shown in round terms. */
+function baselineText(base) {
+  const amount = has(base.display) ? base.display : "about $" + Number(base.value).toLocaleString("en-US");
+  return amount + " (" + (base.label || "estimate") + ")" + (has(base.period) ? ", " + base.period : "") +
+    ". Not a target." + (has(base.basis) ? " Basis: " + base.basis + "." : "");
+}
+
+function metricBlock(m) {
+  const none = m.value === null || m.value === undefined;
+  const unset = paramsNotSet(m);
+  const meta = el("div", { class: "metric-meta" },
+    unset.length ? null : el("span", null, el("span", { class: "k", text: "Target " }), targetText(m)),
+    trendNode(m),
+    el("span", null, el("span", { class: "k", text: "As of " }), has(m.as_of) ? m.as_of : "no date"));
+  const block = el("div", { class: "metric", "data-metric": m.id },
+    el("div", { class: "metric-name", text: m.name }),
+    el("div", { class: "metric-main" },
+      el("span", { class: "value" + (none ? " none" : ""), text: valueText(m) }),
+      chip(m.status),
+      m.query_untested ? el("span", { class: "pill warn", "data-untested": "true", text: "Untested query" }) : null),
+    meta);
+  if (unset.length) {
+    block.append(el("div", { class: "target-unset", "data-target-unset": "true" },
+      el("strong", { text: "Target not set: " }),
+      m.target_not_set_reason + ". The stated part (" + m.target_display + ") cannot be used until it is."));
+  }
+  if (has(m.grading_basis_missing)) {
+    block.append(el("div", { class: "reason", "data-grading-missing": "true", text: "Cannot be graded yet: " + m.grading_basis_missing + "." }));
+  }
+  if (m.query_untested) {
+    block.append(el("div", { class: "reason", text: "Untested query: the SQL behind this value has not been run and checked against the warehouse." }));
+  }
+  if (none && has(m.gap_reason)) {
+    block.append(el("div", { class: "reason", text: (m.stale ? "Stale: " : "") + m.gap_reason + ". Source: " + m.source }));
+  } else if (m.status === "not_graded" && has(m.status_reason) && !has(m.grading_basis_missing)) {
+    block.append(el("div", { class: "reason", text: m.status_reason }));
+  }
+  block.append(howDetails(m));
+  return block;
+}
+
+function drill(label, metrics) {
+  if (!metrics.length) return null;
+  return el("details", { class: "drill" },
+    el("summary", { text: label + " (" + metrics.length + ")" }),
+    el("div", { class: "inner" }, metrics.map(metricBlock)));
+}
+
+/* ---------- sections ---------- */
+function renderHeader(snap) {
+  byId("asof").textContent = "Snapshot " + snap.snapshot_date + " \u00b7 dictionary " + snap.dictionary_version +
+    " \u00b7 " + snap.trend_history_points + " " + plural(snap.trend_history_points, "day", "days") + " of history";
+  byId("foot-source").textContent = "Read from " + CONFIG.snapshotUrl + " and " + CONFIG.focusUrl + ". This page computes no metric; it only displays what those files hold.";
+  const total = snap.metrics.length;
+  const blind = snap.metrics.filter((m) => m.value === null || m.value === undefined).length;
+  const banner = clear(byId("banner"));
+  const stale = staleBanner("Snapshot", snap.snapshot_date);
+  if (stale) {
+    banner.append(stale);
+    document.documentElement.setAttribute("data-stale", "true");   // app.css mutes every status chip
+  } else {
+    document.documentElement.removeAttribute("data-stale");
+  }
+  if (blind === total) {
+    banner.append(el("div", { class: "banner" },
+      el("strong", { text: "No live data yet" }),
+      "All " + total + " metrics show no data. Nothing on this page is a measured number. Each tile names the source it is waiting for."));
+  } else if (blind > 0) {
+    banner.append(el("div", { class: "banner" },
+      el("strong", { text: blind + " of " + total + " metrics have no data" }),
+      "A metric with no data cannot show as off target. See Data quality for each one and its source."));
+  }
+  const counts = clear(byId("counts"));
+  for (const s of STATUS_ORDER) {
+    const n = (snap.status_counts || {})[s] || 0;
+    if (n) counts.append(chip(s, n + " " + STATUS[s].toLowerCase()));
+  }
+}
+
+function renderTeams(snap, metrics) {
+  const tiles = clear(byId("tiles"));
+  for (const team of snap.teams.filter((t) => t.id !== "company")) {
+    const who = has(team.owner) ? "Owner: " + team.owner
+      : "Owner not set" + (has(team.owner_proposed_note) ? " " + team.owner_proposed_note : "");
+    const tile = el("article", { class: "card tile", "data-status": team.worst_status, "data-team": team.id },
+      el("div", { class: "tile-head" },
+        el("h3", { text: team.name }),
+        chip(team.worst_status, (team.headline.length > 1 ? "Worst: " : "") + STATUS[team.worst_status]),
+        el("span", { class: "who", text: who })),
+      team.headline.map((id) => metricBlock(metrics[id])),
+      drill("Supporting signals", team.supporting.map((id) => metrics[id])));
+    tiles.append(tile);
+  }
+}
+
+function progressBar(m) {
+  if (m.value === null || m.value === undefined || !has(m.target) || m.target <= 0) return null;
+  const pct = Math.max(0, Math.min(100, (100 * m.value) / (m.unit === "percent" ? 100 : m.target)));
+  const bar = el("div", { class: "bar", role: "img", "aria-label": m.display + " against " + m.target_display },
+    el("div", { class: "fill", "data-status": m.status, style: "width:" + pct.toFixed(1) + "%" }));
+  let cap = m.display + " of " + m.target_display;
+  if (m.unit === "percent") {
+    bar.append(el("div", { class: "mark", style: "left:" + Math.min(100, m.target) + "%" }));
+    cap = "Bar is 0 to 100%. Line marks the " + m.target_display + " target";
+  }
+  return el("div", null, bar, el("div", { class: "bar-cap", text: cap }));
+}
+
+function renderCompany(snap, metrics) {
+  const host = clear(byId("company-strip"));
+  const team = snap.teams.find((t) => t.id === "company");
+  if (!team) { host.append(el("p", { class: "muted", text: "No company-goal metrics in this snapshot." })); return; }
+  const strip = el("div", { class: "strip" });
+  for (const id of team.headline) {
+    const m = metrics[id];
+    const block = metricBlock(m);
+    const bar = progressBar(m);
+    if (bar) block.insertBefore(bar, block.querySelector("details"));
+    strip.append(el("div", { class: "card", "data-status": m.status }, block));
+  }
+  host.append(strip);
+  const more = drill("Supporting signals: CARR split and CRM data completeness", team.supporting.map((id) => metrics[id]));
+  if (more) host.append(el("div", { class: "card mt" }, more));
+}
+
+function renderOffPlan(snap, metrics) {
+  const host = clear(byId("offplan-list"));
+  const items = snap.off_plan || [];
+  const total = snap.metrics.length;
+  const blind = snap.metrics.filter((m) => m.value === null || m.value === undefined).length;
+  const notGraded = snap.metrics.filter((m) => m.status === "target_not_set" || m.status === "not_graded").length;
+  if (!items.length) {
+    const card = el("div", { class: "card" }, el("p", { class: "empty", text: "Nothing off plan reported." }));
+    if (blind) {
+      card.append(el("p", { class: "reason", text: blind + " of " + total + " metrics have no data, so they cannot show as off plan. An empty list here is not a clean bill of health." }));
+    }
+    if (notGraded) {
+      card.append(el("p", { class: "reason", text: notGraded + " " + plural(notGraded, "metric", "metrics") + " cannot be graded yet (target not set, or not graded)." }));
+    }
+    const log = metrics.ops_off_plan_items_open;
+    if (log && (log.value === null || log.value === undefined) && has(log.gap_reason)) {
+      card.append(el("p", { class: "reason", text: "Leaders' off-plan table: " + log.gap_reason + "." }));
+    }
+    host.append(card);
+    return;
+  }
+  const list = el("div", { class: "list" });
+  for (const it of items) {
+    if (it.kind === "metric") {
+      const m = metrics[it.metric_id] || {};
+      list.append(el("div", { class: "card", "data-offplan": it.metric_id },
+        el("div", { class: "item-head" }, el("span", { class: "item-title", text: it.what }), chip(it.status)),
+        kv([
+          ["Owner", ownerText(m)],
+          ["Graded as", m.status_reason],
+          ["Impact", it.impact || "Not entered by the owner"],
+          ["Fix", it.fix || "Not entered by the owner"],
+          ["Trend", trendNode(m)],
+          ["As of", it.as_of],
+          ["Source", it.source],
+          ["Bands", it.threshold_status === "proposed" ? "Proposed, not agreed" : null],
+        ])));
+    } else {
+      list.append(el("div", { class: "card", "data-offplan": it.item_id },
+        el("div", { class: "item-head" },
+          el("span", { class: "item-title", text: it.what }),
+          el("span", { class: "pill", text: "Reported by owner" })),
+        kv([
+          ["Owner", it.owner],
+          ["Team", (it.team || "").replace(/_/g, " ")],
+          ["Impact", it.impact],
+          ["Fix", it.fix + (has(it.fix_due_date) ? " (due " + it.fix_due_date + ")" : "")],
+          ["Open", it.days_open + " " + plural(it.days_open, "day", "days") + ", since " + it.opened_date],
+          ["As of", it.as_of],
+          ["Source", it.source],
+          ["Check", has(it.metric_id_warning) ? it.metric_id_warning : null],
+        ])));
+    }
+  }
+  host.append(list);
+  if (blind) {
+    host.append(el("p", { class: "reason", text: "Also: " + blind + " of " + total + " metrics have no data and cannot show as off plan." }));
+  }
+}
+
+function sentences(list) {
+  return (list || []).map((s) => el("span", { class: "sentence" }, el("span", { class: "tag " + s.tag, text: s.tag }), s.text));
+}
+
+function focusItem(item) {
+  const jeff = item.owner.jeff_role === "personal"
+    ? "Jeff acts: " + (JEFF_REASON[item.owner.jeff_reason] || item.owner.jeff_reason)
+    : "Owner acts, Jeff checks in";
+  return el("div", { class: "card focus-item", "data-rule": item.rule_id },
+    el("div", { class: "item-head" }, el("span", { class: "item-title", text: (item.number ? item.number + ". " : "") + item.title })),
+    el("div", { class: "tags" },
+      el("span", { class: "pill", text: item.tier }),
+      el("span", { class: "pill", text: "Rule " + item.rule_id }),
+      el("span", { class: "pill", text: jeff }),
+      item.basis === "absence_of_data" ? el("span", { class: "pill nodata", text: "No data: not a measured problem" }) : null),
+    el("div", { class: "part" }, el("span", { class: "label", text: "Why" }), sentences(item.why)),
+    el("div", { class: "part" }, el("span", { class: "label", text: "Owner" }), sentences(item.owner.sentences)),
+    el("div", { class: "part" }, el("span", { class: "label", text: "Next action: " + (ACTION_LABEL[item.action.type] || item.action.type) }), sentences(item.action.sentences)),
+    el("div", { class: "part" }, el("span", { class: "label", text: "What would change this" }), sentences(item.change)));
+}
+
+/* The short note (data/focus/<date>.md), shown as written. Handles only the markdown the
+   engine writes: paragraphs, "## " headings, "- " and "1. " lists, **bold**. Text is set as
+   text, never as HTML. */
+function inlineMd(text) {
+  return text.split("**").map((part, i) => (i % 2 ? el("strong", { text: part }) : part));
+}
+function noteFromMarkdown(md) {
+  const box = el("div", { class: "note", "data-note": "short" });
+  let para = [], list = null;
+  const flushPara = () => { if (para.length) { box.append(el("p", null, inlineMd(para.join(" ")))); para = []; } };
+  const flushList = () => { list = null; };
+  for (const line of String(md || "").split("\n")) {
+    const ordered = /^(\d+)\. (.*)$/.exec(line);
+    if (line.startsWith("## ")) { flushPara(); flushList(); box.append(el("h4", { text: line.slice(3) })); }
+    else if (line.startsWith("- ") || ordered) {
+      const kind = ordered ? "ol" : "ul";
+      if (para.length || !list || list.tagName.toLowerCase() !== kind) {
+        flushPara();
+        list = el(kind, ordered ? { start: ordered[1] } : null);
+        box.append(list);
+      }
+      list.append(el("li", null, inlineMd(ordered ? ordered[2] : line.slice(2))));
+    }
+    else if (!line.trim()) { flushPara(); flushList(); }
+    else { flushList(); para.push(line); }
+  }
+  flushPara();
+  return box;
+}
+
+function renderFocus(focus, snap, error) {
+  const host = clear(byId("focus-note"));
+  if (!focus) {
+    host.append(el("div", { class: "banner error" }, el("strong", { text: "No focus note found" }),
+      "Expected " + CONFIG.focusUrl + (error ? " (" + error + ")" : "") + ". Run focus.py after snapshot.py."));
+    return;
+  }
+  const stale = staleBanner("Focus note", focus.focus_date);
+  if (stale) host.append(stale);
+  if (focus.focus_date !== snap.snapshot_date) {
+    host.append(el("div", { class: "banner error" }, el("strong", { text: "Focus note and snapshot are for different days" }),
+      "Focus note: " + focus.focus_date + ". Snapshot: " + snap.snapshot_date + "."));
+  }
+  if (focus.failed) {
+    const why = (focus.failure && focus.failure.reasons) || [];
+    host.append(el("div", { class: "banner error", "data-focus-failed": "true" },
+      el("strong", { text: "The focus note could not be produced" }),
+      "It failed its own checks, so no recommendation is shown. This is a fault in the tool, not a quiet day.",
+      why.length ? el("ul", { class: "rows" }, why.map((r) => el("li", { text: r }))) : null));
+    return;
+  }
+  if (focus.markdown && has(focus.markdown.text)) {
+    host.append(el("div", { class: "card note-card", "data-focus-short": "true", "aria-label": "Short note" },
+      noteFromMarkdown(focus.markdown.text)));
+    host.append(el("p", { class: "reason", text: "Above: the short note, as written to " + focus.markdown.file + ". Below: every item in full." }));
+    host.append(el("h3", { class: "focus-full-h", text: "Every item in full" }));
+  }
+  if ((focus.headline || []).length) host.append(el("div", { class: "card" }, sentences(focus.headline)));
+  for (const key of ["today", "week", "month"]) {
+    const sec = focus.sections[key];
+    const box = el("div", { class: "focus-section", "data-section": key }, el("h3", { text: sec.title + " (up to " + sec.cap + ")" }));
+    if (!sec.items.length) {
+      box.append(el("div", { class: "card" }, el("p", { class: "muted", text: key === "today" ? "Nothing needs you personally today." : "Nothing here." })));
+    } else {
+      box.append(el("div", { class: "list" }, sec.items.map(focusItem)));
+    }
+    host.append(box);
+  }
+  const extras = el("div", { class: "card mt" });
+  if ((focus.not_shown || []).length) {
+    extras.append(el("details", null,
+      el("summary", { text: "Fired but over the section caps (" + focus.not_shown.length + ")" }),
+      el("ul", { class: "rows" }, focus.not_shown.map((x) => el("li", { text: "Rank " + x.rank + ": " + x.title + " (rule " + x.rule_id + ")" })))));
+  }
+  if ((focus.not_recommended || []).length) {
+    extras.append(el("details", null,
+      el("summary", { text: "Looked at and not recommended (" + focus.not_recommended.length + ")" }),
+      el("ul", { class: "rows" }, focus.not_recommended.map((x) => el("li", null, el("strong", { text: x.name + ": " + x.display + ". " }), sentences([x.reason]))))));
+  }
+  if ((focus.suppressed || []).length) {
+    extras.append(el("details", null,
+      el("summary", { text: "Folded into another item (" + focus.suppressed.length + ")" }),
+      el("ul", { class: "rows" }, focus.suppressed.map((x) => el("li", { text: "Rule " + x.rule_id + ": " + x.reason })))));
+  }
+  if ((focus.rules_without_signal || []).length) {
+    extras.append(el("details", null,
+      el("summary", { text: "What the engine cannot raise yet (" + focus.rules_without_signal.length + ")" }),
+      el("ul", { class: "rows" }, focus.rules_without_signal.map((x) => el("li", { text: x.what + ". " + x.needs })))));
+  }
+  extras.append(el("p", { class: "reason", text: "FACT is read from the snapshot. JUDGMENT is the engine's rule or reading; the rules are proposals. The engine sends nothing." }));
+  host.append(extras);
+}
+
+function coverageRows(coverage) {
+  const wrap = el("div");
+  for (const c of coverage) {
+    const label = c.field.replace(/_/g, " ");
+    if (c.pct === null || c.pct === undefined) {
+      wrap.append(el("div", { class: "cov-row" }, label + ": no data" + (has(c.gap_reason) ? " (" + c.gap_reason + ")" : "")));
+      continue;
+    }
+    wrap.append(el("div", { class: "cov-row" },
+      label + ": " + c.count + " of " + c.total + " (" + Number(c.pct).toFixed(1) + "%)",
+      el("div", { class: "bar", role: "img", "aria-label": label + " " + Number(c.pct).toFixed(1) + " percent" },
+        el("div", { class: "fill", style: "width:" + Math.max(0, Math.min(100, c.pct)).toFixed(1) + "%" }))));
+  }
+  return wrap;
+}
+
+function coveragePanel(title, p) {
+  const card = el("div", { class: "card", "data-dq": title });
+  card.append(el("h3", { text: title }));
+  if (!p) { card.append(el("p", { class: "reason", text: "Not in this snapshot." })); return card; }
+  const none = p.value === null || p.value === undefined;
+  card.append(el("div", { class: "metric-main" },
+    el("span", { class: "value" + (none ? " none" : ""), text: none ? "No data" : p.display }),
+    chip(none ? "no_data" : "target_not_set", none ? (p.stale ? "Stale" : "No data") : "No target set")));
+  if (none) card.append(el("p", { class: "reason", text: (p.gap_reason || "no value") + ". Source: " + p.source }));
+  else card.append(el("p", { class: "reason", text: p.derivation + ". As of " + p.as_of + ". Source: " + p.source }));
+  if (!none && Array.isArray(p.coverage) && p.coverage.length) card.append(coverageRows(p.coverage));
+  if (!p.tested) card.append(el("p", { class: "reason", text: "Query not yet tested against the warehouse." }));
+  return card;
+}
+
+function renderQuality(snap, focus) {
+  const host = clear(byId("quality-panel"));
+  const dq = snap.data_quality || {};
+  const grid = el("div", { class: "dq-grid" });
+  const total = snap.metrics.length;
+  const noData = dq.no_data_metrics || [];
+
+  const sources = el("div", { class: "card wide", "data-dq": "sources" }, el("h3", { text: "Freshness by source" }));
+  for (const s of dq.sources || []) {
+    const date = s.source_freshness || s.as_of;
+    sources.append(el("div", { class: "source-row" },
+      el("span", { class: "name", text: s.source }),
+      el("span", { class: "muted", text: (has(date) ? "as of " + date : "no date") + " \u00b7 " + s.metrics.length + " " + plural(s.metrics.length, "metric", "metrics") }),
+      chip(SOURCE_STATE_STATUS[s.state] || "no_data", SOURCE_STATE[s.state] || s.state)));
+  }
+  grid.append(sources);
+
+  const crm = dq.crm_field_coverage || {};
+  grid.append(coveragePanel("CRM fields on expansion deals", crm.expansion));
+  grid.append(coveragePanel("CRM fields on late-stage deals", crm.late_stage));
+  grid.append(coveragePanel("Supplier lead-time coverage", dq.lead_time_coverage));
+  grid.append(coveragePanel("Reorder-point coverage", dq.reorder_point_coverage));
+
+  const missing = el("div", { class: "card wide", "data-dq": "no-data" },
+    el("h3", { text: "Metrics with no data: " + noData.length + " of " + total }));
+  if (noData.length) {
+    missing.append(el("details", { open: noData.length <= 6 },
+      el("summary", { text: "Each one, with its source and reason" }),
+      el("ul", { class: "rows" }, noData.map((g) => el("li", null,
+        el("strong", { text: g.name }), " \u00b7 " + (g.reason || "no reason recorded") + " \u00b7 Source: " + g.source)))));
+  } else {
+    missing.append(el("p", { class: "reason", text: "Every metric has a current value." }));
+  }
+  const untested = dq.untested_queries || [];
+  if (untested.length) {
+    missing.append(el("p", { class: "reason", text: untested.length + " warehouse " + plural(untested.length, "query has", "queries have") + " not been run against the warehouse yet, so " + plural(untested.length, "its result", "their results") + " would carry a warning." }));
+  }
+  const warnings = (snap.gaps || []).filter((g) => g.kind === "warning" || g.kind === "table_error");
+  if (warnings.length) {
+    missing.append(el("details", null,
+      el("summary", { text: "Warnings on the inputs (" + warnings.length + ")" }),
+      el("ul", { class: "rows" }, warnings.map((g) => el("li", { text: g.name + ": " + g.reason })))));
+  }
+  const unset = snap.targets_not_set || [];
+  if (unset.length) {
+    missing.append(el("details", null,
+      el("summary", { text: "Targets and parameters not set (" + unset.length + ")" }),
+      el("ul", { class: "rows" }, unset.map((t) => el("li", { text: t.name + ": " + (t.label || t.what.replace(/_/g, " ")) + " not set" + (has(t.proposed_note) ? ". Note: " + t.proposed_note : "") })))));
+  }
+  grid.append(missing);
+
+  const lc = focus && focus.last_checked;
+  if (lc) {
+    grid.append(el("div", { class: "card wide lastknown", "data-dq": "last-checked" },
+      el("h3", { text: lc.label }),
+      el("p", { class: "reason", text: (lc.use || "Context only.") + (has(lc.reverify_attempt) ? " " + lc.reverify_attempt : "") }),
+      el("ul", null, lc.facts.map((f) => el("li", null, el("strong", { text: f.topic + ": " }), f.text + (has(f.source) ? " (Source: " + f.source + ")" : "")))),
+      el("p", { class: "reason", text: "Source, unless an item names its own: " + lc.source })));
+  }
+  host.append(grid);
+}
+
+/* ---------- load and go ---------- */
+async function loadJson(url) {
+  try {
+    const res = await fetch(url, { cache: "no-store" });
+    if (!res.ok) return { data: null, error: "HTTP " + res.status };
+    return { data: await res.json(), error: null };
+  } catch (err) {
+    return { data: null, error: String((err && err.message) || err) };
+  }
+}
+
+async function main() {
+  const [snapRes, focusRes] = await Promise.all([loadJson(CONFIG.snapshotUrl), loadJson(CONFIG.focusUrl)]);
+  const snap = snapRes.data;
+  if (!snap || !Array.isArray(snap.metrics)) {
+    byId("asof").textContent = "No snapshot";
+    clear(byId("banner")).append(el("div", { class: "banner error" },
+      el("strong", { text: "No snapshot could be read" }),
+      "Expected " + CONFIG.snapshotUrl + (snapRes.error ? " (" + snapRes.error + ")" : "") +
+      ". Run snapshot.py, and open this page through serve.py rather than as a file."));
+    return;
+  }
+  const metrics = {};
+  for (const m of snap.metrics) metrics[m.id] = m;
+  renderHeader(snap);
+  renderTeams(snap, metrics);
+  renderCompany(snap, metrics);
+  renderOffPlan(snap, metrics);
+  renderFocus(focusRes.data, snap, focusRes.error);
+  renderQuality(snap, focusRes.data);
+  document.documentElement.setAttribute("data-ready", "true");
+}
+
+main();
+</script>
+</body>
+</html>

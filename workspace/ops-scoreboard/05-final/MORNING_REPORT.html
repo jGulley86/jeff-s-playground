@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Morning report: Ops Scoreboard and Focus Engine</title>
+<style>
+:root{--bg:#f4f5f7;--surface:#fff;--surface-2:#f0f2f5;--text:#14171c;--muted:#55606d;--border:#d5dae1;--accent:#1f4fbf;--nodata:#55606d;--nodata-bg:#e9ecf0}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1115;--surface:#171b21;--surface-2:#1f242c;--text:#e7eaee;--muted:#9ba6b3;--border:#2b323c;--accent:#8fb0ff;--nodata:#9ba6b3;--nodata-bg:#242a33}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;overflow-wrap:anywhere}
+main{max-width:760px;margin:0 auto;padding:16px 14px 40px}
+h1{font-size:1.35rem;line-height:1.25;margin:0 0 8px}
+h2{font-size:1.08rem;line-height:1.3;margin:0 0 8px}
+p{margin:0 0 10px}
+p:last-child,ul:last-child,ol:last-child{margin-bottom:0}
+.lede{color:var(--text);padding:10px 12px;background:var(--surface);border:1px solid var(--border);border-left:4px solid var(--nodata);border-radius:10px}
+section{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:14px 12px;margin-top:12px}
+ul,ol{margin:0 0 10px;padding-left:22px}
+li{margin:6px 0}
+li:first-child{margin-top:0}
+code{font:0.86em/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--surface-2);border:1px solid var(--border);border-radius:4px;padding:0 4px}
+.table-wrap{overflow-x:auto;margin:0 -4px}
+table{width:100%;border-collapse:collapse;font-size:0.86rem;line-height:1.35}
+th,td{text-align:left;vertical-align:top;padding:7px 4px;border-top:1px solid var(--border)}
+thead th{border-top:0;color:var(--muted);font-size:0.8rem;font-weight:600}
+td.nodata{color:var(--muted);white-space:nowrap}
+th:first-child,td:first-child{overflow-wrap:normal;word-break:normal}
+@media (min-width:600px){main{padding:28px 20px 56px}section{padding:18px 18px}table{font-size:0.94rem}th,td{padding:8px 8px}}
+@media print{body{background:#fff}section,.lede{border-color:#bbb}}
+</style>
+</head>
+<body>
+<main>
+<h1>Morning report: Ops Scoreboard and Focus Engine</h1>
+<p class="lede">Dec 30, 2026. Status: <strong>built and verified on synthetic data; no live number yet.</strong> No warehouse or CRM tool was callable overnight, so every metric honestly reads "no data".</p>
+<section>
+<h2>1. What's built and where</h2>
+<p>Branch <code>claude/happy-einstein-wr9l9y</code>, folder <code>workspace/ops-scoreboard/05-final/app/</code>. No PR, nothing published, nothing scheduled, nothing written to any business system.</p>
+<ul>
+<li><code>metrics.yaml</code>: dictionary of 27 metrics (11 headline components on 6 team tiles, 2 company-goal, 14 supporting and data-quality).</li>
+<li><code>queries/</code>: 10 read-only queries. <strong>None can run yet</strong> (placeholder column names).</li>
+<li><code>manual/</code>: 12 empty entry tables with owner and as-of on every row.</li>
+<li><code>snapshot.py</code>, <code>focus.py</code>: daily snapshot and focus note.</li>
+<li><code>site/</code>: three-file phone-first scoreboard. View with <code>python3 serve.py</code>.</li>
+<li><code>scheduler/</code>: two options, both off. <code>docs/WIRING.md</code>: how your 5 AM brief can read the focus file.</li>
+<li>Not built: the SlipOS Custom App draft (port steps in <code>site/README.md</code>).</li>
+</ul>
+</section>
+<section>
+<h2>2. Today's scoreboard</h2>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">Team</th><th scope="col">Headline</th><th scope="col">Value</th><th scope="col">Target</th></tr></thead>
+<tbody>
+<tr><td>Ops</td><td>On-time deployments</td><td class="nodata">no data</td><td>100%</td></tr>
+<tr><td>Ops</td><td>Delivered-and-paid revenue</td><td class="nodata">no data</td><td>not set</td></tr>
+<tr><td>Service Delivery</td><td>Would recommend</td><td class="nodata">no data</td><td>not set</td></tr>
+<tr><td>Service Delivery</td><td>Fleet availability</td><td class="nodata">no data</td><td>98.5% floor</td></tr>
+<tr><td>Production</td><td>Robots ready early</td><td class="nodata">no data</td><td>not set (ready window)</td></tr>
+<tr><td>Quality</td><td>Product "no" past 30 days</td><td class="nodata">no data</td><td>0</td></tr>
+<tr><td>Quality</td><td>Carrier-mod gates off schedule</td><td class="nodata">no data</td><td>0</td></tr>
+<tr><td>Supply Chain</td><td>Late because of parts</td><td class="nodata">no data</td><td>0</td></tr>
+<tr><td>Supply Chain</td><td>Inventory days on hand</td><td class="nodata">no data</td><td>not set</td></tr>
+<tr><td>Finance</td><td>Close days</td><td class="nodata">no data</td><td>not set</td></tr>
+<tr><td>Finance</td><td>Commitments cash-checked</td><td class="nodata">no data</td><td>not set ($ threshold)</td></tr>
+<tr><td>Company</td><td>CARR signed / expansion share</td><td class="nodata">no data</td><td>$37.4M / 70%</td></tr>
+</tbody></table></div>
+</section>
+<section>
+<h2>3. Today's focus note (first run)</h2>
+<p>All of it is about missing data, not a measured problem.</p>
+<ul>
+<li><strong>Today 1: List the contracted deployments.</strong> The table is empty, so a threatened date can't be seen. Yours: a 30-minute block, or name who keeps it.</li>
+<li><strong>Today 2: Get the expansion-deal CRM check run.</strong> Nobody can say whether builds and buys are planned blind. Yours: decide who runs the read-only check, by when.</li>
+<li><strong>This week:</strong> get the headline tables started.</li>
+<li><strong>This month:</strong> set the open targets; record the headcount baseline.</li>
+</ul>
+<p>Full note: <code>app/data/focus/2026-12-30.md</code>.</p>
+</section>
+<section>
+<h2>4. Data gaps, ranked by how much each blinds a headline</h2>
+<ol>
+<li><strong>No list of contracted deployments with dates.</strong> Blinds your own metric and "late because of parts".</li>
+<li><strong>CRM not re-verified.</strong> The Dec 21–28 picture (65 expansion deals: 9 with units, 2 with ship dates, 0 with forecast category) is shown only as "last checked, not re-verified".</li>
+<li><strong>Query column names unknown</strong> for 4 tables. Blocks CARR, coverage and expedite estimates.</li>
+<li><strong>Fleet availability</strong> must come from the governed catalog metric; not looked up.</li>
+<li><strong>Six targets or parameters unset</strong>, so those tiles can't be graded even with data.</li>
+<li><strong>No source at all</strong> for would-recommend, robots-ready, close days, headcount.</li>
+</ol>
+</section>
+<section>
+<h2>5. Decisions for you</h2>
+<ol>
+<li><strong>Access.</strong> Fix the research agent's CRM tool names (a permission change), or run the reads from a session where Slip Lens and CRM tools work.</li>
+<li><strong>Scheduling.</strong> Recommended: a scheduled Claude task via Slip Lens (no new credential). Alternative: GitHub Action (needs a Snowflake service user).</li>
+<li><strong>Hosting.</strong> SlipOS Custom App draft, or the static site.</li>
+<li><strong>Focus note length.</strong> It fits one screen today by a 13 px margin, with only the two "Today" items in full. With real data it will run over. On busy days later items collapse to "+two more", which can hide a measured problem behind missing-data items. Choose: one screen, or everything listed.</li>
+<li><strong>Ranking.</strong> A top-priority metric with no data currently outranks a measured red one.</li>
+<li><strong>Definitions and thresholds.</strong> Three definitions and every yellow band are proposals. See <code>02-build/decisions_v1.md</code> to <code>v4.md</code>.</li>
+<li><strong>Catalog drafts.</strong> None proposed: no metric is live.</li>
+</ol>
+</section>
+<section>
+<h2>6. Questions</h2>
+<ul>
+<li>Who owns Supply Chain: Kendricks or Lan?</li>
+<li>What counts as "late-stage" in the CRM?</li>
+<li>Where does the contracted deployment date live today?</li>
+</ul>
+</section>
+<section>
+<h2>7. What to do next</h2>
+<ol>
+<li>Open a session with Slip Lens and CRM working; fill the query columns and run them.</li>
+<li>Enter the contracted deployments.</li>
+<li>Set the six open targets with Finance and the leaders.</li>
+</ol>
+</section>
+<section>
+<h2>What the checking proved</h2>
+<ul>
+<li><strong>Proved:</strong> the engine computes correctly from given inputs. 144 unit tests; your 50 iterations pass 50 of 50, plus 16 added. The verifier reproduced this three times and re-derived 16 answers by hand.</li>
+<li><strong>Found on the way:</strong> 4 blocking defects (one a wrong count tagged FACT, one a false green) and 2 more on re-check. All fixed.</li>
+<li><strong>Not proved:</strong> that any real Slip number is right. The scenarios are synthetic and written by the same builder as the engine. Not checked on your actual phone.</li>
+</ul>
+<p>Reviews: <code>03-review/</code>, <code>04-verify/</code>. Validation: <code>02-build/validation/validation_report_v3.md</code>.</p>
+</section>
+</main>
+</body>
+</html>
