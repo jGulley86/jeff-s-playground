@@ -3,7 +3,7 @@
   Standalone copy made by build_standalone.py. Do not edit; regenerate.
   Snapshot date: 2026-12-30
   site/index.html sha256 e27dd29ed602ae52a3e1634bc9a2cbbfdfdcbc8aa776b422b762196d9d0c891a
-  site/app.css sha256 4a960fb6c7b368e7b9f3b7391ac7a5716523397221739c4c3eb881a08c23d8f3
+  site/app.css sha256 958aeb38dfd7b0020974c03366e12ff482cb7fbb13fd44df38702f8a005f14b1
   site/app.js sha256 35a567ab632629b181cdef671ab7d59b932072da99abeb16de08effa69b981ac
   data/latest.json sha256 9ebd68c98c798df49494fd1a43cacf199f6c40cba78a37e981852462d6a952f7
   data/focus/latest.json sha256 190f25dad910022eeffddd4656ce72ced8035e6d609fe973912f9716b7d8e21e
@@ -14,54 +14,97 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
   <title>2027 Ops Scoreboard</title>
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-4/COKe8rniKKm/pEW502u+ta/hFIAiqGMgAcXLzPCcY=' 'sha256-NaVnq2MmKbGBze9nGrfVm5MgctqZq+sW3gjv+mm5gaw='; style-src 'sha256-SpYPtsezaOe587c5GselcWUjOXIhc5xMPriBoIwj2PM='; base-uri 'none'; form-action 'none'">
-  <style>/* 2027 Ops Scoreboard. Phone first (390px), scales to desktop. Light and dark.
-   No external fonts, images or imports. */
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-4/COKe8rniKKm/pEW502u+ta/hFIAiqGMgAcXLzPCcY=' 'sha256-NaVnq2MmKbGBze9nGrfVm5MgctqZq+sW3gjv+mm5gaw='; style-src 'sha256-lYrrON/XsAIJdMAzZuEv9ILLf7sT/UTfOHAvigBfFLE='; base-uri 'none'; form-action 'none'">
+  <style>/* 2027 Ops Scoreboard. Phone first (390px), scales to desktop.
+   No external fonts, images or imports.
 
+   THEME: Slip Robotics company deck (Slip_Robotics_Overview_Sep26.pdf, pages 1-6).
+   It matches the DECK, NOT the website: sliprobotics.com could not be reached when this
+   was made, so nothing here was checked against the site. The deck is dark on every page,
+   so this dark palette is the only screen look, whatever the viewer's light/dark setting.
+   There is no sourced light palette.
+
+   Where each value comes from ("sampled" = most common exact pixel value in pdftoppm
+   renders of the page at 60 and 200 dpi; "researcher" = the by-eye estimate in
+   01-research/01-research_theme_v1.md; "builder" = chosen here, not a brand colour):
+
+     --bg         #13131D  sampled, slide background p2-p6          (researcher guessed #13131F)
+     --surface    #131313  sampled, step cards p5                   (researcher guessed #141414)
+     --surface-2  #0A0A0F  sampled, footer band p3-p6               (researcher guessed #0B0A10)
+     --text       #FFFFFF  sampled, headings p1-p6                  (researcher #FFFFFF)
+     --muted      #CFD0D8  sampled, body copy p4 and subheading p5  (researcher guessed #D0D0D8)
+     --border     #434343  sampled, card outline p2 and p5          (researcher guessed #3A3A44)
+     --accent     #485CC7  sampled, top bar / pills / tiles p1-p6   (researcher guessed #4A5DC9)
+     --link       #8C9BEA  researcher proposal, NOT in the deck: a lighter tint of the accent,
+                           because the accent itself is only 3.2:1 on the background
+     status, FACT/JUDGMENT colours: builder. They carry meaning, not brand. Green, yellow
+                           and red are the previous dark-mode values. "Target not set" moved
+                           from periwinkle to cyan and "not graded" from violet to orchid so
+                           neither can be read as the brand blue or as a link. "No data" is a
+                           builder grey.
+     print block: builder. Plain ink on white paper (the pre-theme light values), so a
+                           printout is readable. It is not a brand palette.
+
+   Fonts: the deck's faces look like Inter Tight (headings) and Instrument Sans (body); the
+   names could not be read from the PDF. They are only named first in local fallback stacks
+   and show only where already installed. Nothing is downloaded.
+   Contrast ratios for every pair are in 05-final/THEME.md. */
+
+/* theme-tokens:start  (build_report.py copies everything up to theme-tokens:end) */
 :root {
-  --bg: #f4f5f7;
-  --surface: #ffffff;
-  --surface-2: #f0f2f5;
-  --text: #14171c;
-  --muted: #55606d;
-  --border: #d5dae1;
-  --link: #1f4fbf;
+  color-scheme: dark;
 
-  --green: #16703c;   --green-bg: #e0f3e7;
-  --yellow: #8a4e00;  --yellow-bg: #fdefc8;
-  --red: #b0221b;     --red-bg: #fde3e0;
-  --nodata: #55606d;  --nodata-bg: #e9ecf0;
-  --notset: #3b4a9e;  --notset-bg: #e4e8fb;
-  --ungraded: #6a3f9c; --ungraded-bg: #efe5fa;
+  --bg: #13131D;
+  --surface: #131313;
+  --surface-2: #0A0A0F;
+  --text: #FFFFFF;
+  --muted: #CFD0D8;
+  --border: #434343;
+  --accent: #485CC7;
+  --link: #8C9BEA;
 
-  --fact: #0b5c66;    --fact-bg: #dff1f3;
-  --judgment: #7a4a00; --judgment-bg: #f8ecd6;
+  --green: #58C98F;    --green-bg: #12301F;
+  --yellow: #F0B84A;   --yellow-bg: #38290A;
+  --red: #FF8A80;      --red-bg: #3D1614;
+  --nodata: #A6A8B8;   --nodata-bg: #24242E;
+  --notset: #6FD3E6;   --notset-bg: #0E2F38;
+  --ungraded: #E3A4F0; --ungraded-bg: #3A1D42;
+
+  --fact: #FFFFFF;     --fact-bg: #485CC7;
+  --judgment: #F0C27A; --judgment-bg: #33260E;
+
+  --font-head: "Inter Tight", "Inter", "Helvetica Neue", "Segoe UI", Roboto, Arial, sans-serif;
+  --font-body: "Instrument Sans", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 
   --radius: 10px;
   --gap: 12px;
 }
 
-@media (prefers-color-scheme: dark) {
+/* Paper only. Browsers do not print backgrounds, so white text would vanish. Not brand. */
+@media print {
   :root {
-    --bg: #0e1115;
-    --surface: #171b21;
-    --surface-2: #1f242c;
-    --text: #e7eaee;
-    --muted: #9ba6b3;
-    --border: #2b323c;
-    --link: #8fb0ff;
+    color-scheme: light;
+    --bg: #ffffff;
+    --surface: #ffffff;
+    --surface-2: #f0f2f5;
+    --text: #14171c;
+    --muted: #55606d;
+    --border: #b9bfc8;
+    --accent: #485CC7;
+    --link: #1f4fbf;
 
-    --green: #58c98f;   --green-bg: #12301f;
-    --yellow: #f0b84a;  --yellow-bg: #38290a;
-    --red: #ff8a80;     --red-bg: #3d1614;
-    --nodata: #9ba6b3;  --nodata-bg: #242a33;
-    --notset: #a3b1ff;  --notset-bg: #1d2447;
-    --ungraded: #caa8ff; --ungraded-bg: #2b1d42;
+    --green: #16703c;    --green-bg: #e0f3e7;
+    --yellow: #8a4e00;   --yellow-bg: #fdefc8;
+    --red: #b0221b;      --red-bg: #fde3e0;
+    --nodata: #55606d;   --nodata-bg: #e9ecf0;
+    --notset: #0b5c66;   --notset-bg: #dff1f3;
+    --ungraded: #7a2a8c; --ungraded-bg: #f6e3fa;
 
-    --fact: #7fd3dd;    --fact-bg: #0f2c30;
-    --judgment: #f0c27a; --judgment-bg: #33260e;
+    --fact: #2f3f9e;     --fact-bg: #e4e8fb;
+    --judgment: #7a4a00; --judgment-bg: #f8ecd6;
   }
 }
+/* theme-tokens:end */
 
 * { box-sizing: border-box; }
 
@@ -71,13 +114,15 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--text);
-  font: 15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font: 15px/1.45 var(--font-body);
   overflow-wrap: anywhere;
 }
 
 h1, h2, h3, h4, p { margin: 0; }
+/* Deck titles: heavy, all caps, slightly tight. The words in the page are unchanged. */
+h1, h2 { font-family: var(--font-head); font-weight: 800; text-transform: uppercase; letter-spacing: -0.01em; }
 h1 { font-size: 1.15rem; line-height: 1.25; }
-h2 { font-size: 1.05rem; margin: 22px 0 8px; }
+h2 { font-size: 1.05rem; margin: 22px 0 8px; padding-left: 8px; border-left: 4px solid var(--accent); }
 h3 { font-size: 1rem; }
 h4 { font-size: 0.86rem; margin: 12px 0 4px; }
 a { color: var(--link); }
@@ -85,7 +130,8 @@ a { color: var(--link); }
 .small { font-size: 0.82rem; }
 
 .top {
-  background: var(--surface);
+  background: var(--surface-2);
+  border-top: 4px solid var(--accent);   /* the deck's thin accent bar across the top */
   border-bottom: 1px solid var(--border);
   padding: 10px 12px 0;
 }
@@ -107,7 +153,8 @@ a { color: var(--link); }
   color: var(--muted);
   border-bottom: 2px solid transparent;
 }
-.top nav a:hover, .top nav a:focus-visible { color: var(--text); border-bottom-color: var(--link); }
+.top nav a:hover, .top nav a:focus-visible { color: var(--text); border-bottom-color: var(--accent); }
+a:focus-visible, summary:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
 
 main, .foot { max-width: 1200px; margin: 0 auto; padding: 0 12px; }
 .foot { padding-top: 20px; padding-bottom: 32px; font-size: 0.8rem; }
@@ -165,7 +212,8 @@ section { scroll-margin-top: 8px; }
 .ico[data-status="not_graded"] { border-radius: 50%; background: linear-gradient(90deg, currentColor 50%, transparent 50%); border: 2px solid currentColor; } /* half circle */
 
 /* Snapshot older than the limit: statuses describe a past day, so they lose their colour. */
-html[data-stale="true"] .chip[data-status] { background: var(--nodata-bg); color: var(--nodata); border: 1px dashed var(--nodata); opacity: 0.6; text-decoration: line-through; }
+/* opacity was 0.6; at 0.6 the struck-through label is only 3.2:1 on this background, 0.85 gives 5.2:1 */
+html[data-stale="true"] .chip[data-status] { background: var(--nodata-bg); color: var(--nodata); border: 1px dashed var(--nodata); opacity: 0.85; text-decoration: line-through; }
 html[data-stale="true"] .tile { border-top-color: var(--nodata); border-top-style: dashed; }
 html[data-stale="true"] .bar > .fill { background: var(--nodata); }
 html[data-stale="true"] .trend[data-good] { color: var(--muted); }
