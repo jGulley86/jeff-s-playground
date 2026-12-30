@@ -1,0 +1,21 @@
+# SYNTHETIC. Not real Slip data.
+id: S27
+synthetic: true
+title: Fleet availability 99.0 on both days is flat
+tests: [trend flat, flat is neither good nor bad]
+date: "2027-03-15"
+history:
+  - date: "2027-03-14"
+    raw:
+      sd_fleet_availability: {row: {availability_pct: 99.0}}
+raw:
+  sd_fleet_availability: {row: {availability_pct: 99.0}}
+# Worked by hand: same value on both days -> flat; trend_good is null for flat.
+expect:
+  metrics:
+    sd_fleet_availability: {value: 99, status: green, trend: flat, trend_good: null}
+  focus:
+    today: [L1-BLIND ops_on_time_deployments, L2-BLIND-EXP dq_crm_expansion_completeness]
+    week: [L3-BLIND L3-BLIND]
+    month: [L3-TARGETS L3-TARGETS, L5-BLIND hc_headcount_over_baseline]
+    not_recommended: []

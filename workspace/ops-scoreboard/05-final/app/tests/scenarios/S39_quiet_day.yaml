@@ -1,0 +1,36 @@
+# SYNTHETIC. Not real Slip data.
+id: S39
+synthetic: true
+title: Everything at target and current, so the note says nothing needs Jeff
+tests: [quiet day, no work is invented, every headline green]
+date: "2027-03-15"
+base: healthy
+# Worked by hand: see the header of tests/scenario_bases/healthy.yaml. 14 green, 13 with a
+# value and no target, none off plan, no rule fires. The note must say so plainly.
+expect:
+  status_counts: {green: 14, target_not_set: 13}
+  metrics:
+    ops_on_time_deployments: {value: 100, status: green}
+    ops_delivered_paid_revenue: {value: 2000, display: "$2,000", status: green}
+    sd_would_recommend_share: {value: 80, status: green}
+    prod_robots_ready_early: {value: 100, status: green}
+    fin_commitment_cash_check: {value: 100, status: green}
+    co_carr_total: {value: 1000, status: green, pct_of_plan: 100}
+    hc_headcount_over_baseline: {value: 0, status: green}
+    hc_field_technicians: {value: 3, status: target_not_set}
+    sc_inventory_accuracy: {value: 97, status: target_not_set}
+  off_plan_metrics: []
+  off_plan_items: []
+  data_quality: {no_data_count: 0}
+  focus:
+    today: []
+    week: []
+    month: []
+    quiet: true
+    top: null
+    suppressed: []
+    not_recommended: []
+    md_contains:
+      - "JUDGMENT Nothing needs you today: no rule fired on this snapshot."
+      - "JUDGMENT Nothing needs you personally today."
+    md_not_contains: ["have no data", "NO DATA", "**1."]

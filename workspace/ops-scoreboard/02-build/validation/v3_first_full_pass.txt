@@ -1,0 +1,73 @@
+PASS  S01  Nothing entered and no query run, every metric is no data
+PASS  S02  Two deployments on time gives green; a value with no target is target not set
+PASS  S03  19 of 20 on time is exactly 95, the yellow boundary
+PASS  S04  18 of 19 on time is 94.7, just under the yellow band, so red
+PASS  S05  Expansion share of exactly 70 is green, and a first reading has no trend
+PASS  S06  Expansion share of exactly 60 is yellow and raises a level-2 item
+PASS  S07  Fleet availability of exactly 98.5 meets the floor
+PASS  S08  Fleet availability of 98.4 is under the floor, red with no yellow band
+PASS  S09  A product "no" answered in 19 days leaves the quality count at zero, green
+PASS  S10  On day 30 an unanswered product "no" is still pending, not a miss
+PASS  S11  On day 31 the same unanswered product "no" is a miss, red
+PASS  S12  Close of exactly 12 days against a synthetic 10/12 band is yellow, and not recommended
+PASS  S13  Close of exactly 10 days against a synthetic target of 10 is green
+PASS  S14  Close of 12.5 days is past the yellow band, red, and raises a level-3 item
+PASS  S15  Robots have data but the ready window is not set, so the tile says target not set
+PASS  S16  With a synthetic 14-day window, a robot ready exactly 14 days ahead is on time
+PASS  S17  A robot ready 13 days ahead misses a 14-day window; 1 of 2 is 50, red
+PASS  S18  CARR has a value and a year-end target but no plan row, so it is not graded
+PASS  S19  CARR at exactly 90 percent of plan-to-date is yellow and takes a Today slot
+PASS  S20  CARR at 89.9 percent of plan-to-date is red
+PASS  S21  A deployments table last updated 8 days ago is stale, so its values are withheld
+PASS  S22  A deployments table updated exactly 7 days ago is still current
+PASS  S23  A CRM query run today on data 8 days old is stale
+PASS  S24  A result from a query run 2 days ago is current; one run 3 days ago is stale
+PASS  S25  Lead-time coverage 70 then 75 trends up, which is good
+PASS  S26  Fleet availability slips 99.2 to 98.9, still green, so it is noted but not recommended
+PASS  S27  Fleet availability 99.0 on both days is flat
+PASS  S28  With no result yesterday, trend compares against the last day that had a value
+PASS  S29  Open customer-side "no"s go 1 to 2, a bad trend, but Slip cannot fix them so no item
+PASS  S30  A file that is not JSON, one with the wrong metric id and one missing a key are all rejected
+PASS  S31  A null result, a zero denominator and a two-row result are no data, never zero
+PASS  S32  A fleet availability figure that does not name its catalog metric is refused
+PASS  S33  A bad date, a short row and a future-dated row are dropped; the good row still counts
+PASS  S34  A headcount file with the wrong columns is a logged gap, not a guess
+PASS  S35  A CRM result missing one field count still gives the share; that one field shows no data
+PASS  S36  Known answer, 169 open deals with 37, 3, 2, 1 and 150 fields filled
+PASS  S37  Known answer, 65 expansion deals with 9 units, 2 ship dates, 0 forecast categories
+PASS  S38  Known answer, 2,149 of 3,394 parts and 2 of 797 items
+PASS  S39  Everything at target and current, so the note says nothing needs Jeff
+PASS  S40  A late deployment outranks CRM gaps, a red headline and headcount
+PASS  S41  With no threat to a contracted date, the CRM gap that blinds planning comes first
+PASS  S42  With levels 1 and 2 clear, the red headline comes first
+PASS  S43  With levels 1 to 3 clear, the cross-team dependency comes before headcount
+PASS  S44  Headcount one over baseline is the only thing wrong
+PASS  S45  Two red headlines at the same level are ordered by their place in the dictionary
+PASS  S46  Leaders' off-plan items go to the level of the metric they touch; ties break by id
+PASS  S47  Of two yellow headlines, only the one getting worse is recommended
+PASS  S48  Twelve things fire at once; the caps hold and the overflow is counted, not hidden
+PASS  S49  Expedite spend up, lead-time coverage down, a customer-side "no" and more technicians raise nothing
+PASS  S50  CRM completeness clears the level-2 line but ship dates and payment terms are thin
+PASS  S51  On the empty board, a tile whose target needs an unset parameter says which parameter
+PASS  S52  With rows entered, an unset cash-check threshold blocks the value and is named; a set ready window is not flagged
+PASS  S53  A late deployment with no late reason means "late for parts" cannot be stated, so no number is shown
+PASS  S54  A percent over 100, a share over 100, negative results and an impossible count are rejected, not shown
+PASS  S55  A query result dated after the snapshot date is rejected; one dated the same day is used
+PASS  S56  A value from an untested query is marked "untested query" on the metric and in the focus FACT; a tested one is not
+PASS  S57  A team with a current headcount row but no baseline row means headcount over baseline cannot be stated
+PASS  S58  The expedite baseline is carried as "about $360K", an estimate with its basis; grading text uses plain words
+PASS  S59  Long off-plan text is cut between words, and a number is never printed in part
+PASS  S60  When the note fails its own checks, a note is still written that says so and why
+PASS  S61  An off-plan item naming a metric id that does not exist is still listed, with a warning
+PASS  S62  The labelled last-checked line is in the note when the item it supports is written in full and it fits
+PASS  S63  Negative close days, inventory days, expedite spend and field technicians are rejected, not shown
+PASS  S64  On the empty board both Today items carry Why, Owner, Do and Change in the note, and it still fits one screen
+PASS  S65  When two full Today items cannot fit one screen, both stay in full and the note says it is over
+PASS  S66  With room to spare, This week and This month items show their title and one Do line
+------------------------------------------------------------------------
+S01 to S50 (the 50 iterations):   run 50 | passed 50 | failed 0
+S51 onward (added after review):  run 16 | passed 16 | failed 0
+scenarios run: 66 | passed: 66 | failed: 0
+notes that say they are over one screen (two full Today items; estimate, px plain/panel): S03 870.5/878, S04 870.5/878, S05 850.5/838, S06 870.5/898, S07 850.5/838, S08 870.5/898, S09 850.5/818, S10 870.5/898, S11 890.5/918, S12 850.5/838, S13 850.5/838, S14 870.5/898, S16 850.5/838, S17 870.5/898, S18 850.5/838, S19 910.5/958, S20 910.5/958, S24 850.5/838, S25 850.5/838, S26 850.5/838, S27 850.5/838, S28 850.5/838, S29 850.5/818, S36 870.5/898, S37 890.5/938, S38 850.5/818, S48 926.5/864, S55 850.5/838, S65 910.5/958
+invariants checked on every run: I1, I2, I3, I4, I5, I6, I7, I8, I9, I10, I11, I12, I13, I14, I15, I16
+real data/ and manual/ byte-identical before and after: YES (19 files hashed)

@@ -1,0 +1,45 @@
+# SYNTHETIC. Not real Slip data.
+# The counts copy the "last known" figures in source prompt section 3 (65 expansion deals: 9
+# have units, 2 have ship dates, 0 have a forecast category). Payment terms 0, close date 60
+# and complete 0 are assumptions of this scenario; section 3 does not give them.
+id: S37
+synthetic: true
+title: Known answer, 65 expansion deals with 9 units, 2 ship dates, 0 forecast categories
+tests: [known-answer coverage arithmetic, section 3 figures, level 2 measured expansion, labelled last-checked block, tie on lowest field]
+date: "2027-03-15"
+context: true
+raw:
+  dq_crm_expansion_completeness:
+    row: {opportunities: 65, complete: 0, with_units: 9, with_target_ship: 2, with_forecast_category: 0, with_payment_terms: 0, with_close_date: 60}
+# Worked by hand, to 4 places:
+#   9 / 65 = 0.1384615 -> 13.8462     2 / 65 = 0.0307692 -> 3.0769
+#   0 / 65 = 0                        60 / 65 = 0.9230769 -> 92.3077
+# Focus: 0 is under the proposed line -> L2-CRM-EXP, a Today rule, second after L1-BLIND.
+# It folds in the late-stage gap and the ship-date item. Forecast category and payment terms
+# tie at 0; the first in field order (forecast category) is named.
+expect:
+  status_counts: {target_not_set: 1, no_data: 26}
+  metrics:
+    dq_crm_expansion_completeness: {value: 0, display: "0.0%", status: target_not_set}
+  coverage:
+    dq_crm_expansion_completeness: {units_by_product: 13.8462, target_ship_date: 3.0769, forecast_category: 0, payment_terms: 0, close_date: 92.3077}
+  focus:
+    today: [L1-BLIND ops_on_time_deployments, L2-CRM-EXP dq_crm_expansion_completeness]
+    week: [L3-BLIND L3-BLIND]
+    month: [L3-TARGETS L3-TARGETS, L5-BLIND hc_headcount_over_baseline]
+    suppressed: [L2-BLIND-LATE, L4-TIMING]
+    all_absence: false
+    jeff: {L2-CRM-EXP dq_crm_expansion_completeness: "personal:crosses_teams"}
+    basis: {L2-CRM-EXP dq_crm_expansion_completeness: measured}
+    fact_contains: {L2-CRM-EXP dq_crm_expansion_completeness: "Lowest field: forecast category, on 0 of 65."}
+    # v2 (critic B-4, fix F5): the note used to be expected to carry this item's detail and
+    # the labelled last-checked line. To fit one phone screen only item 1 is certain to be in
+    # full; this item is second, so the note carries its title and the detail stays in the JSON
+    # (checked by fact_contains above) and on the scoreboard. The labelled line follows the
+    # same rule. S62 covers the case where the line does appear in the note.
+    # v3 (fix G2): this item is under Today, so it is in full in the note again. The
+    # expectation below is unchanged (the title is still there); S65 covers the fields.
+    md_contains:
+      - "2. Expansion deals lack planning data"
+    last_checked_in_json: true
+    last_checked_line_in_note: false

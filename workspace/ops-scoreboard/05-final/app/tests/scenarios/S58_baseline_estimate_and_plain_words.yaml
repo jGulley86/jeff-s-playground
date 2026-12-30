@@ -1,0 +1,49 @@
+# SYNTHETIC. Not real Slip data. Added after review (critic O-7, verifier notes; fix F8).
+# The one figure below that is not synthetic is the expedite baseline, which is a statement in
+# the source prompt (section 1: "about $360K last year"), not a measurement.
+id: S58
+synthetic: true
+title: The expedite baseline is carried as "about $360K", an estimate with its basis; grading text uses plain words
+tests: [baseline shown as an estimate, no internal code in reader text, last-checked source per fact, quiet day]
+date: "2027-03-15"
+base: healthy
+context: true
+# Worked by hand: healthy base, nothing changed, so every status is as the base (14 / 13) and
+# the note is quiet. What is checked here is wording:
+#   - the baseline on expedite spend is the dictionary's entry, with the round wording the
+#     source uses ("about $360K"), its label (estimate), period and basis;
+#   - the text that says how a metric was graded names the bands in plain words, never the
+#     internal code derived_from_stated_target;
+#   - in the labelled last-checked block, the expedite baseline cites section 1 (where the
+#     source prompt states it), not section 3.
+expect:
+  status_counts: {green: 14, target_not_set: 13}
+  metrics:
+    sc_expedite_spend:
+      value: 100
+      status: target_not_set
+      target: null
+      baseline:
+        value: 360000
+        display: "about $360K"
+        unit: usd
+        label: estimate
+        period: last year
+        basis: "Source prompt section 1: about $360K last year, estimated as POs issued under 14 days against a 20-day average supplier lead time"
+    sd_fleet_availability:
+      value: 99
+      status: green
+      status_reason: "99.0% vs target 98.5% floor (band taken from the stated target, not yet signed off)"
+      status_reason_not_contains: derived_from_stated_target
+    ops_on_time_deployments:
+      status: green
+      status_reason: "100.0% vs target 100.0% (bands proposed, not agreed)"
+  focus:
+    today: []
+    week: []
+    month: []
+    quiet: true
+    last_checked_in_json: true
+    last_checked_line_in_note: false
+    last_checked_fact_source_contains: {expedite_baseline: "section 1"}
+    md_not_contains: ["360"]

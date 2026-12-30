@@ -1,0 +1,131 @@
+[
+  {
+    "mutation": "M1 green boundary: '>=' becomes '>' for higher-is-better",
+    "file": "snapshot.py",
+    "scenarios_failed": [
+      "S02",
+      "S05",
+      "S07",
+      "S16",
+      "S22",
+      "S33",
+      "S39",
+      "S40",
+      "S41",
+      "S42",
+      "S43",
+      "S44",
+      "S45",
+      "S46",
+      "S47",
+      "S48",
+      "S49",
+      "S50"
+    ],
+    "detected": true
+  },
+  {
+    "mutation": "M2 stale limit: 'more than N days' becomes 'N days or more'",
+    "file": "snapshot.py",
+    "scenarios_failed": [
+      "S22",
+      "S24"
+    ],
+    "detected": true
+  },
+  {
+    "mutation": "M3 a null query result is read as zero",
+    "file": "snapshot.py",
+    "scenarios_failed": [
+      "S31"
+    ],
+    "detected": true
+  },
+  {
+    "mutation": "M4 30-day rule: day 30 counts as a miss",
+    "file": "snapshot.py",
+    "scenarios_failed": [
+      "S10"
+    ],
+    "detected": true
+  },
+  {
+    "mutation": "M5 focus: yellow headline recommended even when not worsening",
+    "file": "focus.py",
+    "scenarios_failed": [
+      "S12",
+      "S47",
+      "S48"
+    ],
+    "detected": true
+  },
+  {
+    "mutation": "M6 focus: coverage percent printed one point too high",
+    "file": "focus.py",
+    "scenarios_failed": [
+      "S50"
+    ],
+    "detected": true
+  },
+  {
+    "mutation": "M7 focus: sections filled lowest rank first",
+    "file": "focus.py",
+    "scenarios_failed": [
+      "S01",
+      "S02",
+      "S03",
+      "S04",
+      "S05",
+      "S06",
+      "S07",
+      "S08",
+      "S09",
+      "S10",
+      "S11",
+      "S12",
+      "S13",
+      "S14",
+      "S15",
+      "S16",
+      "S17",
+      "S18",
+      "S19",
+      "S20",
+      "S21",
+      "S22",
+      "S23",
+      "S24",
+      "S25",
+      "S26",
+      "S27",
+      "S28",
+      "S29",
+      "S30",
+      "S31",
+      "S32",
+      "S33",
+      "S34",
+      "S35",
+      "S36",
+      "S37",
+      "S38",
+      "S40",
+      "S42",
+      "S43",
+      "S45",
+      "S46",
+      "S48",
+      "S50"
+    ],
+    "detected": true
+  },
+  {
+    "mutation": "M8 focus: customer-side 'no's are not filtered out",
+    "file": "focus.py",
+    "scenarios_failed": [
+      "S29",
+      "S49"
+    ],
+    "detected": true
+  }
+]

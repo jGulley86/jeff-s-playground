@@ -1,0 +1,46 @@
+# SYNTHETIC. Not real Slip data. Added after review (critic B-2; fix F3).
+id: S53
+synthetic: true
+title: A late deployment with no late reason means "late for parts" cannot be stated, so no number is shown
+tests: [status no_data, blank late_reason, no green from an unexplained late deployment, gap reason names the rows]
+date: "2027-03-15"
+base: healthy
+manual:
+  deployments:
+    - {deployment_id: SYN-D1, customer: SYNTHETIC Customer A, site: SYN Site 1, contracted_date: 2027-02-01, delivered_date: 2027-01-30, paid_date: 2027-02-20, paid_amount_usd: 1200, as_of: 2027-03-12}
+    - {deployment_id: SYN-D2, customer: SYNTHETIC Customer B, site: SYN Site 2, contracted_date: 2027-03-01, delivered_date: 2027-03-01, paid_date: 2027-03-10, paid_amount_usd: 800, as_of: 2027-03-12}
+    - {deployment_id: SYN-D3, customer: SYNTHETIC Customer B, site: SYN Site 3, contracted_date: 2027-03-01, as_of: 2027-03-12}
+    - {deployment_id: SYN-D4, customer: SYNTHETIC Customer A, site: SYN Site 4, contracted_date: 2027-03-05, delivered_date: 2027-03-09, late_reason: parts, as_of: 2027-03-12}
+# Worked by hand: D3 was due Mar 1, is not delivered and has NO late_reason. D4 was delivered 4
+# days late, reason parts. On time: D1, D2 of 4 due -> 50.0 -> red.
+# Late for parts: D4 is known to be parts. D3 might be. "1" could be wrong and "0 = green" would
+# be worse, so there is no value; the reason names SYN-D3 (and not SYN-D4, which has a reason).
+# Before the fix this metric showed 1 here, and 0 = green whenever the only late one was blank.
+# Paid revenue 1200 + 800 = 2000 (green vs the synthetic 1000).
+# Statuses: healthy 14 green / 13 target not set; on time -> red, late for parts -> no data.
+# Focus: L1-LATE (Today). L1-PARTS cannot fire without a value. The Supply Chain headline is now
+# blind and nothing else covers it -> L3-BLIND: 1 of 11.
+expect:
+  status_counts: {green: 12, red: 1, no_data: 1, target_not_set: 13}
+  metrics:
+    ops_on_time_deployments: {value: 50, display: "50.0%", status: red}
+    sc_deployments_late_parts:
+      value: null
+      display: no data
+      status: no_data
+      gap_code: not_computable
+      gap_reason_contains: "1 late deployment(s) have no late_reason, so the count late for parts cannot be stated: SYN-D3."
+      gap_reason_not_contains: SYN-D4
+    ops_delivered_paid_revenue: {value: 2000, status: green}
+  off_plan_metrics: [ops_on_time_deployments]
+  data_quality: {no_data_count: 1}
+  focus:
+    today: [L1-LATE ops_on_time_deployments]
+    week: [L3-BLIND L3-BLIND]
+    month: []
+    top: L1-LATE
+    all_absence: false
+    fact_contains:
+      L1-LATE ops_on_time_deployments: [2 late or overdue., "50.0% vs target 100.0%"]
+      L3-BLIND L3-BLIND: ["1 of 11 headline components have no data.", "They are: Deployments late for parts."]
+    md_contains: ["50.0% vs 100.0%"]

@@ -1,0 +1,22 @@
+# SYNTHETIC. Not real Slip data.
+id: S05
+synthetic: true
+title: Expansion share of exactly 70 is green, and a first reading has no trend
+tests: [status green, boundary exactly on green threshold, higher_better, trend none, raw ratio]
+date: "2027-03-15"
+raw:
+  co_expansion_share: {row: {expansion_carr_usd: 700, new_carr_usd: 1000}}
+# Worked by hand: 700 / 1000 x 100 = 70.0. Green is at or above 70. No earlier snapshot, so no trend.
+# Focus is the empty-state note: an at-target company metric adds nothing. All 11 headline components are blind (v2, critic B-1: was "10 of 11").
+expect:
+  status_counts: {green: 1, no_data: 26}
+  metrics:
+    co_expansion_share: {value: 70, display: "70.0%", status: green, trend: none, trend_good: null, target_display: "70.0%", as_of: "2027-03-15"}
+  off_plan_metrics: []
+  focus:
+    today: [L1-BLIND ops_on_time_deployments, L2-BLIND-EXP dq_crm_expansion_completeness]
+    week: [L3-BLIND L3-BLIND]
+    month: [L3-TARGETS L3-TARGETS, L5-BLIND hc_headcount_over_baseline]
+    all_absence: true
+    fact_contains: {L3-BLIND L3-BLIND: 11 of 11 headline components have no data.}   # v2 (B-1): was 10 of 11
+    md_not_contains: ["70.0%"]

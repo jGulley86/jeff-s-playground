@@ -1,0 +1,29 @@
+# SYNTHETIC. Not real Slip data.
+id: S44
+synthetic: true
+title: Headcount one over baseline is the only thing wrong
+tests: [focus level 5 wins, headcount against baseline, field technicians are the exception]
+date: "2027-03-15"
+base: healthy
+manual:
+  headcount:
+    - {team: SYN Team A, category: other, headcount: 10, is_baseline: yes, as_of: 2027-01-01}
+    - {team: SYN Team A, category: other, headcount: 11, is_baseline: no, as_of: 2027-03-01}
+    - {team: SYN Team A, category: field_technician, headcount: 3, is_baseline: yes, as_of: 2027-01-01}
+    - {team: SYN Team A, category: field_technician, headcount: 6, is_baseline: no, as_of: 2027-03-01}
+# Worked by hand: non-technician headcount 11 - 10 = +1 -> red (target 0, no yellow band).
+# Field technicians doubled to 6, which is allowed and must not add to the +1.
+expect:
+  status_counts: {green: 13, red: 1, target_not_set: 13}
+  metrics:
+    hc_headcount_over_baseline: {value: 1, display: "1", status: red}
+    hc_field_technicians: {value: 6, status: target_not_set}
+  off_plan_metrics: [hc_headcount_over_baseline]
+  focus:
+    today: []
+    week: []
+    month: [L5-HEADCOUNT hc_headcount_over_baseline]
+    top: L5-HEADCOUNT
+    jeff: {L5-HEADCOUNT hc_headcount_over_baseline: "personal:his_decision"}
+    action_type: {L5-HEADCOUNT hc_headcount_over_baseline: decision}
+    tier: {L5-HEADCOUNT hc_headcount_over_baseline: P3 Release}

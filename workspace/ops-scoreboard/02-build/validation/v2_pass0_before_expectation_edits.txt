@@ -1,0 +1,37 @@
+Pass 0 of the v2 validation: code fixed, S01-S50 expectations NOT yet updated, no new scenarios yet.
+Command: cd 02-build/app && python3 validate.py
+This is a transcript of the console output, copied by the builder. No JSON was saved for this
+pass (the --json flag was not used), so this file is the only record. Lines were cut at 400
+characters by the builder's own display filter; "..." marks where.
+
+FAIL  S01  Nothing entered and no query run, every metric is no data
+        - focus facts for L3-BLIND L3-BLIND: '10 of 11 headline components have no data.' not found in '11 of 11 headline components have no data. They are: On-time deployments; Delivered-and-paid revenue; Would-recommend share; Fleet availability; Robots ready early; Product "no"s past 30 days; Carrier...
+        - note: expected text not found: 'Last checked Dec 21-28, 2026, not re-verified: 65 expansion deals'
+FAIL  S05  Expansion share of exactly 70 is green, and a first reading has no trend
+        - focus facts for L3-BLIND L3-BLIND: '10 of 11 headline components have no data.' not found in '11 of 11 headline components have no data. ...
+FAIL  S07  Fleet availability of exactly 98.5 meets the floor
+        - focus facts for L3-BLIND L3-BLIND: '9 of 11 headline components have no data.' not found in '10 of 11 headline components have no data. ...
+FAIL  S09  A product "no" answered in 19 days leaves the quality count at zero, green
+        - focus facts for L3-BLIND L3-BLIND: '9 of 11 headline components have no data.' not found in '10 of 11 headline components have no data. ...
+FAIL  S12  Close of exactly 12 days against a synthetic 10/12 band is yellow, and not recommended
+        - focus facts for L3-BLIND L3-BLIND: '9 of 11 headline components have no data.' not found in '10 of 11 headline components have no data. ...
+FAIL  S15  Robots have data but the ready window is not set, so the tile says target not set
+        - focus facts for L3-BLIND L3-BLIND: '9 of 11 headline components have no data.' not found in '10 of 11 headline components have no data. ...
+FAIL  S21  A deployments table last updated 8 days ago is stale, so its values are withheld
+        - focus facts for L3-BLIND L3-BLIND: '10 of 11 headline components have no data.' not found in '11 of 11 headline components have no data. ...
+FAIL  S32  A fleet availability figure that does not name its catalog metric is refused
+        - focus facts for L3-BLIND L3-BLIND: '10 of 11 headline components have no data.' not found in '11 of 11 headline components have no data. ...
+FAIL  S37  Known answer, 65 expansion deals with 9 units, 2 ship dates, 0 forecast categories
+        - note: expected text not found: 'Lowest field: forecast category, on 0 of 65.'
+        - note: expected text not found: 'Last checked Dec 21-28, 2026, not re-verified: 65 expansion deals: 9 had units, 2 had ship dates, 0 had a forecast category.'
+FAIL  S50  CRM completeness clears the level-2 line but ship dates and payment terms are thin
+        - note: expected text not found: 'Payment terms is on 5 of 10 late-stage deals (50.0%)'
+------------------------------------------------------------------------
+S01 to S50 (the 50 iterations):   run 50 | passed 40 | failed 10
+S51 onward (added after review):  run 0 | passed 0 | failed 0
+scenarios run: 50 | passed: 40 | failed: 10
+invariants checked on every run: I1, I2, I3, I4, I5, I6, I7, I8, I9, I10, I11, I12, I13, I14
+real data/ and manual/ byte-identical before and after: YES (19 files hashed)
+
+Note: S15 failed here only on the count wording. Its gap_reason expectation was changed later
+in the round (fix F8), after this pass; at the time of this pass the old wording still held.

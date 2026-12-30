@@ -1,0 +1,25 @@
+# SYNTHETIC. Not real Slip data.
+id: S33
+synthetic: true
+title: A bad date, a short row and a future-dated row are dropped; the good row still counts
+tests: [partial data, malformed manual rows, future as_of ignored, warnings logged]
+date: "2027-03-15"
+manual:
+  deployments:
+    - {deployment_id: SYN-D1, customer: SYNTHETIC Customer A, site: SYN Site 1, contracted_date: 2027-02-01, delivered_date: 2027-01-30, as_of: 2027-03-12}
+    - {deployment_id: SYN-D2, customer: SYNTHETIC Customer B, site: SYN Site 2, contracted_date: "03/01/2027", as_of: 2027-03-12}
+    - "SYN-D3,SYNTHETIC Customer B,only three cells"
+    - {deployment_id: SYN-D4, customer: SYNTHETIC Customer B, site: SYN Site 4, contracted_date: 2027-02-01, as_of: 2027-12-01}
+# Worked by hand: D2 has an unreadable date -> rejected. D3 has 3 cells of 11 -> rejected.
+# D4 is dated in the future (Dec 1) -> ignored; had it counted it would be late.
+# Left: D1, on time. 1 / 1 = 100 -> green. Two "rejected" warnings and one "ignored".
+expect:
+  status_counts: {green: 2, target_not_set: 1, no_data: 24}
+  metrics:
+    ops_on_time_deployments: {value: 100, status: green, warnings_contains: "row 3 rejected"}
+    sc_deployments_late_parts: {value: 0, status: green, warnings_contains: "ignored: as_of is after"}
+    ops_delivered_paid_revenue: {value: 0, warnings_contains: "row 4 rejected"}
+  focus:
+    today: [L2-BLIND-EXP dq_crm_expansion_completeness]
+    week: [L3-BLIND L3-BLIND]
+    month: [L3-TARGETS L3-TARGETS, L5-BLIND hc_headcount_over_baseline]

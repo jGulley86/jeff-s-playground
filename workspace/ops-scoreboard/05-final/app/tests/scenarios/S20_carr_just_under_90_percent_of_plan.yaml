@@ -1,0 +1,21 @@
+# SYNTHETIC. Not real Slip data.
+id: S20
+synthetic: true
+title: CARR at 89.9 percent of plan-to-date is red
+tests: [status red, just below a threshold, plan-to-date grading]
+date: "2027-03-15"
+manual:
+  carr_plan:
+    - {month: 2027-03, plan_total_carr_usd: 1000, as_of: 2027-01-05}
+raw:
+  co_carr_total: {row: {carr_signed_usd: 899}}
+# Worked by hand: 899 / 1000 = 89.9% < 90 -> red.
+expect:
+  status_counts: {red: 1, no_data: 26}
+  metrics:
+    co_carr_total: {value: 899, status: red, pct_of_plan: 89.9}
+  off_plan_metrics: [co_carr_total]
+  focus:
+    today: [L1-BLIND ops_on_time_deployments, L2-CARR co_carr_total]
+    week: [L2-BLIND-EXP dq_crm_expansion_completeness, L3-BLIND L3-BLIND]
+    month: [L3-TARGETS L3-TARGETS, L5-BLIND hc_headcount_over_baseline]

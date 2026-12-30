@@ -1,0 +1,44 @@
+# SYNTHETIC. Not real Slip data. Added after review (critic O-2; fix F6).
+id: S54
+synthetic: true
+title: A percent over 100, a share over 100, negative results and an impossible count are rejected, not shown
+tests: [status no_data, out of range raw value, numerator greater than denominator, negative raw value, percent outside 0 to 100, partial data]
+date: "2027-03-15"
+raw:
+  sd_fleet_availability: {row: {availability_pct: 985}}
+  co_expansion_share: {row: {expansion_carr_usd: 1200, new_carr_usd: 1000}}
+  co_carr_total: {row: {carr_signed_usd: -5}}
+  sc_lead_time_coverage: {row: {parts: 200, with_lead_time: -3}}
+  dq_crm_expansion_completeness: {row: {opportunities: 10, complete: 8, with_units: 12, with_target_ship: 9, with_forecast_category: 8, with_payment_terms: 9, with_close_date: 10}}
+manual:
+  inventory_health:
+    - {measure: inventory_accuracy_pct, value: 140, method: SYN count, as_of: 2027-03-12}
+# Worked by hand. None of these can be a true reading, so none is shown:
+#   fleet availability 985 "percent" -> over 100 -> no data (a runner that sent 98.5 x 10);
+#   expansion share 1200 / 1000 -> numerator above denominator -> no data (would print 120.0%);
+#   CARR -5 -> negative -> no data;   lead-time coverage -3 of 200 -> negative -> no data;
+#   inventory accuracy 140 (manual) -> over 100 for a percent -> no data.
+#   Expansion completeness 8 / 10 = 80 is fine and is shown; only its "units" field count
+#   (12 of 10) is impossible, so that one field shows no data. Ship dates 9 / 10 = 90.
+# So 26 no data, 1 target not set (completeness has a value and no target).
+# Focus as S35: deployments table empty -> L1-BLIND; expansion completeness 80 is above the
+# proposed 50 line and has a value, so neither expansion rule fires and the late-stage gap
+# stands alone (L2-BLIND-LATE, this week). All 11 headline components are blind.
+expect:
+  status_counts: {no_data: 26, target_not_set: 1}
+  metrics:
+    sd_fleet_availability: {value: null, display: no data, status: no_data, gap_code: raw_unusable, gap_reason_contains: "outside 0 to 100 for a percent"}
+    co_expansion_share: {value: null, display: no data, status: no_data, gap_code: raw_unusable, gap_reason_contains: "is greater than 'new_carr_usd'"}
+    co_carr_total: {value: null, status: no_data, gap_code: raw_unusable, gap_reason_contains: is negative}
+    sc_lead_time_coverage: {value: null, status: no_data, gap_code: raw_unusable, gap_reason_contains: is negative}
+    sc_inventory_accuracy: {value: null, display: no data, status: no_data, gap_code: not_computable, gap_reason_contains: "outside 0 to 100 for a percent"}
+    dq_crm_expansion_completeness: {value: 80, display: "80.0%", status: target_not_set}
+  coverage:
+    dq_crm_expansion_completeness: {units_by_product: null, target_ship_date: 90}
+  off_plan_metrics: []
+  focus:
+    today: [L1-BLIND ops_on_time_deployments]
+    week: [L2-BLIND-LATE dq_crm_late_stage_completeness, L3-BLIND L3-BLIND]
+    month: [L3-TARGETS L3-TARGETS, L5-BLIND hc_headcount_over_baseline]
+    fact_contains: {L3-BLIND L3-BLIND: 11 of 11 headline components have no data.}
+    md_not_contains: ["985", "120.0%", "140", "-5"]

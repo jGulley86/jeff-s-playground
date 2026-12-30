@@ -1,0 +1,736 @@
+{
+  "all_items_are_absence_of_data": true,
+  "constraint_of_the_day": {
+    "action": "30-minute block: enter each contracted deployment and date, or name who keeps the table.",
+    "basis": "absence_of_data",
+    "level": 1,
+    "note": "Top-ranked focus item. Proposed input for the brief's Constraint of the Day; the brief decides.",
+    "rule_id": "L1-BLIND",
+    "subject_id": "ops_on_time_deployments",
+    "tier": "P1 Drum",
+    "title": "List the contracted deployments"
+  },
+  "counts": {
+    "metrics_no_value": 27,
+    "metrics_total": 27
+  },
+  "derived_counts": [
+    {
+      "how": "headline metrics with status no_data",
+      "value": 11
+    },
+    {
+      "how": "headline metrics in the snapshot",
+      "value": 11
+    },
+    {
+      "how": "targets_not_set rows whose metric is a headline",
+      "value": 6
+    },
+    {
+      "how": "metrics in the snapshot",
+      "value": 27
+    },
+    {
+      "how": "metrics in the snapshot with value null",
+      "value": 27
+    }
+  ],
+  "dictionary_version": "1.2.0",
+  "failed": false,
+  "focus_date": "2026-12-30",
+  "generated_from": "data/snapshots/2026-12-30.json",
+  "headline": [
+    {
+      "in_md": true,
+      "md": "27 of 27 metrics have no data.",
+      "tag": "FACT",
+      "text": "No metric has a value in this snapshot (27 of 27 have no data)."
+    },
+    {
+      "in_md": true,
+      "md": "Every item below is about missing data, not a measured problem.",
+      "tag": "JUDGMENT",
+      "text": "Every item below is recommended because data is missing, not because a problem was measured."
+    }
+  ],
+  "labels": {
+    "FACT": "Read from the snapshot (or the off-plan table inside it). Traceable to a named source.",
+    "JUDGMENT": "The engine's rule, proposed line or reading. A proposal, not a measurement."
+  },
+  "last_checked": {
+    "facts": [
+      {
+        "id": "crm_open",
+        "related_metrics": [
+          "dq_crm_late_stage_completeness"
+        ],
+        "source": null,
+        "text": "169 open opportunities, about $55.8M annual value. Units by product on 37, target ship date on 3, forecast category on 2, payment terms on 1, close date missing on 19.",
+        "topic": "CRM, all open opportunities"
+      },
+      {
+        "id": "crm_expansion",
+        "related_metrics": [
+          "dq_crm_expansion_completeness"
+        ],
+        "source": null,
+        "text": "65 expansion deals ($22.1M): 9 have units, 2 have ship dates, 0 have a forecast category.",
+        "topic": "CRM, expansion deals"
+      },
+      {
+        "id": "fleet",
+        "related_metrics": [
+          "sd_fleet_availability"
+        ],
+        "source": null,
+        "text": "29 SlipLifts deployed at customers; all 29 show IN_ROTATION = false, so that flag is not used for lifts. 97 carriers (trays) deployed at customers; the 9 at SpaceX and the 1 at Wayfair are marked not operational.",
+        "topic": "Fleet"
+      },
+      {
+        "id": "csat",
+        "related_metrics": [
+          "sd_would_recommend_share"
+        ],
+        "source": null,
+        "text": "12 responses in six months, none since Sep 24, no customer names. Too thin for a metric.",
+        "topic": "CSAT"
+      },
+      {
+        "id": "lead_times",
+        "related_metrics": [
+          "sc_lead_time_coverage"
+        ],
+        "source": null,
+        "text": "Lead times on about 63% of parts (2,149 of 3,394), median 14 days.",
+        "topic": "Supplier lead times"
+      },
+      {
+        "id": "reorder_points",
+        "related_metrics": [
+          "sc_reorder_point_coverage"
+        ],
+        "source": null,
+        "text": "Reorder points on 2 of 797 items.",
+        "topic": "Reorder points"
+      },
+      {
+        "id": "expedite_baseline",
+        "related_metrics": [
+          "sc_expedite_spend",
+          "sc_expedite_spend_short_lead_est"
+        ],
+        "source": "00-brief/source_prompt.md, section 1 (Supporting signals). Stated there as a baseline; it is not one of the section 3 facts checked Dec 21-28.",
+        "text": "About $360K last year, an estimate: POs issued under 14 days against a 20-day average supplier lead time.",
+        "topic": "Expedite spend baseline"
+      }
+    ],
+    "file": "data/context/last_known_2026-12-28.json",
+    "label": "Last checked Dec 21-28, 2026, not re-verified",
+    "line_in_markdown": null,
+    "reverified": false,
+    "reverify_attempt": "2026-12-30: blocked. No CRM or warehouse tool was reachable, so none of these figures was re-checked.",
+    "source": "00-brief/source_prompt.md, section 3 (Known data facts, checked Dec 21-28, 2026; re-verify)",
+    "use": "Context only. These are never metric values and are never graded or trended. snapshot.py does not read this file."
+  },
+  "markdown": {
+    "chars": 1231,
+    "est_height_px": 830.5,
+    "est_panel_height_px": 818,
+    "file": "data/focus/2026-12-30.md",
+    "fits_one_screen": true,
+    "hard_cap_chars": 1600,
+    "height_basis": "est_height_px: the note as plain markdown at 390 px wide, 16 px type. est_panel_height_px: the note in the scoreboard's focus panel, heading to end of note. Text metrics: Chromium 159.0.8154.112, deviceScaleFactor 1, font-family system-ui,sans-serif; validation/font_metrics_v2.json, 2026-12-30",
+    "items_as_title_only": 3,
+    "items_counted_only": 0,
+    "items_in_full": 2,
+    "items_with_do_line_only": 0,
+    "max_height_px": 844,
+    "sections_within_target_words": true,
+    "target_words": 180,
+    "target_words_applies_to": "each section",
+    "text": "**Focus 2026-12-30.** FACT 27 of 27 metrics have no data. JUDGMENT Every item below is about missing data, not a measured problem.\n\n## Today\n**1. List the contracted deployments** (L1-BLIND, P1)\n**Why:** FACT On-time deployments: no data, the table is empty (manual/deployments.csv). JUDGMENT Until listed, a threatened date cannot be seen.\n**Owner:** FACT Jeff. JUDGMENT Jeff acts: his decision.\n**Do:** JUDGMENT 30-minute block: enter each contracted deployment and date, or name who keeps the table.\n**Change:** JUDGMENT Drops when the table is current.\n\n**2. Get the expansion-deal CRM check run** (L2-BLIND-EXP, P1)\n**Why:** FACT Expansion-deal CRM completeness: no data, no query result for this date (OPPORTUNITIES + OPPORTUNITY_LINES). JUDGMENT Nobody can say if builds and buys are planned blind.\n**Owner:** FACT No owner named. JUDGMENT Jeff acts: crosses teams.\n**Do:** JUDGMENT Decide who runs the read-only CRM completeness query, and by when.\n**Change:** JUDGMENT Drops when the check has a current result.\n\n## This week\n3. Get the headline tables started\n\n## This month\n4. Set the open headline targets\n5. Record the headcount baseline\n\nFull detail for This week and This month is on the scoreboard and in the JSON.\n",
+    "words": 191,
+    "words_by_section": {
+      "month": 11,
+      "today": 128,
+      "week": 6
+    }
+  },
+  "not_recommended": [],
+  "not_shown": [],
+  "quiet": false,
+  "ranked": [
+    {
+      "basis": "absence_of_data",
+      "level": 1,
+      "rank": 1,
+      "rule_id": "L1-BLIND",
+      "section": "today",
+      "subject_id": "ops_on_time_deployments",
+      "tier": "P1 Drum"
+    },
+    {
+      "basis": "absence_of_data",
+      "level": 2,
+      "rank": 2,
+      "rule_id": "L2-BLIND-EXP",
+      "section": "today",
+      "subject_id": "dq_crm_expansion_completeness",
+      "tier": "P1 Drum"
+    },
+    {
+      "basis": "absence_of_data",
+      "level": 3,
+      "rank": 3,
+      "rule_id": "L3-BLIND",
+      "section": "week",
+      "subject_id": "L3-BLIND",
+      "tier": "P2 Buffer"
+    },
+    {
+      "basis": "absence_of_data",
+      "level": 3,
+      "rank": 4,
+      "rule_id": "L3-TARGETS",
+      "section": "month",
+      "subject_id": "L3-TARGETS",
+      "tier": "P3 Release"
+    },
+    {
+      "basis": "absence_of_data",
+      "level": 5,
+      "rank": 5,
+      "rule_id": "L5-BLIND",
+      "section": "month",
+      "subject_id": "hc_headcount_over_baseline",
+      "tier": "P3 Release"
+    }
+  ],
+  "rules_version": "1.0.0",
+  "rules_without_signal": [
+    {
+      "id": "L4-HANDOFF",
+      "level": 4,
+      "needs": "A handoff metric or table. None is defined in metrics.yaml.",
+      "what": "Solutions Engineering to Service Delivery handoff"
+    },
+    {
+      "id": "L1-EARLY",
+      "level": 1,
+      "needs": "A leading signal. Level 1 fires on on-time deployments only after a contracted date has passed; before that it relies on robots-ready-early and on leaders' off-plan items. No rule looks ahead at upcoming contracted dates.",
+      "what": "A contracted deployment date that is under threat but not yet missed"
+    },
+    {
+      "id": "L2-BLIND-CARR",
+      "level": 2,
+      "needs": "A rule. Today nothing is raised when the two company-goal metrics have no value; only the CRM completeness checks have a no-data rule at level 2.",
+      "what": "CARR signed or expansion share with no data"
+    }
+  ],
+  "sections": {
+    "month": {
+      "cap": 3,
+      "items": [
+        {
+          "action": {
+            "by": "Jeff",
+            "sends_anything": false,
+            "sentences": [
+              {
+                "in_md": true,
+                "tag": "JUDGMENT",
+                "text": "30-minute block: set or assign each open target and parameter."
+              }
+            ],
+            "type": "block_30"
+          },
+          "basis": "absence_of_data",
+          "change": [
+            {
+              "in_md": true,
+              "tag": "JUDGMENT",
+              "text": "Drops when all are set."
+            }
+          ],
+          "horizon": "month",
+          "in_markdown_in_full": false,
+          "level": 3,
+          "markdown_form": "title",
+          "metric": null,
+          "number": 4,
+          "off_plan_item": null,
+          "owner": {
+            "jeff_reason": "his_decision",
+            "jeff_role": "personal",
+            "name": "Jeff",
+            "note": null,
+            "sentences": [
+              {
+                "in_md": true,
+                "md": "Jeff acts: his decision.",
+                "tag": "JUDGMENT",
+                "text": "Jeff acts himself: it needs his decision."
+              }
+            ]
+          },
+          "rank": 4,
+          "rule_id": "L3-TARGETS",
+          "section": "month",
+          "subject": {
+            "id": "L3-TARGETS",
+            "kind": "group",
+            "metric_ids": [
+              "ops_delivered_paid_revenue",
+              "sd_would_recommend_share",
+              "prod_robots_ready_early",
+              "sc_inventory_days_on_hand",
+              "fin_close_days",
+              "fin_commitment_cash_check"
+            ]
+          },
+          "tier": "P3 Release",
+          "tier_code": "P3",
+          "title": "Set the open headline targets",
+          "why": [
+            {
+              "in_md": true,
+              "tag": "FACT",
+              "text": "6 headline targets or parameters are not set."
+            },
+            {
+              "in_md": false,
+              "tag": "FACT",
+              "text": "They are: Delivered-and-paid revenue (target, note: [target, to set with Finance]); Would-recommend share (target, note: Target to be set after the Q1 baseline); Robots ready early (the ready window (how many days before the committed ship date a robot must be ready), note: [2 weeks]); Inventory days on hand (target, note: at or below [X] days on hand); Month-end close (target, note: [10] business days); Commitments cash-checked (the dollar threshold above which a commitment needs a cash check, note: over $[X])."
+            },
+            {
+              "in_md": true,
+              "tag": "JUDGMENT",
+              "text": "A headline with no target cannot be graded."
+            },
+            {
+              "in_md": false,
+              "tag": "JUDGMENT",
+              "text": "This is recommended because data is missing, not because a problem was measured."
+            }
+          ]
+        },
+        {
+          "action": {
+            "by": "Jeff",
+            "sends_anything": false,
+            "sentences": [
+              {
+                "in_md": true,
+                "tag": "JUDGMENT",
+                "text": "30-minute block: enter baseline and current headcount per team."
+              }
+            ],
+            "type": "block_30"
+          },
+          "basis": "absence_of_data",
+          "change": [
+            {
+              "in_md": true,
+              "tag": "JUDGMENT",
+              "text": "Drops when both are entered."
+            }
+          ],
+          "horizon": "month",
+          "in_markdown_in_full": false,
+          "level": 5,
+          "markdown_form": "title",
+          "metric": {
+            "as_of": null,
+            "display": "no data",
+            "gap_code": "table_empty",
+            "gap_reason": "manual/headcount.csv has no usable rows on or before 2026-12-30",
+            "id": "hc_headcount_over_baseline",
+            "name": "Headcount over start-of-year baseline (excluding field technicians)",
+            "source": "manual entry (manual/headcount.csv)",
+            "source_freshness": null,
+            "stale": false,
+            "status": "no_data",
+            "status_reason": null,
+            "target_display": "0",
+            "team": "ops",
+            "threshold_status": "derived_from_stated_target",
+            "tier": "supporting",
+            "trend": "none",
+            "trend_good": null,
+            "trend_vs": null,
+            "value": null
+          },
+          "number": 5,
+          "off_plan_item": null,
+          "owner": {
+            "jeff_reason": "his_decision",
+            "jeff_role": "personal",
+            "name": "Jeff",
+            "note": null,
+            "sentences": [
+              {
+                "in_md": true,
+                "md": "Jeff.",
+                "tag": "FACT",
+                "text": "Jeff owns it."
+              },
+              {
+                "in_md": true,
+                "md": "Jeff acts: his decision.",
+                "tag": "JUDGMENT",
+                "text": "Jeff acts himself: it needs his decision."
+              }
+            ]
+          },
+          "rank": 5,
+          "rule_id": "L5-BLIND",
+          "section": "month",
+          "subject": {
+            "id": "hc_headcount_over_baseline",
+            "kind": "metric",
+            "metric_ids": [
+              "hc_headcount_over_baseline"
+            ]
+          },
+          "tier": "P3 Release",
+          "tier_code": "P3",
+          "title": "Record the headcount baseline",
+          "why": [
+            {
+              "in_md": true,
+              "md": "Headcount over baseline: no data, the table is empty (manual/headcount.csv).",
+              "tag": "FACT",
+              "text": "Headcount over baseline: no data, the table is empty (source: manual/headcount.csv)."
+            },
+            {
+              "in_md": true,
+              "tag": "JUDGMENT",
+              "text": "Without baseline and current counts the cap cannot be checked."
+            },
+            {
+              "in_md": false,
+              "tag": "JUDGMENT",
+              "text": "This is recommended because data is missing, not because a problem was measured."
+            }
+          ]
+        }
+      ],
+      "title": "This month"
+    },
+    "today": {
+      "cap": 2,
+      "items": [
+        {
+          "action": {
+            "by": "Jeff",
+            "sends_anything": false,
+            "sentences": [
+              {
+                "in_md": true,
+                "tag": "JUDGMENT",
+                "text": "30-minute block: enter each contracted deployment and date, or name who keeps the table."
+              }
+            ],
+            "type": "block_30"
+          },
+          "basis": "absence_of_data",
+          "change": [
+            {
+              "in_md": true,
+              "tag": "JUDGMENT",
+              "text": "Drops when the table is current."
+            }
+          ],
+          "horizon": "today",
+          "in_markdown_in_full": true,
+          "level": 1,
+          "markdown_form": "full",
+          "metric": {
+            "as_of": null,
+            "display": "no data",
+            "gap_code": "table_empty",
+            "gap_reason": "manual/deployments.csv has no usable rows on or before 2026-12-30",
+            "id": "ops_on_time_deployments",
+            "name": "Deployments delivered on or before contracted date",
+            "source": "manual entry (manual/deployments.csv)",
+            "source_freshness": null,
+            "stale": false,
+            "status": "no_data",
+            "status_reason": null,
+            "target_display": "100.0%",
+            "team": "ops",
+            "threshold_status": "proposed",
+            "tier": "headline",
+            "trend": "none",
+            "trend_good": null,
+            "trend_vs": null,
+            "value": null
+          },
+          "number": 1,
+          "off_plan_item": null,
+          "owner": {
+            "jeff_reason": "his_decision",
+            "jeff_role": "personal",
+            "name": "Jeff",
+            "note": null,
+            "sentences": [
+              {
+                "in_md": true,
+                "md": "Jeff.",
+                "tag": "FACT",
+                "text": "Jeff owns it."
+              },
+              {
+                "in_md": true,
+                "md": "Jeff acts: his decision.",
+                "tag": "JUDGMENT",
+                "text": "Jeff acts himself: it needs his decision."
+              }
+            ]
+          },
+          "rank": 1,
+          "rule_id": "L1-BLIND",
+          "section": "today",
+          "subject": {
+            "id": "ops_on_time_deployments",
+            "kind": "metric",
+            "metric_ids": [
+              "ops_on_time_deployments"
+            ]
+          },
+          "tier": "P1 Drum",
+          "tier_code": "P1",
+          "title": "List the contracted deployments",
+          "why": [
+            {
+              "in_md": true,
+              "md": "On-time deployments: no data, the table is empty (manual/deployments.csv).",
+              "tag": "FACT",
+              "text": "On-time deployments: no data, the table is empty (source: manual/deployments.csv)."
+            },
+            {
+              "in_md": true,
+              "tag": "JUDGMENT",
+              "text": "Until listed, a threatened date cannot be seen."
+            },
+            {
+              "in_md": false,
+              "tag": "JUDGMENT",
+              "text": "This is recommended because data is missing, not because a problem was measured."
+            }
+          ]
+        },
+        {
+          "action": {
+            "by": "Jeff",
+            "sends_anything": false,
+            "sentences": [
+              {
+                "in_md": true,
+                "tag": "JUDGMENT",
+                "text": "Decide who runs the read-only CRM completeness query, and by when."
+              }
+            ],
+            "type": "decision"
+          },
+          "basis": "absence_of_data",
+          "change": [
+            {
+              "in_md": true,
+              "tag": "JUDGMENT",
+              "text": "Drops when the check has a current result."
+            }
+          ],
+          "horizon": "today",
+          "in_markdown_in_full": true,
+          "level": 2,
+          "markdown_form": "full",
+          "metric": {
+            "as_of": null,
+            "display": "no data",
+            "gap_code": "raw_missing",
+            "gap_reason": "no query result at data/raw/2026-12-30/dq_crm_expansion_completeness.json",
+            "id": "dq_crm_expansion_completeness",
+            "name": "Expansion-deal data completeness",
+            "source": "RAW.SUPABASE_CRM.OPPORTUNITIES + RAW.SUPABASE_CRM.OPPORTUNITY_LINES",
+            "source_freshness": null,
+            "stale": false,
+            "status": "no_data",
+            "status_reason": null,
+            "target_display": "target not set",
+            "team": "company",
+            "threshold_status": "not_set",
+            "tier": "supporting",
+            "trend": "none",
+            "trend_good": null,
+            "trend_vs": null,
+            "value": null
+          },
+          "number": 2,
+          "off_plan_item": null,
+          "owner": {
+            "jeff_reason": "crosses_teams",
+            "jeff_role": "personal",
+            "name": null,
+            "note": "Sales or RevOps; owner not named in the source prompt",
+            "sentences": [
+              {
+                "in_md": true,
+                "md": "No owner named.",
+                "tag": "FACT",
+                "text": "No owner is named (note in the dictionary: Sales or RevOps; owner not named in the source prompt)."
+              },
+              {
+                "in_md": true,
+                "md": "Jeff acts: crosses teams.",
+                "tag": "JUDGMENT",
+                "text": "Jeff acts himself: it crosses teams."
+              }
+            ]
+          },
+          "rank": 2,
+          "rule_id": "L2-BLIND-EXP",
+          "section": "today",
+          "subject": {
+            "id": "dq_crm_expansion_completeness",
+            "kind": "metric",
+            "metric_ids": [
+              "dq_crm_expansion_completeness"
+            ]
+          },
+          "tier": "P1 Drum",
+          "tier_code": "P1",
+          "title": "Get the expansion-deal CRM check run",
+          "why": [
+            {
+              "in_md": true,
+              "md": "Expansion-deal CRM completeness: no data, no query result for this date (OPPORTUNITIES + OPPORTUNITY_LINES).",
+              "tag": "FACT",
+              "text": "Expansion-deal CRM completeness: no data, no query result for this date (source: RAW.SUPABASE_CRM.OPPORTUNITIES + RAW.SUPABASE_CRM.OPPORTUNITY_LINES)."
+            },
+            {
+              "in_md": true,
+              "tag": "JUDGMENT",
+              "text": "Nobody can say if builds and buys are planned blind."
+            },
+            {
+              "in_md": false,
+              "tag": "JUDGMENT",
+              "text": "This is recommended because data is missing, not because a problem was measured."
+            }
+          ]
+        }
+      ],
+      "title": "Today"
+    },
+    "week": {
+      "cap": 3,
+      "items": [
+        {
+          "action": {
+            "by": "Jeff",
+            "sends_anything": false,
+            "sentences": [
+              {
+                "in_md": true,
+                "tag": "JUDGMENT",
+                "text": "Draft one message to the leaders: who keeps each table, first entry by when."
+              }
+            ],
+            "type": "message"
+          },
+          "basis": "absence_of_data",
+          "change": [
+            {
+              "in_md": true,
+              "tag": "JUDGMENT",
+              "text": "Drops when every headline has a value."
+            }
+          ],
+          "horizon": "week",
+          "in_markdown_in_full": false,
+          "level": 3,
+          "markdown_form": "title",
+          "metric": null,
+          "number": 3,
+          "off_plan_item": null,
+          "owner": {
+            "jeff_reason": "crosses_teams",
+            "jeff_role": "personal",
+            "name": "Jeff",
+            "note": null,
+            "sentences": [
+              {
+                "in_md": true,
+                "md": "Jeff acts: crosses teams.",
+                "tag": "JUDGMENT",
+                "text": "Jeff acts himself: it crosses teams."
+              }
+            ]
+          },
+          "rank": 3,
+          "rule_id": "L3-BLIND",
+          "section": "week",
+          "subject": {
+            "id": "L3-BLIND",
+            "kind": "group",
+            "metric_ids": [
+              "ops_on_time_deployments",
+              "ops_delivered_paid_revenue",
+              "sd_would_recommend_share",
+              "sd_fleet_availability",
+              "prod_robots_ready_early",
+              "qual_expansion_lost_to_quality",
+              "qual_carrier_mod_gates_off_schedule",
+              "sc_deployments_late_parts",
+              "sc_inventory_days_on_hand",
+              "fin_close_days",
+              "fin_commitment_cash_check"
+            ]
+          },
+          "tier": "P2 Buffer",
+          "tier_code": "P2",
+          "title": "Get the headline tables started",
+          "why": [
+            {
+              "in_md": true,
+              "tag": "FACT",
+              "text": "11 of 11 headline components have no data."
+            },
+            {
+              "in_md": false,
+              "tag": "FACT",
+              "text": "They are: On-time deployments; Delivered-and-paid revenue; Would-recommend share; Fleet availability; Robots ready early; Product \"no\"s past 30 days; Carrier-mod gates off schedule; Deployments late for parts; Inventory days on hand; Month-end close; Commitments cash-checked."
+            },
+            {
+              "in_md": false,
+              "tag": "FACT",
+              "text": "Already covered by an item above: On-time deployments."
+            },
+            {
+              "in_md": true,
+              "tag": "JUDGMENT",
+              "text": "A headline with no data cannot go red."
+            },
+            {
+              "in_md": false,
+              "tag": "JUDGMENT",
+              "text": "This is recommended because data is missing, not because a problem was measured."
+            }
+          ]
+        }
+      ],
+      "title": "This week"
+    }
+  },
+  "sends_anything": false,
+  "snapshot_date": "2026-12-30",
+  "suppressed": [
+    {
+      "by": "L2-BLIND-EXP",
+      "reason": "one ask covers both; see L2-BLIND-EXP",
+      "rule_id": "L2-BLIND-LATE"
+    }
+  ]
+}

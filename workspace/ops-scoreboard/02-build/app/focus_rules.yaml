@@ -1,0 +1,471 @@
+# Focus engine rules. Read by focus.py. Nothing here is agreed: every rule, line and
+# wording is a builder proposal for Jeff to change.
+#
+# How it works
+#   - Rules are checked top to bottom. That order IS the priority order: level 1 first,
+#     then 2, 3, 4, 5 (source prompt, Phase 4). Inside a level, rules about a measured
+#     problem come before rules about missing data.
+#   - A rule that matches produces one focus item (or one per metric / off-plan item for
+#     the generic rules). Each item carries the rule id.
+#   - A metric claimed by an earlier rule is not picked up again by a later generic rule.
+#   - suppressed_by: the rule is skipped when any listed rule matched (one ask covers both).
+#   - horizon says which section the item goes to. Sections have caps; overflow moves down
+#     (today -> week -> month -> not shown). Only "jeff: personal" rules may use horizon today.
+#   - jeff: personal means Jeff acts himself, and jeff_reason must be one of
+#       crosses_teams | his_decision | constraint
+#     jeff: check_in means the owner acts and Jeff's action is at most a check-in message.
+#     If the owner is not set, or the owner is Jeff, a check_in rule becomes personal
+#     (his_decision), and moves to today when the level is 1 or 2.
+#   - Wording is kept short on purpose: the note has to fit one phone screen (markdown.fit).
+#   - basis: measured (a value crossed a line) or absence_of_data (no value at all).
+#     absence_of_data items are labelled NO DATA and say they are not a measured problem.
+#   - Theory of Constraints filter: there is no rule for a signal that is not limiting the
+#     goal. Yellow headlines that are not getting worse, and supporting signals with no
+#     level-1-to-5 rule, are listed under not_recommended in the JSON, never recommended.
+#   - The engine drafts nothing and sends nothing. action.type is what Jeff would do:
+#       message (draft one) | decision | block_30 (a 30-minute block)
+#
+# The fact sentence of each item is built by focus.py from the snapshot, not from text here.
+
+version: "1.0.0"
+
+caps: {today: 2, week: 3, month: 3}
+
+markdown:
+  # Backstop only. What really limits the note is `fit` below: one phone screen.
+  hard_cap_chars: 1600
+  target_words: 180
+  # One phone screen. focus.py estimates the rendered height of the note as plain markdown
+  # (browser default styles, 16 px sans-serif type) on a screen `viewport_width` wide, and
+  # keeps est. height + safety_px <= max_height_px. Item 1 is always written in full; lower
+  # items are shortened to fit. The text metrics were measured, not guessed:
+  #   validation/measure_font.js   -> the numbers below (validation/font_metrics_v2.json)
+  #   validation/measure_notes.js  -> real notes rendered in Chromium, estimate vs measured
+  # They are for the font that machine maps system-ui to. A phone's own font is usually
+  # narrower, which makes the real note a little shorter than the estimate, not taller.
+  fit:
+    measured: "Chromium 159.0.8154.112, deviceScaleFactor 1, font-family system-ui,sans-serif; validation/font_metrics_v2.json, 2026-12-30"
+    viewport_width: 390
+    max_height_px: 844
+    safety_px: 8
+    body_margin: 8
+    line_px: 20
+    h1_line_px: 39
+    h2_line_px: 29
+    h1_margin: 21.44
+    h2_margin: 19.92
+    p_margin: 16
+    list_margin: 16
+    list_indent: 40
+    # The same note inside the scoreboard's focus panel (site/app.css, .note). Sizes mirror the
+    # CSS: text column 390 - 2x12 page padding - 2x1 card border - 2x12 card padding = 340;
+    # 20 px lines; gap above a paragraph 6, above a list 4, above a heading 10 + 6 + 1 rule.
+    # overhead_px = the "Today's focus" heading, the card's padding and border and its label
+    # line; it was measured (validation/measure_notes.js reports estimate against measured).
+    panel:
+      content_width: 340
+      list_indent: 22
+      line_px: 20
+      p_gap: 6
+      list_gap: 4
+      heading_gap: 17
+      overhead_px: 55
+    # width in px of each character from code 32 (space) to 126 (~) at 16 px
+    char_widths:
+      regular: [4.5, 4.6, 7.45, 10.13, 10.27, 15.71, 10.3, 4.8, 5.84, 5.84, 8.02, 10.59, 4.61, 7.36, 4.61, 5.77, 10.09, 6.51, 9.76, 9.88, 10.34, 9.73, 9.92, 9.36, 9.9, 9.92, 4.61, 4.83, 10.59, 10.59, 10.59, 8.18, 15.45, 11.27, 10.47, 11.69, 11.55, 9.62, 9.45, 11.94, 11.89, 4.3, 9.13, 10.75, 9.05, 14.45, 12.05, 12.23, 10.22, 12.23, 10.3, 10.27, 10.33, 11.91, 11.27, 16.15, 10.91, 10.86, 10.06, 5.84, 4.99, 5.84, 7.54, 7.3, 5.16, 8.98, 9.8, 9.14, 9.8, 9.33, 5.3, 9.81, 9.46, 3.88, 3.88, 8.78, 3.88, 14.02, 9.45, 9.59, 9.8, 9.8, 6.27, 8.45, 4.85, 9.46, 8.99, 13.09, 8.73, 8.99, 8.84, 6.82, 5.32, 6.82, 10.59]
+      bold: [3.79, 5.41, 8.83, 10.38, 10.48, 16.25, 10.75, 5.42, 6.03, 6.03, 8.95, 10.86, 5.34, 7.48, 5.34, 6.21, 10.79, 6.9, 10.08, 10.33, 10.82, 10.23, 10.39, 9.61, 10.41, 10.39, 5.34, 5.48, 10.86, 10.86, 10.86, 8.95, 16.26, 12.18, 10.59, 11.84, 11.55, 9.72, 9.39, 12.01, 11.95, 4.49, 9.35, 11.51, 9.05, 14.91, 12.2, 12.33, 10.37, 12.43, 10.51, 10.48, 10.68, 11.71, 12.18, 16.95, 11.81, 11.7, 10.63, 6.03, 5.44, 6.03, 7.79, 7.62, 5.84, 9.29, 10.09, 9.41, 10.09, 9.53, 5.71, 10.11, 9.96, 4.34, 4.34, 9.28, 4.34, 14.6, 9.96, 9.81, 10.09, 10.09, 6.63, 8.96, 5.3, 9.96, 9.59, 13.6, 9.28, 9.63, 9.16, 7.5, 5.95, 7.5, 10.86]
+
+# P1 Drum / P2 Buffer / P3 Release, for Jeff's existing brief and Jots page.
+# PROPOSED mapping (the engine has not read the Jots page):
+#   P1 Drum     levels 1-2: contracted dates and the Sales constraint set the pace
+#   P2 Buffer   levels 3-4: protects the pace (red headlines, cross-team dependencies)
+#   P3 Release  level 5 and open decisions: do when capacity allows
+tiers: {P1: "P1 Drum", P2: "P2 Buffer", P3: "P3 Release"}
+
+# Trigger lines used only by the focus engine, in percent. PROPOSALS, not targets:
+# no target exists for these metrics, so the board does not grade them.
+proposed_lines:
+  crm_complete_pct: 50
+  ship_date_coverage_pct: 80
+  payment_terms_coverage_pct: 80
+  inventory_accuracy_pct: 95
+
+short_names:
+  ops_on_time_deployments: On-time deployments
+  ops_delivered_paid_revenue: Delivered-and-paid revenue
+  sd_would_recommend_share: Would-recommend share
+  sd_fleet_availability: Fleet availability
+  prod_robots_ready_early: Robots ready early
+  qual_expansion_lost_to_quality: Product "no"s past 30 days
+  qual_carrier_mod_gates_off_schedule: Carrier-mod gates off schedule
+  sc_deployments_late_parts: Deployments late for parts
+  sc_inventory_days_on_hand: Inventory days on hand
+  fin_close_days: Month-end close
+  fin_commitment_cash_check: Commitments cash-checked
+  co_carr_total: CARR signed
+  co_expansion_share: Expansion share
+  dq_crm_expansion_completeness: Expansion-deal CRM completeness
+  dq_crm_late_stage_completeness: Late-stage CRM completeness
+  sd_site_no_open: Open site "no"s
+  sc_inventory_accuracy: Inventory accuracy
+  hc_headcount_over_baseline: Headcount over baseline
+
+rules:
+
+  # ---- Level 1: threatens a contracted deployment date, or customer trust at an expansion account
+  - id: L1-LATE
+    level: 1
+    basis: measured
+    when: {"type": "status", "metric": "ops_on_time_deployments", "in": ["red", "yellow"], "details_label": "late or overdue"}
+    horizon: today
+    tier: P1
+    jeff: personal
+    jeff_reason: crosses_teams
+    title: "Recover the late deployments"
+    judgment: "A contracted date is missed: the goal itself."
+    action: {"type": "block_30", "text": "30-minute block with the owners: one recovery date per late deployment."}
+    change: "Drops when on-time is back at target."
+
+  - id: L1-PARTS
+    level: 1
+    basis: measured
+    when: {"type": "status", "metric": "sc_deployments_late_parts", "in": ["red"]}
+    horizon: week
+    tier: P1
+    jeff: check_in
+    title: "Deployments are late for parts"
+    judgment: "Parts are making Ops the constraint."
+    action: {"type": "message", "text": "Draft a check-in to {owner}: which parts, and when each lands."}
+    action_owner_unset: {"type": "decision", "text": "Decide who owns Supply Chain's metric; ask them for a parts date."}
+    change: "Drops when none is late for parts."
+
+  - id: L1-ROBOTS
+    level: 1
+    basis: measured
+    when: {"type": "status", "metric": "prod_robots_ready_early", "in": ["red", "yellow"]}
+    horizon: week
+    tier: P1
+    jeff: check_in
+    title: "Robots not ready ahead of ship date"
+    judgment: "A robot not ready early puts its ship date at risk."
+    action: {"type": "message", "text": "Draft a check-in to {owner}: which robots, and new ready dates."}
+    change: "Drops when back at target."
+
+  - id: L1-QUALITY
+    level: 1
+    basis: measured
+    when: {"type": "status", "metric": "qual_expansion_lost_to_quality", "in": ["red"]}
+    horizon: week
+    tier: P1
+    jeff: check_in
+    title: "Product \"no\" unanswered past 30 days"
+    judgment: "An unanswered product \"no\" costs trust where Slip could expand."
+    action: {"type": "message", "text": "Draft a check-in to {owner}: root cause and fix owner, by when."}
+    change: "Drops when each has a root cause and an owned fix."
+
+  - id: L1-FLEET
+    level: 1
+    basis: measured
+    when: {"type": "status", "metric": "sd_fleet_availability", "in": ["red"]}
+    horizon: week
+    tier: P1
+    jeff: check_in
+    title: "Fleet availability is under the floor"
+    judgment: "Under the floor costs trust at deployed sites."
+    action: {"type": "message", "text": "Draft a check-in to {owner}: which sites, and the recovery plan."}
+    change: "Drops when back at or above the floor."
+
+  - id: L1-SITE-NO
+    level: 1
+    basis: measured
+    when: {"type": "open_no", "metric": "sd_site_no_open", "exclude_reasons": ["customer_side"]}
+    horizon: week
+    tier: P1
+    jeff: check_in
+    title: "A site \"no\" is still open"
+    judgment: "An open \"no\" Slip can fix puts expansion there at risk."
+    action: {"type": "message", "text": "Draft a check-in to {owner}: next step on the oldest open \"no\"."}
+    change: "Drops when open \"no\"s are closed or customer-side."
+
+  - id: L1-OFFPLAN
+    level: 1
+    basis: measured
+    when: {"type": "off_plan_linked", "metrics": ["ops_on_time_deployments", "sc_deployments_late_parts", "prod_robots_ready_early"]}
+    horizon: week
+    tier: P1
+    jeff: check_in
+    title: "Off-plan item {item_id} touches a contracted date"
+    judgment: "The owner reports a slip on a metric that feeds contracted dates."
+    action: {"type": "message", "text": "Draft a check-in to {owner}: is the fix on date, does a customer date move?"}
+    change: "Drops when the owner closes the item."
+
+  - id: L1-BLIND
+    level: 1
+    basis: absence_of_data
+    when: {"type": "no_value", "metric": "ops_on_time_deployments", "codes": ["table_empty", "table_error", "stale"]}
+    horizon: today
+    tier: P1
+    jeff: personal
+    jeff_reason: his_decision
+    title: "List the contracted deployments"
+    judgment: "Until listed, a threatened date cannot be seen."
+    action: {"type": "block_30", "text": "30-minute block: enter each contracted deployment and date, or name who keeps the table."}
+    change: "Drops when the table is current."
+
+
+  # ---- Level 2: blocks Sales, the constraint (including CRM data that blinds the build and buy schedule)
+  - id: L2-CARR
+    level: 2
+    basis: measured
+    when: {"type": "status", "metric": "co_carr_total", "in": ["red", "yellow"]}
+    horizon: today
+    tier: P1
+    jeff: personal
+    jeff_reason: constraint
+    title: "CARR signed is behind plan"
+    judgment: "Sales is the constraint; Ops should clear its path."
+    action: {"type": "message", "text": "Draft a message to the Sales lead: what can Ops pull forward or take off your plate?"}
+    change: "Drops when CARR is at or above plan-to-date."
+
+  - id: L2-MIX
+    level: 2
+    basis: measured
+    when: {"type": "status", "metric": "co_expansion_share", "in": ["red", "yellow"]}
+    horizon: week
+    tier: P1
+    jeff: personal
+    jeff_reason: constraint
+    title: "Expansion share is under target"
+    judgment: "Expansion is most of the plan, and delivery at current sites earns it."
+    action: {"type": "message", "text": "Draft a message to the Sales lead: which expansion accounts wait on Ops?"}
+    change: "Drops when back at target."
+
+  - id: L2-CRM-EXP
+    level: 2
+    basis: measured
+    when: {"type": "below_line", "metric": "dq_crm_expansion_completeness", "line": "crm_complete_pct", "show_lowest_coverage": true}
+    horizon: today
+    tier: P1
+    jeff: personal
+    jeff_reason: crosses_teams
+    title: "Expansion deals lack planning data"
+    judgment: "Builds and buys for expansion are being planned blind."
+    action: {"type": "message", "text": "Draft a message to the Sales lead: units, ship date and forecast category on each open expansion deal."}
+    change: "Drops at or above the proposed line."
+
+  - id: L2-CRM-LATE
+    level: 2
+    basis: measured
+    when: {"type": "below_line", "metric": "dq_crm_late_stage_completeness", "line": "crm_complete_pct", "show_lowest_coverage": true}
+    suppressed_by: ["L2-CRM-EXP"]
+    horizon: week
+    tier: P1
+    jeff: personal
+    jeff_reason: crosses_teams
+    title: "Late-stage deals lack planning data"
+    judgment: "Near-term builds and buys are being planned blind."
+    action: {"type": "message", "text": "Draft a message to the Sales lead: units, ship date and forecast category on each late-stage deal."}
+    change: "Drops at or above the proposed line."
+
+  - id: L2-BLIND-EXP
+    level: 2
+    basis: absence_of_data
+    when: {"type": "no_value", "metric": "dq_crm_expansion_completeness"}
+    horizon: today
+    tier: P1
+    jeff: personal
+    jeff_reason: crosses_teams
+    title: "Get the expansion-deal CRM check run"
+    judgment: "Nobody can say if builds and buys are planned blind."
+    action: {"type": "decision", "text": "Decide who runs the read-only CRM completeness query, and by when."}
+    change: "Drops when the check has a current result."
+
+  - id: L2-BLIND-LATE
+    level: 2
+    basis: absence_of_data
+    when: {"type": "no_value", "metric": "dq_crm_late_stage_completeness"}
+    suppressed_by: ["L2-BLIND-EXP", "L2-CRM-EXP"]
+    horizon: week
+    tier: P1
+    jeff: personal
+    jeff_reason: crosses_teams
+    title: "Get the late-stage CRM check run"
+    judgment: "Nobody can say if near-term builds and buys are planned blind."
+    action: {"type": "decision", "text": "Decide who runs the read-only late-stage CRM query, and by when."}
+    change: "Drops when the check has a current result."
+
+
+  # ---- Level 3: red headline metrics, then yellow ones trending worse
+  - id: L3-RED
+    level: 3
+    basis: measured
+    when: {"type": "headline_status", "in": ["red"]}
+    horizon: week
+    tier: P2
+    jeff: check_in
+    title: "{short} is off target"
+    judgment: "A red headline means the plan is not holding."
+    action: {"type": "message", "text": "Draft a check-in to {owner}: what slipped, impact, fix and date."}
+    action_owner_unset: {"type": "decision", "text": "Decide who owns this metric; ask them what slipped and the fix."}
+    change: "Drops when back at target."
+    per_metric:
+      qual_carrier_mod_gates_off_schedule:
+        jeff: "personal"
+        jeff_reason: "crosses_teams"
+        judgment: "It depends on engineering, which Quality cannot direct alone."
+        action: {"type": "block_30", "text": "30-minute block with {owner} and Dennis (engineering): re-plan the gate that slipped."}
+
+  - id: L3-YELLOW
+    level: 3
+    basis: measured
+    when: {"type": "headline_yellow_worsening"}
+    horizon: week
+    tier: P2
+    jeff: check_in
+    title: "{short}: yellow and getting worse"
+    judgment: "Yellow and worsening is the early sign of red."
+    action: {"type": "message", "text": "Draft a check-in to {owner}: what drives it, what stops it."}
+    action_owner_unset: {"type": "decision", "text": "Decide who owns this metric; ask them what drives it."}
+    change: "Drops when it stops worsening or is green."
+
+  - id: L3-OFFPLAN
+    level: 3
+    basis: measured
+    when: {"type": "off_plan_other"}
+    horizon: week
+    tier: P2
+    jeff: check_in
+    title: "Off-plan item {item_id} is open"
+    judgment: "The owner reported it with a fix, so the owner acts."
+    action: {"type": "message", "text": "Draft a check-in to {owner}: is the fix on its date?"}
+    change: "Drops when the owner closes the item."
+
+  - id: L3-BLIND
+    level: 3
+    basis: absence_of_data
+    when: {"type": "headlines_no_value"}
+    horizon: week
+    tier: P2
+    jeff: personal
+    jeff_reason: crosses_teams
+    owner: Jeff
+    title: "Get the headline tables started"
+    judgment: "A headline with no data cannot go red."
+    action: {"type": "message", "text": "Draft one message to the leaders: who keeps each table, first entry by when."}
+    change: "Drops when every headline has a value."
+
+  - id: L3-TARGETS
+    level: 3
+    basis: absence_of_data
+    when: {"type": "headline_targets_not_set"}
+    horizon: month
+    tier: P3
+    jeff: personal
+    jeff_reason: his_decision
+    owner: Jeff
+    title: "Set the open headline targets"
+    judgment: "A headline with no target cannot be graded."
+    action: {"type": "block_30", "text": "30-minute block: set or assign each open target and parameter."}
+    change: "Drops when all are set."
+
+
+  # ---- Level 4: cross-team dependencies only Jeff can unblock
+  - id: L4-TIMING
+    level: 4
+    basis: measured
+    when: {"type": "coverage_below", "metric": "dq_crm_expansion_completeness", "field": "target_ship_date", "line": "ship_date_coverage_pct", "noun": "open expansion deals", "label": "Target ship date"}
+    suppressed_by: ["L2-CRM-EXP"]
+    horizon: week
+    tier: P2
+    jeff: personal
+    jeff_reason: crosses_teams
+    title: "Expansion timing is missing from Sales"
+    judgment: "Without ship dates Ops cannot time expansion builds."
+    action: {"type": "message", "text": "Draft a message to the Sales lead: a target ship date on each open expansion deal."}
+    change: "Drops at or above the proposed line."
+
+  - id: L4-TERMS
+    level: 4
+    basis: measured
+    when: {"type": "coverage_below", "metric": "dq_crm_late_stage_completeness", "field": "payment_terms", "line": "payment_terms_coverage_pct", "noun": "late-stage deals", "label": "Payment terms"}
+    suppressed_by: ["L2-CRM-LATE"]
+    horizon: week
+    tier: P2
+    jeff: personal
+    jeff_reason: crosses_teams
+    title: "Deal terms missing on late-stage deals"
+    judgment: "Getting paid depends on terms set before signing."
+    action: {"type": "message", "text": "Draft a message to the Sales lead and Finance: payment terms on each late-stage deal."}
+    change: "Drops at or above the proposed line."
+
+  - id: L4-CARRIER
+    level: 4
+    basis: measured
+    when: {"type": "off_plan_linked", "metrics": ["qual_carrier_mod_gates_off_schedule"]}
+    horizon: week
+    tier: P2
+    jeff: personal
+    jeff_reason: crosses_teams
+    title: "Carrier modification: item {item_id}"
+    judgment: "It depends on engineering, which Quality cannot direct alone."
+    action: {"type": "block_30", "text": "30-minute block with {owner} and Dennis (engineering) before the next gate."}
+    change: "Drops when the owner closes the item."
+
+  - id: L4-INVENTORY
+    level: 4
+    basis: measured
+    when: {"type": "below_line", "metric": "sc_inventory_accuracy", "line": "inventory_accuracy_pct"}
+    horizon: month
+    tier: P2
+    jeff: personal
+    jeff_reason: crosses_teams
+    title: "Inventory accuracy is under the proposed line"
+    judgment: "Wrong counts hide shortages until they hit a build."
+    action: {"type": "block_30", "text": "30-minute block with Supply Chain and Finance: a cycle-count plan with an owner."}
+    change: "Drops at or above the proposed line."
+
+
+  # ---- Level 5: headcount pressure against the start-of-year baseline
+  - id: L5-HEADCOUNT
+    level: 5
+    basis: measured
+    when: {"type": "status", "metric": "hc_headcount_over_baseline", "in": ["red"]}
+    horizon: month
+    tier: P3
+    jeff: personal
+    jeff_reason: his_decision
+    title: "Headcount is over the baseline"
+    judgment: "The cap is the CEO's rule; only Jeff can decide what gives."
+    action: {"type": "decision", "text": "Decide which role returns to baseline, or take the exception to the CEO."}
+    change: "Drops at or under baseline."
+
+  - id: L5-BLIND
+    level: 5
+    basis: absence_of_data
+    when: {"type": "no_value", "metric": "hc_headcount_over_baseline"}
+    horizon: month
+    tier: P3
+    jeff: personal
+    jeff_reason: his_decision
+    title: "Record the headcount baseline"
+    judgment: "Without baseline and current counts the cap cannot be checked."
+    action: {"type": "block_30", "text": "30-minute block: enter baseline and current headcount per team."}
+    change: "Drops when both are entered."
+
+# Level-4 dependencies named in the source prompt that have no metric or table yet.
+# The engine cannot raise them. Listed so the gap is visible, not hidden.
+rules_without_signal:
+  - id: L4-HANDOFF
+    level: 4
+    what: Solutions Engineering to Service Delivery handoff
+    needs: A handoff metric or table. None is defined in metrics.yaml.
+  # Two more gaps in what the engine can raise (critic O-10). Listed so they are disclosed;
+  # whether to add rules for them is Jeff's decision, so none was added.
+  - id: L1-EARLY
+    level: 1
+    what: A contracted deployment date that is under threat but not yet missed
+    needs: "A leading signal. Level 1 fires on on-time deployments only after a contracted date has passed; before that it relies on robots-ready-early and on leaders' off-plan items. No rule looks ahead at upcoming contracted dates."
+  - id: L2-BLIND-CARR
+    level: 2
+    what: CARR signed or expansion share with no data
+    needs: "A rule. Today nothing is raised when the two company-goal metrics have no value; only the CRM completeness checks have a no-data rule at level 2."

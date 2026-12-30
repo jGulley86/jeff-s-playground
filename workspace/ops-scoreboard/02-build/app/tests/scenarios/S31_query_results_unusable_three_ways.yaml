@@ -1,0 +1,23 @@
+# SYNTHETIC. Not real Slip data.
+id: S31
+synthetic: true
+title: A null result, a zero denominator and a two-row result are no data, never zero
+tests: [partial data, null is not zero, zero denominator, wrong row count]
+date: "2027-03-15"
+raw:
+  co_carr_expansion_2027: {row: {expansion_carr_usd: null}}
+  co_expansion_share: {row: {expansion_carr_usd: 0, new_carr_usd: 0}}
+  sc_lead_time_coverage: {rows: [{parts: 200, with_lead_time: 150}, {parts: 100, with_lead_time: 50}]}
+# Worked by hand: null is not 0. 0 / 0 has no answer. Two rows where one is required is ambiguous.
+# All three: no data, well-formed file, so the code is raw_unusable (not rejected).
+expect:
+  status_counts: {no_data: 27}
+  metrics:
+    co_carr_expansion_2027: {value: null, display: no data, status: no_data, gap_code: raw_unusable}
+    co_expansion_share: {value: null, status: no_data, gap_code: raw_unusable, gap_reason_contains: denominator}
+    sc_lead_time_coverage: {value: null, status: no_data, gap_code: raw_unusable, gap_reason_contains: 2 rows}
+  off_plan_metrics: []
+  focus:
+    today: [L1-BLIND ops_on_time_deployments, L2-BLIND-EXP dq_crm_expansion_completeness]
+    week: [L3-BLIND L3-BLIND]
+    month: [L3-TARGETS L3-TARGETS, L5-BLIND hc_headcount_over_baseline]

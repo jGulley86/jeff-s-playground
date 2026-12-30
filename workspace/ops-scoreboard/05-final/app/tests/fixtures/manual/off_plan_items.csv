@@ -1,0 +1,3 @@
+item_id,team,metric_id,what_slipped,impact,fix,fix_due_date,status,opened_date,closed_date,owner,as_of
+SYN-O1,supply_chain,sc_deployments_late_parts,synthetic slip,synthetic impact,synthetic fix,2027-03-30,open,2027-03-05,,SYN Owner,2027-03-12
+SYN-O2,finance,,synthetic slip two,synthetic impact two,synthetic fix two,,closed,2027-02-01,2027-02-20,SYN Owner,2027-03-12

@@ -1,0 +1,44 @@
+# SYNTHETIC. Not real Slip data. Added after the second verification (failure 1; fix G1).
+id: S63
+synthetic: true
+title: Negative close days, inventory days, expedite spend and field technicians are rejected, not shown
+tests: [status no_data, negative manual value, reason names file row and column, no number from an impossible entry]
+date: "2027-03-15"
+manual:
+  month_end_close:
+    - {period: "2027-02", close_business_days: -4, as_of: 2027-03-12}
+  inventory_health:
+    - {measure: days_on_hand, value: -3, method: SYN count, as_of: 2027-03-12}
+  expedite_spend:
+    - {entry_id: SYN-E1, spend_date: 2027-03-01, reason: SYN reason, amount_usd: 200, as_of: 2027-03-12}
+    - {entry_id: SYN-E2, spend_date: 2027-03-02, reason: SYN reason, amount_usd: -500, as_of: 2027-03-12}
+  headcount:
+    - {team: SYN Field, category: field_technician, headcount: -7, is_baseline: no, as_of: 2027-03-12}
+# Worked by hand. These are the four entries the verifier typed in. None can be a true
+# reading, so none is shown, and each reason names the file, the row and the column. The
+# header is row 1, so a table's first entry is row 2.
+#   close days -4            -> no data; month_end_close.csv row 2, close_business_days
+#   inventory days on hand -3 -> no data; inventory_health.csv row 2, value
+#   expedite spend 200 and -500 -> no data; expedite_spend.csv row 3, amount_usd. Not $200
+#       (the bad row left out) and not -$300 (the bad row added in): one impossible entry
+#       means the sum cannot be stated.
+#   field technicians -7     -> no data; headcount.csv row 2, headcount
+# Headcount over baseline has no baseline row and no "other" row -> no data as before.
+# Nothing else is entered, so all 27 metrics have no data and the focus list is S01's.
+expect:
+  status_counts: {no_data: 27}
+  metrics:
+    fin_close_days: {value: null, display: no data, status: no_data, gap_code: not_computable, gap_reason_contains: "manual/month_end_close.csv row 2, column close_business_days is -4"}
+    sc_inventory_days_on_hand: {value: null, display: no data, status: no_data, gap_code: not_computable, gap_reason_contains: "manual/inventory_health.csv row 2, column value is -3"}
+    sc_expedite_spend: {value: null, display: no data, status: no_data, gap_code: not_computable, gap_reason_contains: "manual/expedite_spend.csv row 3, column amount_usd is -500"}
+    hc_field_technicians: {value: null, display: no data, status: no_data, gap_code: not_computable, gap_reason_contains: "manual/headcount.csv row 2, column headcount is -7"}
+    hc_headcount_over_baseline: {value: null, status: no_data, gap_reason_contains: "baseline not entered"}
+  off_plan_metrics: []
+  data_quality: {no_data_count: 27}
+  focus:
+    today: [L1-BLIND ops_on_time_deployments, L2-BLIND-EXP dq_crm_expansion_completeness]
+    week: [L3-BLIND L3-BLIND]
+    month: [L3-TARGETS L3-TARGETS, L5-BLIND hc_headcount_over_baseline]
+    all_absence: true
+    fact_contains: {L3-BLIND L3-BLIND: 11 of 11 headline components have no data.}
+    md_not_contains: ["-4", "-3", "-500", "-7", "$200", "$300"]

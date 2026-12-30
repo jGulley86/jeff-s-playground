@@ -1,0 +1,251 @@
+[
+ {
+  "name": "real: no stale banner on the snapshot date",
+  "ok": true,
+  "detail": null
+ },
+ {
+  "name": "real: page not marked stale",
+  "ok": true,
+  "detail": null
+ },
+ {
+  "name": "real: banner says all metrics have no data",
+  "ok": true,
+  "detail": "No live data yetAll 27 metrics show no data. Nothing on this page is a measured number. Each tile names the source it is waiting for."
+ },
+ {
+  "name": "real: prod_robots_ready_early tile says No data",
+  "ok": true,
+  "detail": "Robots ready to ship ahead of committed ship dateNo dataNo dataNo trend yetAs of no dateTarget not set: the ready window (how many days before the committed ship date a robot must be ready) (source prompt shows [2 weeks], which is not a decision). The stated part (100.0%) cannot be used until it is.manual/robots_ready_early.csv has no usable rows on or before 2026-12-30. Source: manual entry (manual/robots_ready_early.csv)Source and how it is computedOwnerDrewWhy no valuemanual/robots_ready_early.csv has no usable rows on or before 2026-12-30Sourcemanual entry (manual/robots_ready_early.csv)Targetnot set: the ready window (how many days before the committed ship date a robot must be ready) (source prompt shows [2 weeks], which is not a decision). Stated part: 100.0%BandsGreen at or above 100; yellow at or above 90; otherwise red (proposed, not agreed)"
+ },
+ {
+  "name": "real: prod_robots_ready_early tile says Target not set and which parameter",
+  "ok": true,
+  "detail": "Robots ready to ship ahead of committed ship dateNo dataNo dataNo trend yetAs of no dateTarget not set: the ready window (how many days before the committed ship date a robot must be ready) (source prompt shows [2 weeks], which is not a decision). The stated part (100.0%) cannot be used until it is.manual/robots_ready_early.csv has no usable rows on or before 2026-12-30. Source: manual entry (manual/robots_ready_early.csv)Source and how it is computedOwnerDrewWhy no valuemanual/robots_ready_early.csv has no usable rows on or before 2026-12-30Sourcemanual entry (manual/robots_ready_early.csv)Targetnot set: the ready window (how many days before the committed ship date a robot must be ready) (source prompt shows [2 weeks], which is not a decision). Stated part: 100.0%BandsGreen at or above 100; yellow at or above 90; otherwise red (proposed, not agreed)"
+ },
+ {
+  "name": "real: prod_robots_ready_early tile shows no bare \"Target 100\"",
+  "ok": true,
+  "detail": "Robots ready to ship ahead of committed ship dateNo dataNo dataNo trend yetAs of no dateTarget not set: the ready window (how many days before the committed ship date a robot must be ready) (source prompt shows [2 weeks], which is not a decision). The stated part (100.0%) cannot be used until it is.manual/robots_ready_early.csv has no usable rows on or before 2026-12-30. Source: manual entry (manual/robots_ready_early.csv)Source and how it is computedOwnerDrewWhy no valuemanual/robots_ready_early.csv has no usable rows on or before 2026-12-30Sourcemanual entry (manual/robots_ready_early.csv)Targetnot set: the ready window (how many days before the committed ship date a robot must be ready) (source prompt shows [2 weeks], which is not a decision). Stated part: 100.0%BandsGreen at or above 100; yellow at or above 90; otherwise red (proposed, not agreed)"
+ },
+ {
+  "name": "real: fin_commitment_cash_check tile says No data",
+  "ok": true,
+  "detail": "Commitments cash-checked before signingNo dataNo dataNo trend yetAs of no dateTarget not set: the dollar threshold above which a commitment needs a cash check (source prompt shows over $[X], which is not a decision). The stated part (100.0%) cannot be used until it is.manual/commitment_cash_checks.csv has no usable rows on or before 2026-12-30. Source: manual entry (manual/commitment_cash_checks.csv)Source and how it is computedOwnerGaby, HannahWhy no valuemanual/commitment_cash_checks.csv has no usable rows on or before 2026-12-30Sourcemanual entry (manual/commitment_cash_checks.csv)Targetnot set: the dollar threshold above which a commitment needs a cash check (source prompt shows over $[X], which is not a decision). Stated part: 100.0%BandsGreen at or above 100; otherwise red (no yellow band) (taken from the stated target, not yet signed off)"
+ },
+ {
+  "name": "real: fin_commitment_cash_check tile says Target not set and which parameter",
+  "ok": true,
+  "detail": "Commitments cash-checked before signingNo dataNo dataNo trend yetAs of no dateTarget not set: the dollar threshold above which a commitment needs a cash check (source prompt shows over $[X], which is not a decision). The stated part (100.0%) cannot be used until it is.manual/commitment_cash_checks.csv has no usable rows on or before 2026-12-30. Source: manual entry (manual/commitment_cash_checks.csv)Source and how it is computedOwnerGaby, HannahWhy no valuemanual/commitment_cash_checks.csv has no usable rows on or before 2026-12-30Sourcemanual entry (manual/commitment_cash_checks.csv)Targetnot set: the dollar threshold above which a commitment needs a cash check (source prompt shows over $[X], which is not a decision). Stated part: 100.0%BandsGreen at or above 100; otherwise red (no yellow band) (taken from the stated target, not yet signed off)"
+ },
+ {
+  "name": "real: fin_commitment_cash_check tile shows no bare \"Target 100\"",
+  "ok": true,
+  "detail": "Commitments cash-checked before signingNo dataNo dataNo trend yetAs of no dateTarget not set: the dollar threshold above which a commitment needs a cash check (source prompt shows over $[X], which is not a decision). The stated part (100.0%) cannot be used until it is.manual/commitment_cash_checks.csv has no usable rows on or before 2026-12-30. Source: manual entry (manual/commitment_cash_checks.csv)Source and how it is computedOwnerGaby, HannahWhy no valuemanual/commitment_cash_checks.csv has no usable rows on or before 2026-12-30Sourcemanual entry (manual/commitment_cash_checks.csv)Targetnot set: the dollar threshold above which a commitment needs a cash check (source prompt shows over $[X], which is not a decision). Stated part: 100.0%BandsGreen at or above 100; otherwise red (no yellow band) (taken from the stated target, not yet signed off)"
+ },
+ {
+  "name": "real: of the 11 headline components and 2 company-goal metrics, exactly the two parameter tiles are flagged",
+  "ok": true,
+  "detail": [
+   "fin_commitment_cash_check",
+   "prod_robots_ready_early"
+  ]
+ },
+ {
+  "name": "real: CARR tile says it cannot be graded yet (no plan row)",
+  "ok": true,
+  "detail": "CARR signed (total)No dataNo dataTarget $37,400,000 by 2027-12-31No trend yetAs of no dateCannot be graded yet: plan-to-date not supplied (no plan row for 2026-12 in manual/carr_plan.csv), so progress against the target cannot be graded.no query result at data/raw/2026-12-30/co_carr_total.json. Source: RAW.SUPABASE_CRM.OPPORTUNITIESSource and how it is computedOwnerOwner not set (Sales owns signing; owner not named in the source prompt)Why no valueno query result at data/raw/2026-12-30/co_carr_total.jsonSourceRAW.SUPABASE_CRM.OPPORTUNITIESTarget$37,400,000 by 2027-12-31Grading basisNot supplied: plan-to-date not supplied (no plan row for 2026-12 in manual/carr_plan.csv), so progress against the target cannot be gradedBandsGreen at or above 100; yellow at or above 90; otherwise red (proposed, not agreed)Querynot yet tested against the warehouse"
+ },
+ {
+  "name": "real: short note is shown in the focus panel at 16 px type",
+  "ok": true,
+  "detail": "16px"
+ },
+ {
+  "name": "real: short note in the focus panel fits one 844 px screen (heading to end of note)",
+  "ok": true,
+  "detail": {
+   "card": 667,
+   "withHeading": 700
+  }
+ },
+ {
+  "name": "real: note says 11 of 11 is not contradicted (no \"10 of 11\" anywhere on the page)",
+  "ok": true,
+  "detail": null
+ },
+ {
+  "name": "real: full items still listed under the note",
+  "ok": true,
+  "detail": 5
+ },
+ {
+  "name": "real: no internal code shown anywhere (all panels open)",
+  "ok": true,
+  "detail": null
+ },
+ {
+  "name": "real: expedite baseline reads \"about $360K (estimate)\" with its basis",
+  "ok": true,
+  "detail": null
+ },
+ {
+  "name": "real: no \"$360,000\" anywhere",
+  "ok": true,
+  "detail": null
+ },
+ {
+  "name": "real: last-checked block cites section 1 for the expedite baseline",
+  "ok": true,
+  "detail": null
+ },
+ {
+  "name": "real: the three things the engine cannot raise are listed",
+  "ok": true,
+  "detail": null
+ },
+ {
+  "name": "real: no console errors, failed or external requests, no sideways scroll",
+  "ok": true,
+  "detail": {
+   "console": [],
+   "external": [],
+   "failed": [],
+   "overflow": false
+  }
+ },
+ {
+  "name": "stale: 1 day old shows no banner",
+  "ok": true,
+  "detail": null
+ },
+ {
+  "name": "stale: 6 days old shows \"Snapshot is 6 days old. Values are not current.\"",
+  "ok": true,
+  "detail": "Snapshot is 6 days old. Values are not current.It is dated 2026-12-30; today is 2027-01-05 (date set in the page address, for testing). Colours and statuses below describe that day, not today. Run the snapshot again before acting on them."
+ },
+ {
+  "name": "stale: banner is the first thing in the page body",
+  "ok": true,
+  "detail": null
+ },
+ {
+  "name": "stale: status chips are muted",
+  "ok": true,
+  "detail": {
+   "opacity": "0.6",
+   "deco": "line-through"
+  }
+ },
+ {
+  "name": "stale: focus note carries the same warning",
+  "ok": true,
+  "detail": "Focus note is 6 days old. Values are not current.It is dated 2026-12-30; today is 2027-01-05 (date set in the page address, for testing). Colours and statuses below describe that day, not today. Run the snapshot again before acting on them."
+ },
+ {
+  "name": "stale: no console errors, failed or external requests, no sideways scroll",
+  "ok": true,
+  "detail": {
+   "console": [],
+   "external": [],
+   "failed": [],
+   "overflow": false
+  }
+ },
+ {
+  "name": "stale: 2 days old shows the banner",
+  "ok": true,
+  "detail": null
+ },
+ {
+  "name": "synthetic: CARR tile is marked \"Untested query\"",
+  "ok": true,
+  "detail": "CARR signed (total)$800Off targetUntested queryTarget $37,400,000 by 2027-12-31No trend yetAs of 2027-03-15Untested query: the SQL behind this value has not been run and checked against the warehouse.$800 of $37,400,000 by 2027-12-31Source and how it is computedOwnerOwner not set (Sales owns signing; owner not named in the source prompt)How computedField carr_signed_usd from the query result, as returned.SourceSYNTHETIC SCENARIO (not a real source)Source data as of2027-03-15Target$37,400,000 by 2027-12-31BandsGreen at or above 100; yellow at or above 90; otherwise red. Measured as percent of plan-to-date (proposed, not agreed)Grading80.0% of plan-to-date ($1,000 for 2027-03)QueryUntested query: this value comes from SQL that has not been run and checked against the warehouseWarningsquery is marked tested: false in metrics.yamlquery is marked query_verified: false in metrics.yaml (column names were placeholders)"
+ },
+ {
+  "name": "synthetic: a manual-entry tile is not marked untested",
+  "ok": true,
+  "detail": "Deployments delivered on or before contracted date66.7%Off targetTarget 100.0%No trend yetAs of 2027-03-12Source and how it is computedOwnerJeffHow computed2 on time / 3 due x 100 = 66.7%. Due = delivered, or contracted date before 2027-03-15. On time = delivered on or before contracted date. Deployments with contracted date in 2027-01-01 to 2027-12-31.Sourcemanual entry (manual/deployments.csv)Source data as of2027-03-12Target100.0%BandsGreen at or above 100; yellow at or above 95; otherwise red (proposed, not agreed)Grading66.7% vs target 100.0% (bands proposed, not agreed)Rows behind this numbercontracted date: 2027-03-01 · customer: SYNTHETIC Customer B · deployment id: SYN-D3 · late reason: parts · owner: SYN Owner · site: SYN Site 3"
+ },
+ {
+  "name": "synthetic: the catalog-governed fleet tile is not marked untested",
+  "ok": true,
+  "detail": "Fleet availability (floor)98.0%Off targetTarget 98.5% floorNo trend yetAs of 2027-03-15Source and how it is computedOwnerRasheenHow computedField availability_pct from the query result, as returned.SourceSYNTHETIC SCENARIO (not a real source)Source data as of2027-03-15Target98.5% floorBandsGreen at or above 98.5; otherwise red (no yellow band) (taken from the stated target, not yet signed off)Grading98.0% vs target 98.5% floor (band taken from the stated target, not yet signed off)Querynot yet tested against the warehouseWarningsquery is marked tested: false in metrics.yaml"
+ },
+ {
+  "name": "synthetic: with the window set (synthetic), the robots tile shows its target and no \"not set\"",
+  "ok": true,
+  "detail": "Robots ready to ship ahead of committed ship date50.0%Off targetTarget 100.0%No trend yetAs of 2027-03-12Source and how it is computedOwnerDrewHow computed1 ready on time / 2 due x 100 = 50.0%. Deadline = committed ship date - 14 days. Due = ready, or deadline before 2027-03-15.Sourcemanual entry (manual/robots_ready_early.csv)Source data as of2027-03-12Target100.0%BandsGreen at or above 100; yellow at or above 90; otherwise red (proposed, not agreed)Grading50.0% vs target 100.0% (bands proposed, not agreed)"
+ },
+ {
+  "name": "synthetic: off-plan cards show no internal code",
+  "ok": true,
+  "detail": null
+ },
+ {
+  "name": "synthetic: off-plan cards say how graded in plain words",
+  "ok": true,
+  "detail": null
+ },
+ {
+  "name": "synthetic: short note in the focus panel fits one 844 px screen",
+  "ok": true,
+  "detail": 726
+ },
+ {
+  "name": "synthetic: no stale banner on its own date",
+  "ok": true,
+  "detail": null
+ },
+ {
+  "name": "synthetic: no console errors, failed or external requests, no sideways scroll",
+  "ok": true,
+  "detail": {
+   "console": [],
+   "external": [],
+   "failed": [],
+   "overflow": false
+  }
+ },
+ {
+  "name": "failure note (S60): the panel says the note could not be produced, and why",
+  "ok": true,
+  "detail": "The focus note could not be producedIt failed its own checks, so no recommendation is shown. This is a fault in the tool, not a quiet day.even the shortest note, with item 1 in full, is over the character cap"
+ },
+ {
+  "name": "failure note (S60): no focus item is shown",
+  "ok": true,
+  "detail": null
+ },
+ {
+  "name": "failure note: no console errors, failed or external requests, no sideways scroll",
+  "ok": true,
+  "detail": {
+   "console": [],
+   "external": [],
+   "failed": [],
+   "overflow": false
+  }
+ },
+ {
+  "name": "unknown metric id (S61): the item is still on the off-plan list, with the check note",
+  "ok": true,
+  "detail": "synthetic slip sevenReported by ownerOwnerSYN ProductionTeamproductionImpactsynthetic impact sevenFixsynthetic fix sevenOpen5 days, since 2027-03-10As of2027-03-12Sourcemanual entry (manual/off_plan_items.csv)Checkmetric_id 'prod_robots_ready_erly' is not a metric in metrics.yaml, so this item is listed but is not linked to any metric"
+ },
+ {
+  "name": "unknown metric id (S61): the warning is in the data-quality panel",
+  "ok": true,
+  "detail": " coverage: target not set. Note: No target statedInventory accuracy: target not set. Note: No target statedField technician headcount: target not set. Note: No target stated; field technicians are the exception to the capOpen off-plan items from leaders' plans: target not set. Note: No target stated"
+ },
+ {
+  "name": "unknown metric id: no console errors, failed or external requests, no sideways scroll",
+  "ok": true,
+  "detail": {
+   "console": [],
+   "external": [],
+   "failed": [],
+   "overflow": false
+  }
+ }
+]

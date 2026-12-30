@@ -1,0 +1,5 @@
+no_id,customer,site,reason,reason_detail,opened_date,closed_date,root_cause,corrective_action,corrective_action_owner,rca_completed_date,owner,as_of
+SYN-N1,SYNTHETIC Customer A,SYN Site 1,product,synthetic,2027-01-10,,,,,,SYN Owner,2027-03-12
+SYN-N2,SYNTHETIC Customer A,SYN Site 2,product,synthetic,2027-01-10,2027-02-01,synthetic cause,synthetic action,SYN Fixer,2027-01-25,SYN Owner,2027-03-12
+SYN-N3,SYNTHETIC Customer B,SYN Site 3,product,synthetic,2027-03-01,,,,,,SYN Owner,2027-03-12
+SYN-N4,SYNTHETIC Customer B,SYN Site 4,service,synthetic,2027-02-20,,,,,,SYN Owner,2027-03-12

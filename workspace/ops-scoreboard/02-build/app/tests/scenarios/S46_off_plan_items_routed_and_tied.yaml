@@ -1,0 +1,38 @@
+# SYNTHETIC. Not real Slip data.
+id: S46
+synthetic: true
+title: Leaders' off-plan items go to the level of the metric they touch; ties break by id
+tests: [ties, off-plan list from leaders, level 1 threat reported before a miss, level 4 carrier modification, section cap overflow]
+date: "2027-03-15"
+base: healthy
+manual:
+  off_plan_items:
+    - {item_id: SYN-O0, team: finance, what_slipped: synthetic closed slip, impact: synthetic impact, fix: synthetic fix, status: closed, opened_date: 2027-02-01, closed_date: 2027-02-20, as_of: 2027-03-12}
+    - {item_id: SYN-O4, team: finance, what_slipped: synthetic slip four, impact: synthetic impact four, fix: synthetic fix four, status: open, opened_date: 2027-03-10, owner: SYN Fin, as_of: 2027-03-12}
+    - {item_id: SYN-O3, team: service_delivery, what_slipped: synthetic slip three, impact: synthetic impact three, fix: synthetic fix three, status: open, opened_date: 2027-03-10, owner: SYN Service, as_of: 2027-03-12}
+    - {item_id: SYN-O2, team: quality, metric_id: qual_carrier_mod_gates_off_schedule, what_slipped: synthetic slip two, impact: synthetic impact two, fix: synthetic fix two, status: open, opened_date: 2027-03-10, owner: SYN Quality, as_of: 2027-03-12}
+    - {item_id: SYN-O1, team: production, metric_id: prod_robots_ready_early, what_slipped: synthetic slip one, impact: synthetic impact one, fix: synthetic fix one, status: open, opened_date: 2027-03-10, owner: SYN Production, as_of: 2027-03-12}
+# Worked by hand: no metric is red, so nothing is merged into a metric item.
+#   O1 touches robots-ready, which feeds contracted dates -> level 1 (L1-OFFPLAN), check-in.
+#   O3 and O4 touch no metric -> level 3 (L3-OFFPLAN). Same opened date, so id order: O3, O4,
+#     although the file lists O4 first.
+#   O2 touches the carrier-modification gates -> level 4 (L4-CARRIER), Jeff's own action.
+# All four are this-week rules; the cap is 3, so the fourth by rank (O2) moves to the month.
+# Open items: 4 of 5. The scoreboard list shows them in id order.
+expect:
+  status_counts: {green: 14, target_not_set: 13}
+  metrics:
+    ops_off_plan_items_open: {value: 4, status: target_not_set}
+  off_plan_metrics: []
+  off_plan_items: [SYN-O1, SYN-O2, SYN-O3, SYN-O4]
+  focus:
+    today: []
+    week: [L1-OFFPLAN SYN-O1, L3-OFFPLAN SYN-O3, L3-OFFPLAN SYN-O4]
+    month: [L4-CARRIER SYN-O2]
+    top: L1-OFFPLAN
+    quiet: false
+    jeff:
+      L1-OFFPLAN SYN-O1: check_in
+      L3-OFFPLAN SYN-O3: check_in
+      L4-CARRIER SYN-O2: "personal:crosses_teams"
+    fact_contains: {L1-OFFPLAN SYN-O1: "synthetic slip one. Impact: synthetic impact one. Fix: synthetic fix one."}

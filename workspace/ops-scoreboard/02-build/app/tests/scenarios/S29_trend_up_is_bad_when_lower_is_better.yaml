@@ -1,0 +1,28 @@
+# SYNTHETIC. Not real Slip data.
+id: S29
+synthetic: true
+title: Open customer-side "no"s go 1 to 2, a bad trend, but Slip cannot fix them so no item
+tests: [trend up, trend direction bad for lower_better, Theory of Constraints filter, customer-side reasons excluded]
+date: "2027-03-15"
+history:
+  - date: "2027-03-14"
+    manual:
+      site_no_log:
+        - {no_id: SYN-N1, customer: SYNTHETIC Customer A, site: SYN Site 1, reason: customer_side, opened_date: 2027-03-01}
+manual:
+  site_no_log:
+    - {no_id: SYN-N1, customer: SYNTHETIC Customer A, site: SYN Site 1, reason: customer_side, opened_date: 2027-03-01}
+    - {no_id: SYN-N2, customer: SYNTHETIC Customer B, site: SYN Site 2, reason: customer_side, opened_date: 2027-03-14}
+# Worked by hand: 1 open on Mar 14, 2 open on Mar 15 -> up; lower is better -> bad.
+# Neither is product-caused, so the quality count is 0 (green) on both days: flat.
+# Both are customer-side, which the open-"no" rule leaves out, so no focus item.
+expect:
+  status_counts: {green: 1, target_not_set: 1, no_data: 25}
+  metrics:
+    sd_site_no_open: {value: 2, status: target_not_set, trend: up, trend_good: false, trend_vs: {date: "2027-03-14", value: 1}}
+    qual_expansion_lost_to_quality: {value: 0, status: green, trend: flat}
+  focus:
+    today: [L1-BLIND ops_on_time_deployments, L2-BLIND-EXP dq_crm_expansion_completeness]
+    week: [L3-BLIND L3-BLIND]
+    month: [L3-TARGETS L3-TARGETS, L5-BLIND hc_headcount_over_baseline]
+    not_recommended: [sd_site_no_open]

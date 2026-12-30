@@ -1,0 +1,2 @@
+robot_id,order_ref,customer,committed_ship_date,ready_date,owner,as_of
+SYN-R1,SYN-ORDER-1,SYNTHETIC Customer A,2027-03-01,2027-02-10,SYN Owner,2027-03-12

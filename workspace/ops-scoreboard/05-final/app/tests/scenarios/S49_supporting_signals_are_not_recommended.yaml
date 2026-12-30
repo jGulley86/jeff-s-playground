@@ -1,0 +1,53 @@
+# SYNTHETIC. Not real Slip data.
+id: S49
+synthetic: true
+title: Expedite spend up, lead-time coverage down, a customer-side "no" and more technicians raise nothing
+tests: [Theory of Constraints filter, quiet day with bad supporting trends, field technicians are the exception, trend up and down]
+date: "2027-03-15"
+base: healthy
+history:
+  - date: "2027-03-14"
+    manual_from_base: [site_no_log, headcount, expedite_spend]
+    raw_from_base: [sc_lead_time_coverage]
+manual:
+  site_no_log:
+    - {no_id: SYN-N1, customer: SYNTHETIC Customer A, site: SYN Site 1, reason: product, opened_date: 2027-01-10, closed_date: 2027-02-01, root_cause: synthetic cause, corrective_action: synthetic action, corrective_action_owner: SYN Fixer, rca_completed_date: 2027-01-25, as_of: 2027-03-12}
+    - {no_id: SYN-N2, customer: SYNTHETIC Customer B, site: SYN Site 2, reason: customer_side, opened_date: 2027-03-01, as_of: 2027-03-14}
+  headcount:
+    - {team: SYN Team A, category: other, headcount: 10, is_baseline: yes, as_of: 2027-01-01}
+    - {team: SYN Team A, category: other, headcount: 10, is_baseline: no, as_of: 2027-03-01}
+    - {team: SYN Team A, category: field_technician, headcount: 3, is_baseline: yes, as_of: 2027-01-01}
+    - {team: SYN Team A, category: field_technician, headcount: 5, is_baseline: no, as_of: 2027-03-14}
+  expedite_spend:
+    - {entry_id: SYN-E1, spend_date: 2027-02-01, reason: late demand, amount_usd: 100, as_of: 2027-03-01}
+    - {entry_id: SYN-E2, spend_date: 2027-03-10, reason: supplier miss, amount_usd: 300, as_of: 2027-03-14}
+raw:
+  sc_lead_time_coverage: {row: {parts: 200, with_lead_time: 140}}
+# Worked by hand: on Mar 14 the base state applies (0 open "no"s, 3 technicians, expedite 100,
+# lead-time coverage 75). On Mar 15:
+#   expedite 100 + 300 = 400, up, bad (lower is better), no target;
+#   lead-time coverage 140 / 200 = 70, down, bad, no target;
+#   open "no"s 0 -> 1, up, bad, but the one open is customer-side, which Slip cannot fix;
+#   field technicians 3 -> 5, up; direction is neutral, so neither good nor bad;
+#   headcount over baseline stays 10 - 10 = 0, green.
+# No deployment is late and no target is missed, so none of these limits the goal: no item.
+# The three with a bad trend are listed as not recommended; technicians are not.
+expect:
+  status_counts: {green: 14, target_not_set: 13}
+  metrics:
+    sc_expedite_spend: {value: 400, display: "$400", status: target_not_set, trend: up, trend_good: false}
+    sc_lead_time_coverage: {value: 70, trend: down, trend_good: false}
+    sd_site_no_open: {value: 1, trend: up, trend_good: false}
+    hc_field_technicians: {value: 5, trend: up, trend_good: null}
+    hc_headcount_over_baseline: {value: 0, status: green, trend: flat}
+    qual_expansion_lost_to_quality: {value: 0, status: green}
+  off_plan_metrics: []
+  focus:
+    today: []
+    week: []
+    month: []
+    quiet: true
+    top: null
+    not_recommended: [sc_expedite_spend, sc_lead_time_coverage, sd_site_no_open]
+    md_contains: ["JUDGMENT Nothing needs you today: no rule fired on this snapshot."]
+    md_not_contains: ["$400", "70.0%"]

@@ -1,0 +1,25 @@
+# SYNTHETIC. Not real Slip data.
+id: S23
+synthetic: true
+title: A CRM query run today on data 8 days old is stale
+tests: [stale source, source freshness clock, level 2 blind on stale CRM data, data-quality source state]
+date: "2027-03-15"
+raw:
+  dq_crm_expansion_completeness:
+    source_freshness: "2027-03-07T05:00:00Z"
+    row: {opportunities: 10, complete: 8, with_units: 9, with_target_ship: 9, with_forecast_category: 8, with_payment_terms: 9, with_close_date: 10}
+# Worked by hand: the query ran today, but the source's newest data is Mar 7 = 8 days old, limit
+# 7 -> stale. 8 / 10 = 80 is kept only as last known. With no current value, level 2 is blind.
+expect:
+  status_counts: {no_data: 27}
+  metrics:
+    dq_crm_expansion_completeness: {value: null, display: no data, status: no_data, stale: true, gap_code: stale, last_known_value: 80, gap_reason_contains: source_freshness is 2027-03-07}
+  data_quality:
+    source_state: {"SYNTHETIC SCENARIO (not a real source)": stale}
+  focus:
+    today: [L1-BLIND ops_on_time_deployments, L2-BLIND-EXP dq_crm_expansion_completeness]
+    week: [L3-BLIND L3-BLIND]
+    month: [L3-TARGETS L3-TARGETS, L5-BLIND hc_headcount_over_baseline]
+    suppressed: [L2-BLIND-LATE]
+    fact_contains: {L2-BLIND-EXP dq_crm_expansion_completeness: the last value is stale}
+    md_not_contains: ["80.0%"]

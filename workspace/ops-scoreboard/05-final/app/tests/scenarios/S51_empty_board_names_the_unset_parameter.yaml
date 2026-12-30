@@ -1,0 +1,44 @@
+# SYNTHETIC. Not real Slip data. Added after review (verifier: "the failure to route"; fix F1).
+id: S51
+synthetic: true
+title: On the empty board, a tile whose target needs an unset parameter says which parameter
+tests: [status no_data, parameter not set shown with no data, target not set named on the tile, grading basis missing named]
+date: "2026-12-30"
+# Worked by hand from the dictionary, no input at all (the real state on 2026-12-30):
+#   - Robots ready early: target 100% is stated, but the ready window [2 weeks] is not set. The
+#     table is empty, so the value is "no data"; the entry must ALSO say the window is not set.
+#   - Commitments cash-checked: "every" is stated, the dollar threshold $[X] is not. Same.
+#   - On-time deployments: target 100%, needs no parameter -> nothing to flag.
+#   - Month-end close: the target itself is not set ([10] is a note), so target_status says so;
+#     there is no parameter to name.
+#   - CARR signed: target $37.4M is set; it is graded against a monthly plan and there is no
+#     plan row for 2026-12, so the entry says the grading basis is missing.
+# Focus is the empty-state note, as S01.
+expect:
+  status_counts: {no_data: 27}
+  metrics:
+    prod_robots_ready_early:
+      value: null
+      display: no data
+      status: no_data
+      gap_code: table_empty
+      target: 100
+      target_display: "100.0%"
+      target_not_set_reason: "the ready window (how many days before the committed ship date a robot must be ready) (source prompt shows [2 weeks], which is not a decision)"
+    fin_commitment_cash_check:
+      value: null
+      display: no data
+      status: no_data
+      gap_code: table_empty
+      target_not_set_reason: "the dollar threshold above which a commitment needs a cash check (source prompt shows over $[X], which is not a decision)"
+    ops_on_time_deployments: {value: null, status: no_data, target_not_set_reason: null, target_parameters_not_set: []}
+    fin_close_days: {value: null, status: no_data, target_status: not_set, target_display: target not set, target_not_set_reason: null}
+    co_carr_total: {value: null, status: no_data, target_display: "$37,400,000 by 2027-12-31", grading_basis_missing_contains: "no plan row for 2026-12 in manual/carr_plan.csv"}
+    co_expansion_share: {value: null, status: no_data, target_not_set_reason: null, grading_basis_missing: null}
+  focus:
+    today: [L1-BLIND ops_on_time_deployments, L2-BLIND-EXP dq_crm_expansion_completeness]
+    week: [L3-BLIND L3-BLIND]
+    month: [L3-TARGETS L3-TARGETS, L5-BLIND hc_headcount_over_baseline]
+    fact_contains:
+      L3-BLIND L3-BLIND: 11 of 11 headline components have no data.
+      L3-TARGETS L3-TARGETS: ["6 headline targets or parameters are not set.", "Robots ready early (the ready window", "Commitments cash-checked (the dollar threshold"]

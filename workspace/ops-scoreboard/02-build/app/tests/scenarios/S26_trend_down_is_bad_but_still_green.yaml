@@ -1,0 +1,25 @@
+# SYNTHETIC. Not real Slip data.
+id: S26
+synthetic: true
+title: Fleet availability slips 99.2 to 98.9, still green, so it is noted but not recommended
+tests: [trend down, trend direction bad, Theory of Constraints filter, green metric is never recommended]
+date: "2027-03-15"
+history:
+  - date: "2027-03-14"
+    raw:
+      sd_fleet_availability: {row: {availability_pct: 99.2}}
+raw:
+  sd_fleet_availability: {row: {availability_pct: 98.9}}
+# Worked by hand: 98.9 >= 98.5 -> green. 98.9 < 99.2 -> trend down, bad for higher-is-better.
+# It is above the floor, so it is not limiting the goal: no focus item, listed as not recommended.
+expect:
+  status_counts: {green: 1, no_data: 26}
+  metrics:
+    sd_fleet_availability: {value: 98.9, status: green, trend: down, trend_good: false, trend_vs: {date: "2027-03-14", value: 99.2}}
+  off_plan_metrics: []
+  focus:
+    today: [L1-BLIND ops_on_time_deployments, L2-BLIND-EXP dq_crm_expansion_completeness]
+    week: [L3-BLIND L3-BLIND]
+    month: [L3-TARGETS L3-TARGETS, L5-BLIND hc_headcount_over_baseline]
+    not_recommended: [sd_fleet_availability]
+    md_not_contains: ["98.9", "99.2"]

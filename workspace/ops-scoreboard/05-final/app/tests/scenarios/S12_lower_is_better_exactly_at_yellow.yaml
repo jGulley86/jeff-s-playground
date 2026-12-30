@@ -1,0 +1,32 @@
+# SYNTHETIC. Not real Slip data.
+id: S12
+synthetic: true
+title: Close of exactly 12 days against a synthetic 10/12 band is yellow, and not recommended
+tests: [status yellow, lower_better, boundary exactly on yellow threshold, yellow without a worsening trend is not recommended]
+date: "2027-03-15"
+dictionary_patch:
+  fin_close_days:
+    target: 10
+    target_status: set
+    target_basis: SYNTHETIC scenario target, not a Slip decision
+    thresholds: {green: 10, yellow: 12}
+    threshold_status: proposed
+manual:
+  month_end_close:
+    - {period: 2027-02, close_completed_date: 2027-03-12, close_business_days: 12, as_of: 2027-03-12}
+# Worked by hand: lower is better. At or under 10 green, at or under 12 yellow. 12 is yellow.
+# No earlier snapshot, so no trend; level 3 only raises yellow headlines that are getting
+# worse, so there is no focus item for it. Open headline targets drop from 6 to 5.
+expect:
+  status_counts: {yellow: 1, no_data: 26}
+  metrics:
+    fin_close_days: {value: 12, display: 12 days, status: yellow, target_display: 10 days, trend: none}
+  off_plan_metrics: [fin_close_days]
+  focus:
+    today: [L1-BLIND ops_on_time_deployments, L2-BLIND-EXP dq_crm_expansion_completeness]
+    week: [L3-BLIND L3-BLIND]
+    month: [L3-TARGETS L3-TARGETS, L5-BLIND hc_headcount_over_baseline]
+    not_recommended: [fin_close_days]
+    fact_contains:
+      L3-TARGETS L3-TARGETS: 5 headline targets or parameters are not set.
+      L3-BLIND L3-BLIND: 10 of 11 headline components have no data.   # v2 (B-1): was 9 of 11

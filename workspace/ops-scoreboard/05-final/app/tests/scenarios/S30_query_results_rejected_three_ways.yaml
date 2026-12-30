@@ -1,0 +1,23 @@
+# SYNTHETIC. Not real Slip data.
+id: S30
+synthetic: true
+title: A file that is not JSON, one with the wrong metric id and one missing a key are all rejected
+tests: [malformed raw files, rejected input is no data with the reason, nothing is guessed]
+date: "2027-03-15"
+raw:
+  co_carr_total: {text: "this is not json {"}
+  co_carr_new_2027: {metric_id: something_else, row: {new_carr_usd: 123}}
+  co_carr_new_logo_2027: {omit_keys: [provenance], row: {new_logo_carr_usd: 456}}
+# Worked by hand: each file fails a check, so each metric is no data with the reason named.
+# The 123 and 456 inside rejected files must never surface as values.
+expect:
+  status_counts: {no_data: 27}
+  metrics:
+    co_carr_total: {value: null, status: no_data, gap_code: raw_rejected, gap_reason_contains: not readable JSON}
+    co_carr_new_2027: {value: null, status: no_data, gap_code: raw_rejected, gap_reason_contains: has metric_id}
+    co_carr_new_logo_2027: {value: null, status: no_data, gap_code: raw_rejected, gap_reason_contains: "missing key(s): provenance"}
+  focus:
+    today: [L1-BLIND ops_on_time_deployments, L2-BLIND-EXP dq_crm_expansion_completeness]
+    week: [L3-BLIND L3-BLIND]
+    month: [L3-TARGETS L3-TARGETS, L5-BLIND hc_headcount_over_baseline]
+    md_not_contains: ["123", "456"]

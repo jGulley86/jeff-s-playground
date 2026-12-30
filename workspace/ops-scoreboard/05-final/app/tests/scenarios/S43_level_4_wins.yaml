@@ -1,0 +1,27 @@
+# SYNTHETIC. Not real Slip data.
+id: S43
+synthetic: true
+title: With levels 1 to 3 clear, the cross-team dependency comes before headcount
+tests: [focus level 4 wins, prioritization order across levels, proposed line is labelled a judgment]
+date: "2027-03-15"
+base: healthy
+manual:
+  headcount:
+    - {team: SYN Team A, category: other, headcount: 10, is_baseline: yes, as_of: 2027-01-01}
+    - {team: SYN Team A, category: other, headcount: 11, is_baseline: no, as_of: 2027-03-01}
+    - {team: SYN Team A, category: field_technician, headcount: 3, is_baseline: yes, as_of: 2027-01-01}
+    - {team: SYN Team A, category: field_technician, headcount: 3, is_baseline: no, as_of: 2027-03-01}
+  inventory_health:
+    - {measure: days_on_hand, value: 40, method: SYN count, as_of: 2027-03-01}
+    - {measure: inventory_accuracy_pct, value: 90, method: SYN count, as_of: 2027-03-01}
+# Worked by hand: inventory accuracy 90 < 95 (level 4), headcount +1 (level 5). Both are
+# this-month rules.
+expect:
+  status_counts: {green: 13, red: 1, target_not_set: 13}
+  focus:
+    today: []
+    week: []
+    month: [L4-INVENTORY sc_inventory_accuracy, L5-HEADCOUNT hc_headcount_over_baseline]
+    top: L4-INVENTORY
+    jeff: {L4-INVENTORY sc_inventory_accuracy: "personal:crosses_teams"}
+    md_contains: ["JUDGMENT The proposed line is 95%.", "Inventory accuracy: 90.0%, no target set"]

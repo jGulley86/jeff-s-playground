@@ -1,0 +1,25 @@
+# SYNTHETIC. Not real Slip data.
+# The counts copy the "last known" figures in source prompt section 3 (lead times on 2,149 of
+# 3,394 parts; reorder points on 2 of 797 items) to check the arithmetic.
+id: S38
+synthetic: true
+title: Known answer, 2,149 of 3,394 parts and 2 of 797 items
+tests: [known-answer coverage arithmetic, section 3 figures, supporting signals are not recommended]
+date: "2027-03-15"
+raw:
+  sc_lead_time_coverage: {row: {parts: 3394, with_lead_time: 2149}}
+  sc_reorder_point_coverage: {row: {items: 797, with_reorder_point: 2}}
+# Worked by hand: 2149 / 3394 = 0.6331762 -> 63.3176, shown 63.3% (section 3 says "about 63%").
+#                 2 / 797 = 0.0025094 -> 0.2509, shown 0.3%.
+# Neither has a target, and no level 1 to 5 rule covers them, so neither is recommended.
+expect:
+  status_counts: {target_not_set: 2, no_data: 25}
+  metrics:
+    sc_lead_time_coverage: {value: 63.3176, display: "63.3%", status: target_not_set}
+    sc_reorder_point_coverage: {value: 0.2509, display: "0.3%", status: target_not_set}
+  focus:
+    today: [L1-BLIND ops_on_time_deployments, L2-BLIND-EXP dq_crm_expansion_completeness]
+    week: [L3-BLIND L3-BLIND]
+    month: [L3-TARGETS L3-TARGETS, L5-BLIND hc_headcount_over_baseline]
+    not_recommended: []
+    md_not_contains: ["63.3", "0.3%", "3394", "2149"]

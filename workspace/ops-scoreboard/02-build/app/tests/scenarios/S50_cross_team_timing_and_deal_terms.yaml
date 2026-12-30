@@ -1,0 +1,37 @@
+# SYNTHETIC. Not real Slip data.
+id: S50
+synthetic: true
+title: CRM completeness clears the level-2 line but ship dates and payment terms are thin
+tests: [focus level 4 cross-team dependencies, expansion timing from Sales, deal terms, coverage arithmetic in the note]
+date: "2027-03-15"
+base: healthy
+raw:
+  dq_crm_expansion_completeness: {row: {opportunities: 10, complete: 6, with_units: 9, with_target_ship: 7, with_forecast_category: 8, with_payment_terms: 9, with_close_date: 10}}
+  dq_crm_late_stage_completeness: {row: {opportunities: 10, complete: 6, with_units: 9, with_target_ship: 9, with_forecast_category: 8, with_payment_terms: 5, with_close_date: 10}}
+# Worked by hand: both completeness shares are 6 / 10 = 60, above the proposed 50 line, so no
+# level-2 item. Expansion ship-date coverage 7 / 10 = 70 < 80 -> L4-TIMING. Late-stage payment
+# terms 5 / 10 = 50 < 80 -> L4-TERMS. Both are Jeff's because they cross into Sales.
+expect:
+  status_counts: {green: 14, target_not_set: 13}
+  metrics:
+    dq_crm_expansion_completeness: {value: 60, status: target_not_set}
+    dq_crm_late_stage_completeness: {value: 60, status: target_not_set}
+  coverage:
+    dq_crm_expansion_completeness: {target_ship_date: 70}
+    dq_crm_late_stage_completeness: {payment_terms: 50}
+  off_plan_metrics: []
+  focus:
+    today: []
+    week: [L4-TIMING dq_crm_expansion_completeness, L4-TERMS dq_crm_late_stage_completeness]
+    month: []
+    top: L4-TIMING
+    suppressed: []
+    jeff:
+      L4-TIMING dq_crm_expansion_completeness: "personal:crosses_teams"
+      L4-TERMS dq_crm_late_stage_completeness: "personal:crosses_teams"
+    tier: {L4-TIMING dq_crm_expansion_completeness: P2 Buffer}
+    # v2 (critic B-4, fix F5): the second sentence used to be expected in the note. To fit one
+    # phone screen the second item keeps its title and its "Do" line in the note; its FACT
+    # sentence is checked in the JSON instead.
+    md_contains: ["Target ship date is on 7 of 10 open expansion deals (70.0%)", "**2. Deal terms missing on late-stage deals**"]
+    fact_contains: {L4-TERMS dq_crm_late_stage_completeness: "Payment terms is on 5 of 10 late-stage deals (50.0%)"}

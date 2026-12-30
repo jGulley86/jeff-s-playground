@@ -1,0 +1,27 @@
+# SYNTHETIC. Not real Slip data.
+id: S13
+synthetic: true
+title: Close of exactly 10 days against a synthetic target of 10 is green
+tests: [status green, lower_better, boundary exactly on green threshold]
+date: "2027-03-15"
+dictionary_patch:
+  fin_close_days:
+    target: 10
+    target_status: set
+    target_basis: SYNTHETIC scenario target, not a Slip decision
+    thresholds: {green: 10, yellow: 12}
+    threshold_status: proposed
+manual:
+  month_end_close:
+    - {period: 2027-02, close_completed_date: 2027-03-12, close_business_days: 10, as_of: 2027-03-12}
+# Worked by hand: at or under 10 is green.
+expect:
+  status_counts: {green: 1, no_data: 26}
+  metrics:
+    fin_close_days: {value: 10, display: 10 days, status: green}
+  off_plan_metrics: []
+  focus:
+    today: [L1-BLIND ops_on_time_deployments, L2-BLIND-EXP dq_crm_expansion_completeness]
+    week: [L3-BLIND L3-BLIND]
+    month: [L3-TARGETS L3-TARGETS, L5-BLIND hc_headcount_over_baseline]
+    not_recommended: []

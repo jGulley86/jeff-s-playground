@@ -1,0 +1,21 @@
+# SYNTHETIC. Not real Slip data.
+id: S34
+synthetic: true
+title: A headcount file with the wrong columns is a logged gap, not a guess
+tests: [malformed manual table, table error, level 5 blind]
+date: "2027-03-15"
+manual_text:
+  headcount: "team,headcount\nSYN Team,3\n"
+# Worked by hand: the header does not match the dictionary, so the table is unusable. Both
+# headcount metrics are no data with a table error, and a table_error gap is logged.
+expect:
+  status_counts: {no_data: 27}
+  metrics:
+    hc_headcount_over_baseline: {value: null, status: no_data, gap_code: table_error, gap_reason_contains: header does not match}
+    hc_field_technicians: {value: null, status: no_data, gap_code: table_error}
+  data_quality: {gap_kinds: [table_error]}
+  focus:
+    today: [L1-BLIND ops_on_time_deployments, L2-BLIND-EXP dq_crm_expansion_completeness]
+    week: [L3-BLIND L3-BLIND]
+    month: [L3-TARGETS L3-TARGETS, L5-BLIND hc_headcount_over_baseline]
+    fact_contains: {L5-BLIND hc_headcount_over_baseline: the table cannot be read}

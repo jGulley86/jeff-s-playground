@@ -1,0 +1,70 @@
+# DISABLED. This file is not a workflow: it is not under .github/workflows/ and its name does
+# not end in .yml. Nothing runs from here. To switch it on, Jeff would have to:
+#   1. decide Option B in OPTIONS.md,
+#   2. add the secrets named below in the repository settings (values never go in this file),
+#   3. write scheduler/run_queries.py (it does not exist; see OPTIONS.md),
+#   4. copy this file to .github/workflows/ops-scoreboard.yml,
+#   5. un-comment the schedule lines.
+#
+# Secret NAMES this workflow would reference (no values here, and none anywhere in the repo):
+#   SNOWFLAKE_ACCOUNT, SNOWFLAKE_USER, SNOWFLAKE_PRIVATE_KEY, SNOWFLAKE_ROLE, SNOWFLAKE_WAREHOUSE
+# The role must be read-only.
+
+name: ops-scoreboard-daily
+
+on:
+  workflow_dispatch:
+    inputs:
+      date:
+        description: "Snapshot date, YYYY-MM-DD (blank = today, UTC)"
+        required: false
+  # schedule:
+  #   - cron: "30 9 * * 1-5"   # EXAMPLE time only (cron is in UTC). Pick one that finishes before the 5 AM brief. Left off on purpose.
+
+permissions:
+  contents: write   # only to commit data/snapshots and data/focus back to this branch
+
+jobs:
+  snapshot-and-focus:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: workspace/ops-scoreboard/02-build/app
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install PyYAML
+        run: pip install pyyaml
+
+      - name: Resolve date
+        id: when
+        run: echo "date=${INPUT_DATE:-$(date -u +%Y-%m-%d)}" >> "$GITHUB_OUTPUT"
+        env:
+          INPUT_DATE: ${{ inputs.date }}
+
+      # Not built. Would run each queries/*.sql read-only and write data/raw/<date>/<metric_id>.json
+      # in the shape documented in README.md. Every query still has TODO_UNVERIFIED_ placeholders,
+      # so this step cannot work until the columns are verified.
+      - name: Run read-only queries (NOT BUILT)
+        run: python3 scheduler/run_queries.py --date "${{ steps.when.outputs.date }}"
+        env:
+          SNOWFLAKE_ACCOUNT: ${{ secrets.SNOWFLAKE_ACCOUNT }}
+          SNOWFLAKE_USER: ${{ secrets.SNOWFLAKE_USER }}
+          SNOWFLAKE_PRIVATE_KEY: ${{ secrets.SNOWFLAKE_PRIVATE_KEY }}
+          SNOWFLAKE_ROLE: ${{ secrets.SNOWFLAKE_ROLE }}
+          SNOWFLAKE_WAREHOUSE: ${{ secrets.SNOWFLAKE_WAREHOUSE }}
+
+      - name: Snapshot and focus
+        run: ./scheduler/run_daily.sh "${{ steps.when.outputs.date }}"
+
+      - name: Commit the day's files to this branch (never to main, no pull request)
+        run: |
+          git config user.name "ops-scoreboard-bot"
+          git config user.email "ops-scoreboard-bot@users.noreply.github.com"
+          git add data/raw data/snapshots data/latest.json data/focus
+          git diff --cached --quiet || git commit -m "Scoreboard snapshot ${{ steps.when.outputs.date }}"
+          git push

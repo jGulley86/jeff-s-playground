@@ -1,0 +1,38 @@
+# SYNTHETIC. Not real Slip data. Added after the second verification (failure 2; fix G2).
+id: S65
+synthetic: true
+title: When two full Today items cannot fit one screen, both stay in full and the note says it is over
+tests: [every Today item in full, note over one phone screen is declared, no required field dropped to fit]
+date: "2027-03-15"
+manual:
+  carr_plan:
+    - {month: 2027-03, plan_total_carr_usd: 1000, as_of: 2027-01-05}
+raw:
+  co_carr_total: {row: {carr_signed_usd: 900}}
+# Worked by hand: the inputs of S19. 900 / 1000 = 90.0% of plan -> yellow -> L2-CARR takes the
+# second Today slot behind L1-BLIND. The CARR item's Why has two FACT sentences (the value and
+# the grading), which makes the two Today items together taller than one screen. Required:
+# both keep all four fields; nothing is cut from them to fit; the four later items are title
+# lines; the JSON says fits_one_screen false. The measured height is in
+# validation/notes_height_v3.json and is listed in the validation report as over one screen.
+expect:
+  status_counts: {yellow: 1, no_data: 26}
+  focus:
+    today: [L1-BLIND ops_on_time_deployments, L2-CARR co_carr_total]
+    week: [L2-BLIND-EXP dq_crm_expansion_completeness, L3-BLIND L3-BLIND]
+    month: [L3-TARGETS L3-TARGETS, L5-BLIND hc_headcount_over_baseline]
+    fits_one_screen: false
+    md_form:
+      L1-BLIND ops_on_time_deployments: full
+      L2-CARR co_carr_total: full
+      L2-BLIND-EXP dq_crm_expansion_completeness: title
+      L3-BLIND L3-BLIND: title
+      L3-TARGETS L3-TARGETS: title
+      L5-BLIND hc_headcount_over_baseline: title
+    md_item_fields:
+      L1-BLIND ops_on_time_deployments: [Why, Owner, Do, Change]
+      L2-CARR co_carr_total: [Why, Owner, Do, Change]
+    md_contains:
+      - "FACT Grading: 90.0% of plan-to-date ($1,000 for 2027-03)."
+      - "**Change:** JUDGMENT Drops when CARR is at or above plan-to-date."
+      - "Full detail for This week and This month is on the scoreboard and in the JSON."

@@ -1,0 +1,3118 @@
+[
+  {
+    "name": "real",
+    "viewport": "phone",
+    "scheme": "light",
+    "url": "http://127.0.0.1:8765/site/",
+    "screenshot": "real_phone_light.png",
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": [],
+    "externalRequests": [],
+    "requests": [
+      "http://127.0.0.1:8765/site/",
+      "http://127.0.0.1:8765/site/app.css",
+      "http://127.0.0.1:8765/site/app.js",
+      "http://127.0.0.1:8765/data/latest.json",
+      "http://127.0.0.1:8765/data/focus/latest.json"
+    ],
+    "overflow": false,
+    "overflowWhenAllOpen": false,
+    "scrollWidth": 390,
+    "innerWidth": 390,
+    "elementsPastRightEdge": 1,
+    "tiles": [
+      {
+        "team": "ops",
+        "worst": "no_data",
+        "components": [
+          {
+            "id": "ops_on_time_deployments",
+            "value": "No data",
+            "status": "No data",
+            "hasTarget": true,
+            "hasAsOf": true,
+            "hasTrend": true
+          },
+          {
+            "id": "ops_delivered_paid_revenue",
+            "value": "No data",
+            "status": "No data",
+            "hasTarget": true,
+            "hasAsOf": true,
+            "hasTrend": true
+          }
+        ],
+        "supporting": 3
+      },
+      {
+        "team": "service_delivery",
+        "worst": "no_data",
+        "components": [
+          {
+            "id": "sd_would_recommend_share",
+            "value": "No data",
+            "status": "No data",
+            "hasTarget": true,
+            "hasAsOf": true,
+            "hasTrend": true
+          },
+          {
+            "id": "sd_fleet_availability",
+            "value": "No data",
+            "status": "No data",
+            "hasTarget": true,
+            "hasAsOf": true,
+            "hasTrend": true
+          }
+        ],
+        "supporting": 1
+      },
+      {
+        "team": "production",
+        "worst": "no_data",
+        "components": [
+          {
+            "id": "prod_robots_ready_early",
+            "value": "No data",
+            "status": "No data",
+            "hasTarget": true,
+            "hasAsOf": true,
+            "hasTrend": true
+          }
+        ],
+        "supporting": 0
+      },
+      {
+        "team": "quality",
+        "worst": "no_data",
+        "components": [
+          {
+            "id": "qual_expansion_lost_to_quality",
+            "value": "No data",
+            "status": "No data",
+            "hasTarget": true,
+            "hasAsOf": true,
+            "hasTrend": true
+          },
+          {
+            "id": "qual_carrier_mod_gates_off_schedule",
+            "value": "No data",
+            "status": "No data",
+            "hasTarget": true,
+            "hasAsOf": true,
+            "hasTrend": true
+          }
+        ],
+        "supporting": 0
+      },
+      {
+        "team": "supply_chain",
+        "worst": "no_data",
+        "components": [
+          {
+            "id": "sc_deployments_late_parts",
+            "value": "No data",
+            "status": "No data",
+            "hasTarget": true,
+            "hasAsOf": true,
+            "hasTrend": true
+          },
+          {
+            "id": "sc_inventory_days_on_hand",
+            "value": "No data",
+            "status": "No data",
+            "hasTarget": true,
+            "hasAsOf": true,
+            "hasTrend": true
+          }
+        ],
+        "supporting": 5
+      },
+      {
+        "team": "finance",
+        "worst": "no_data",
+        "components": [
+          {
+            "id": "fin_close_days",
+            "value": "No data",
+            "status": "No data",
+            "hasTarget": true,
+            "hasAsOf": true,
+            "hasTrend": true
+          },
+          {
+            "id": "fin_commitment_cash_check",
+            "value": "No data",
+            "status": "No data",
+            "hasTarget": true,
+            "hasAsOf": true,
+            "hasTrend": true
+          }
+        ],
+        "supporting": 0
+      }
+    ],
+    "statusWordsOnPage": [
+      "27 no data",
+      "No data",
+      "Worst: No data"
+    ],
+    "companyCells": [
+      "CARR signed (total) = No data [No data]",
+      "Expansion share of new CARR = No data [No data]"
+    ],
+    "offPlanCards": 0,
+    "offPlanText": "Nothing off plan reported.27 of 27 metrics have no data, so they cannot show as off plan. An empty list here is not a clean bill of health.Leaders' off-plan table: manual/off_plan_items.csv has no usable rows on or before 2026-12-30.",
+    "focusItems": [
+      "L1-BLIND",
+      "L2-BLIND-EXP",
+      "L3-BLIND",
+      "L3-TARGETS",
+      "L5-BLIND"
+    ],
+    "focusTags": [
+      "FACT",
+      "JUDGMENT"
+    ],
+    "dqCards": [
+      "sources",
+      "CRM fields on expansion deals",
+      "CRM fields on late-stage deals",
+      "Supplier lead-time coverage",
+      "Reorder-point coverage",
+      "no-data",
+      "last-checked"
+    ],
+    "lastCheckedHeading": "Last checked Dec 21-28, 2026, not re-verified",
+    "banner": "No live data yetAll 27 metrics show no data. Nothing on this page is a measured number. Each tile names the source it is waiting for.",
+    "chipBg": "rgb(233, 236, 240)",
+    "bodyBg": "rgb(244, 245, 247)"
+  },
+  {
+    "name": "real",
+    "viewport": "phone",
+    "scheme": "dark",
+    "url": "http://127.0.0.1:8765/site/",
+    "screenshot": "real_phone_dark.png",
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": [],
+    "externalRequests": [],
+    "requests": [
+      "http://127.0.0.1:8765/site/",
+      "http://127.0.0.1:8765/site/app.css",
+      "http://127.0.0.1:8765/site/app.js",
+      "http://127.0.0.1:8765/data/latest.json",
+      "http://127.0.0.1:8765/data/focus/latest.json"
+    ],
+    "overflow": false,
+    "overflowWhenAllOpen": false,
+    "scrollWidth": 390,
+    "innerWidth": 390,
+    "elementsPastRightEdge": 1,
+    "tiles": [
+      {
+        "team": "ops",
+        "worst": "no_data",
+        "components": [
+          {
+            "id": "ops_on_time_deployments",
+            "value": "No data",
+            "status": "No data",
+            "hasTarget": true,
+            "hasAsOf": true,
+            "hasTrend": true
+          },
+          {
+            "id": "ops_delivered_paid_revenue",
+            "value": "No data",
+            "status": "No data",
+            "hasTarget": true,
+            "hasAsOf": true,
+            "hasTrend": true
+          }
+        ],
+        "supporting": 3
+      },
+      {
+        "team": "service_delivery",
+        "worst": "no_data",
+        "components": [
+          {
+            "id": "sd_would_recommend_share",
+            "value": "No data",
+            "status": "No data",
+            "hasTarget": true,
+            "hasAsOf": true,
+            "hasTrend": true
+          },
+          {
+            "id": "sd_fleet_availability",
+            "value": "No data",
+            "status": "No data",
+            "hasTarget": true,
+            "hasAsOf": true,
+            "hasTrend": true
+          }
+        ],
+        "supporting": 1
+      },
+      {
+        "team": "production",
+        "worst": "no_data",
+        "components": [
+          {
+            "id": "prod_robots_ready_early",
+            "value": "No data",
+            "status": "No data",
+            "hasTarget": true,
+            "hasAsOf": true,
+            "hasTrend": true
+          }
+        ],
+        "supporting": 0
+      },
+      {
+        "team": "quality",
+        "worst": "no_data",
+        "components": [
+          {
+            "id": "qual_expansion_lost_to_quality",
+            "value": "No data",
+            "status": "No data",
+            "hasTarget": true,
+            "hasAsOf": true,
+            "hasTrend": true
+          },
+          {
+            "id": "qual_carrier_mod_gates_off_schedule",
+            "value": "No data",
+            "status": "No data",
+            "hasTarget": true,
+            "hasAsOf": true,
+            "hasTrend": true
+          }
+        ],
+        "supporting": 0
+      },
+      {
+        "team": "supply_chain",
+        "worst": "no_data",
+        "components": [
+          {
+            "id": "sc_deployments_late_parts",
+            "value": "No data",
+            "status": "No data",
+            "hasTarget": true,
+            "hasAsOf": true,
+            "hasTrend": true
+          },
+          {
+            "id": "sc_inventory_days_on_hand",
+            "value": "No data",
+            "status": "No data",
+            "hasTarget": true,
+            "hasAsOf": true,
+            "hasTrend": true
+          }
+        ],
+        "supporting": 5
+      },
+      {
+        "team": "finance",
+        "worst": "no_data",
+        "components": [
+          {
+            "id": "fin_close_days",
+            "value": "No data",
+            "status": "No data",
+            "hasTarget": true,
+            "hasAsOf": true,
+            "hasTrend": true
+          },
+          {
+            "id": "fin_commitment_cash_check",
+            "value": "No data",
+            "status": "No data",
+            "hasTarget": true,
+            "hasAsOf": true,
+            "hasTrend": true
+          }
+        ],
+        "supporting": 0
+      }
+    ],
+    "statusWordsOnPage": [
+      "27 no data",
+      "No data",
+      "Worst: No data"
+    ],
+    "companyCells": [
+      "CARR signed (total) = No data [No data]",
+      "Expansion share of new CARR = No data [No data]"
+    ],
+    "offPlanCards": 0,
+    "offPlanText": "Nothing off plan reported.27 of 27 metrics have no data, so they cannot show as off plan. An empty list here is not a clean bill of health.Leaders' off-plan table: manual/off_plan_items.csv has no usable rows on or before 2026-12-30.",
+    "focusItems": [
+      "L1-BLIND",
+      "L2-BLIND-EXP",
+      "L3-BLIND",
+      "L3-TARGETS",
+      "L5-BLIND"
+    ],
+    "focusTags": [
+      "FACT",
+      "JUDGMENT"
+    ],
+    "dqCards": [
+      "sources",
+      "CRM fields on expansion deals",
+      "CRM fields on late-stage deals",
+      "Supplier lead-time coverage",
+      "Reorder-point coverage",
+      "no-data",
+      "last-checked"
+    ],
+    "lastCheckedHeading": "Last checked Dec 21-28, 2026, not re-verified",
+    "banner": "No live data yetAll 27 metrics show no data. Nothing on this page is a measured number. Each tile names the source it is waiting for.",
+    "chipBg": "rgb(36, 42, 51)",
+    "bodyBg": "rgb(14, 17, 21)"
+  },
+  {
+    "name": "real",
+    "viewport": "desktop",
+    "scheme": "light",
+    "url": "http://127.0.0.1:8765/site/",
+    "screenshot": "real_desktop_light.png",
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": [],
+    "externalRequests": [],
+    "requests": [
+      "http://127.0.0.1:8765/site/",
+      "http://127.0.0.1:8765/site/app.css",
+      "http://127.0.0.1:8765/site/app.js",
+      "http://127.0.0.1:8765/data/latest.json",
+      "http://127.0.0.1:8765/data/focus/latest.json"
+    ],
+    "overflow": false,
+    "overflowWhenAllOpen": false,
+    "scrollWidth": 1280,
+    "innerWidth": 1280,
+    "elementsPastRightEdge": 0,
+    "tiles": [
+      {
+        "team": "ops",
+        "worst": "no_data",
+        "components": [
+          {
+            "id": "ops_on_time_deployments",
+            "value": "No data",
+            "status": "No data",
+            "hasTarget": true,
+            "hasAsOf": true,
+            "hasTrend": true
+          },
+          {
+            "id": "ops_delivered_paid_revenue",
+            "value": "No data",
+            "status": "No data",
+            "hasTarget": true,
+            "hasAsOf": true,
+            "hasTrend": true
+          }
+        ],
+        "supporting": 3
+      },
+      {
+        "team": "service_delivery",
+        "worst": "no_data",
+        "components": [
+          {
+            "id": "sd_would_recommend_share",
+            "value": "No data",
+            "status": "No data",
+            "hasTarget": true,
+            "hasAsOf": true,
+            "hasTrend": true
+          },
+          {
+            "id": "sd_fleet_availability",
+            "value": "No data",
+            "status": "No data",
+            "hasTarget": true,
+            "hasAsOf": true,
+            "hasTrend": true
+          }
+        ],
+        "supporting": 1
+      },
+      {
+        "team": "production",
+        "worst": "no_data",
+        "components": [
+          {
+            "id": "prod_robots_ready_early",
+            "value": "No data",
+            "status": "No data",
+            "hasTarget": true,
+            "hasAsOf": true,
+            "hasTrend": true
+          }
+        ],
+        "supporting": 0
+      },
+      {
+        "team": "quality",
+        "worst": "no_data",
+        "components": [
+          {
+            "id": "qual_expansion_lost_to_quality",
+            "value": "No data",
+            "status": "No data",
+            "hasTarget": true,
+            "hasAsOf": true,
+            "hasTrend": true
+          },
+          {
+            "id": "qual_carrier_mod_gates_off_schedule",
+            "value": "No data",
+            "status": "No data",
+            "hasTarget": true,
+            "hasAsOf": true,
+            "hasTrend": true
+          }
+        ],
+        "supporting": 0
+      },
+      {
+        "team": "supply_chain",
+        "worst": "no_data",
+        "components": [
+          {
+            "id": "sc_deployments_late_parts",
+            "value": "No data",
+            "status": "No data",
+            "hasTarget": true,
+            "hasAsOf": true,
+            "hasTrend": true
+          },
+          {
+            "id": "sc_inventory_days_on_hand",
+            "value": "No data",
+            "status": "No data",
+            "hasTarget": true,
+            "hasAsOf": true,
+            "hasTrend": true
+          }
+        ],
+        "supporting": 5
+      },
+      {
+        "team": "finance",
+        "worst": "no_data",
+        "components": [
+          {
+            "id": "fin_close_days",
+            "value": "No data",
+            "status": "No data",
+            "hasTarget": true,
+            "hasAsOf": true,
+            "hasTrend": true
+          },
+          {
+            "id": "fin_commitment_cash_check",
+            "value": "No data",
+            "status": "No data",
+            "hasTarget": true,
+            "hasAsOf": true,
+            "hasTrend": true
+          }
+        ],
+        "supporting": 0
+      }
+    ],
+    "statusWordsOnPage": [
+      "27 no data",
+      "No data",
+      "Worst: No data"
+    ],
+    "companyCells": [
+      "CARR signed (total) = No data [No data]",
+      "Expansion share of new CARR = No data [No data]"
+    ],
+    "offPlanCards": 0,
+    "offPlanText": "Nothing off plan reported.27 of 27 metrics have no data, so they cannot show as off plan. An empty list here is not a clean bill of health.Leaders' off-plan table: manual/off_plan_items.csv has no usable rows on or before 2026-12-30.",
+    "focusItems": [
+      "L1-BLIND",
+      "L2-BLIND-EXP",
+      "L3-BLIND",
+      "L3-TARGETS",
+      "L5-BLIND"
+    ],
+    "focusTags": [
+      "FACT",
+      "JUDGMENT"
+    ],
+    "dqCards": [
+      "sources",
+      "CRM fields on expansion deals",
+      "CRM fields on late-stage deals",
+      "Supplier lead-time coverage",
+      "Reorder-point coverage",
+      "no-data",
+      "last-checked"
+    ],
+    "lastCheckedHeading": "Last checked Dec 21-28, 2026, not re-verified",
+    "banner": "No live data yetAll 27 metrics show no data. Nothing on this page is a measured number. Each tile names the source it is waiting for.",
+    "chipBg": "rgb(233, 236, 240)",
+    "bodyBg": "rgb(244, 245, 247)"
+  },
+  {
+    "name": "real",
+    "viewport": "desktop",
+    "scheme": "dark",
+    "url": "http://127.0.0.1:8765/site/",
+    "screenshot": "real_desktop_dark.png",
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": [],
+    "externalRequests": [],
+    "requests": [
+      "http://127.0.0.1:8765/site/",
+      "http://127.0.0.1:8765/site/app.css",
+      "http://127.0.0.1:8765/site/app.js",
+      "http://127.0.0.1:8765/data/latest.json",
+      "http://127.0.0.1:8765/data/focus/latest.json"
+    ],
+    "overflow": false,
+    "overflowWhenAllOpen": false,
+    "scrollWidth": 1280,
+    "innerWidth": 1280,
+    "elementsPastRightEdge": 0,
+    "tiles": [
+      {
+        "team": "ops",
+        "worst": "no_data",
+        "components": [
+          {
+            "id": "ops_on_time_deployments",
+            "value": "No data",
+            "status": "No data",
+            "hasTarget": true,
+            "hasAsOf": true,
+            "hasTrend": true
+          },
+          {
+            "id": "ops_delivered_paid_revenue",
+            "value": "No data",
+            "status": "No data",
+            "hasTarget": true,
+            "hasAsOf": true,
+            "hasTrend": true
+          }
+        ],
+        "supporting": 3
+      },
+      {
+        "team": "service_delivery",
+        "worst": "no_data",
+        "components": [
+          {
+            "id": "sd_would_recommend_share",
+            "value": "No data",
+            "status": "No data",
+            "hasTarget": true,
+            "hasAsOf": true,
+            "hasTrend": true
+          },
+          {
+            "id": "sd_fleet_availability",
+            "value": "No data",
+            "status": "No data",
+            "hasTarget": true,
+            "hasAsOf": true,
+            "hasTrend": true
+          }
+        ],
+        "supporting": 1
+      },
+      {
+        "team": "production",
+        "worst": "no_data",
+        "components": [
+          {
+            "id": "prod_robots_ready_early",
+            "value": "No data",
+            "status": "No data",
+            "hasTarget": true,
+            "hasAsOf": true,
+            "hasTrend": true
+          }
+        ],
+        "supporting": 0
+      },
+      {
+        "team": "quality",
+        "worst": "no_data",
+        "components": [
+          {
+            "id": "qual_expansion_lost_to_quality",
+            "value": "No data",
+            "status": "No data",
+            "hasTarget": true,
+            "hasAsOf": true,
+            "hasTrend": true
+          },
+          {
+            "id": "qual_carrier_mod_gates_off_schedule",
+            "value": "No data",
+            "status": "No data",
+            "hasTarget": true,
+            "hasAsOf": true,
+            "hasTrend": true
+          }
+        ],
+        "supporting": 0
+      },
+      {
+        "team": "supply_chain",
+        "worst": "no_data",
+        "components": [
+          {
+            "id": "sc_deployments_late_parts",
+            "value": "No data",
+            "status": "No data",
+            "hasTarget": true,
+            "hasAsOf": true,
+            "hasTrend": true
+          },
+          {
+            "id": "sc_inventory_days_on_hand",
+            "value": "No data",
+            "status": "No data",
+            "hasTarget": true,
+            "hasAsOf": true,
+            "hasTrend": true
+          }
+        ],
+        "supporting": 5
+      },
+      {
+        "team": "finance",
+        "worst": "no_data",
+        "components": [
+          {
+            "id": "fin_close_days",
+            "value": "No data",
+            "status": "No data",
+            "hasTarget": true,
+            "hasAsOf": true,
+            "hasTrend": true
+          },
+          {
+            "id": "fin_commitment_cash_check",
+            "value": "No data",
+            "status": "No data",
+            "hasTarget": true,
+            "hasAsOf": true,
+            "hasTrend": true
+          }
+        ],
+        "supporting": 0
+      }
+    ],
+    "statusWordsOnPage": [
+      "27 no data",
+      "No data",
+      "Worst: No data"
+    ],
+    "companyCells": [
+      "CARR signed (total) = No data [No data]",
+      "Expansion share of new CARR = No data [No data]"
+    ],
+    "offPlanCards": 0,
+    "offPlanText": "Nothing off plan reported.27 of 27 metrics have no data, so they cannot show as off plan. An empty list here is not a clean bill of health.Leaders' off-plan table: manual/off_plan_items.csv has no usable rows on or before 2026-12-30.",
+    "focusItems": [
+      "L1-BLIND",
+      "L2-BLIND-EXP",
+      "L3-BLIND",
+      "L3-TARGETS",
+      "L5-BLIND"
+    ],
+    "focusTags": [
+      "FACT",
+      "JUDGMENT"
+    ],
+    "dqCards": [
+      "sources",
+      "CRM fields on expansion deals",
+      "CRM fields on late-stage deals",
+      "Supplier lead-time coverage",
+      "Reorder-point coverage",
+      "no-data",
+      "last-checked"
+    ],
+    "lastCheckedHeading": "Last checked Dec 21-28, 2026, not re-verified",
+    "banner": "No live data yetAll 27 metrics show no data. Nothing on this page is a measured number. Each tile names the source it is waiting for.",
+    "chipBg": "rgb(36, 42, 51)",
+    "bodyBg": "rgb(14, 17, 21)"
+  },
+  {
+    "name": "synthetic_mixed",
+    "viewport": "phone",
+    "scheme": "light",
+    "url": "http://127.0.0.1:8766/site/",
+    "screenshot": "synthetic_mixed_phone_light.png",
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": [],
+    "externalRequests": [],
+    "requests": [
+      "http://127.0.0.1:8766/site/",
+      "http://127.0.0.1:8766/site/app.css",
+      "http://127.0.0.1:8766/site/app.js",
+      "http://127.0.0.1:8766/data/latest.json",
+      "http://127.0.0.1:8766/data/focus/latest.json"
+    ],
+    "overflow": false,
+    "overflowWhenAllOpen": false,
+    "scrollWidth": 390,
+    "innerWidth": 390,
+    "elementsPastRightEdge": 1,
+    "tiles": [
+      {
+        "team": "ops",
+        "worst": "red",
+        "components": [
+          {
+            "id": "ops_on_time_deployments",
+            "value": "66.7%",
+            "status": "Off target",
+            "hasTarget": true,
+            "hasAsOf": true,
+            "hasTrend": true
+          },
+          {
+            "id": "ops_delivered_paid_revenue",
+            "value": "$2,000",
+            "status": "On target",
+            "hasTarget": true,
+            "hasAsOf": true,
+            "hasTrend": true
+          }
+        ],
+        "supporting": 3
+      },
+      {
+        "team": "service_delivery",
+        "worst": "red",
+        "components": [
+          {
+            "id": "sd_would_recommend_share",
+            "value": "75.0%",
+            "status": "At risk",
+            "hasTarget": true,
+            "hasAsOf": true,
+            "hasTrend": true
+          },
+          {
+            "id": "sd_fleet_availability",
+            "value": "98.0%",
+            "status": "Off target",
+            "hasTarget": true,
+            "hasAsOf": true,
+            "hasTrend": true
+          }
+        ],
+        "supporting": 1
+      },
+      {
+        "team": "production",
+        "worst": "red",
+        "components": [
+          {
+            "id": "prod_robots_ready_early",
+            "value": "50.0%",
+            "status": "Off target",
+            "hasTarget": true,
+            "hasAsOf": true,
+            "hasTrend": true
+          }
+        ],
+        "supporting": 0
+      },
+      {
+        "team": "quality",
+        "worst": "red",
+        "components": [
+          {
+            "id": "qual_expansion_lost_to_quality",
+            "value": "1",
+            "status": "Off target",
+            "hasTarget": true,
+            "hasAsOf": true,
+            "hasTrend": true
+          },
+          {
+            "id": "qual_carrier_mod_gates_off_schedule",
+            "value": "1",
+            "status": "Off target",
+            "hasTarget": true,
+            "hasAsOf": true,
+            "hasTrend": true
+          }
+        ],
+        "supporting": 0
+      },
+      {
+        "team": "supply_chain",
+        "worst": "red",
+        "components": [
+          {
+            "id": "sc_deployments_late_parts",
+            "value": "1",
+            "status": "Off target",
+            "hasTarget": true,
+            "hasAsOf": true,
+            "hasTrend": true
+          },
+          {
+            "id": "sc_inventory_days_on_hand",
+            "value": "40 days",
+            "status": "On target",
+            "hasTarget": true,
+            "hasAsOf": true,
+            "hasTrend": true
+          }
+        ],
+        "supporting": 5
+      },
+      {
+        "team": "finance",
+        "worst": "green",
+        "components": [
+          {
+            "id": "fin_close_days",
+            "value": "9 days",
+            "status": "On target",
+            "hasTarget": true,
+            "hasAsOf": true,
+            "hasTrend": true
+          },
+          {
+            "id": "fin_commitment_cash_check",
+            "value": "100.0%",
+            "status": "On target",
+            "hasTarget": true,
+            "hasAsOf": true,
+            "hasTrend": true
+          }
+        ],
+        "supporting": 0
+      }
+    ],
+    "statusWordsOnPage": [
+      "1 at risk",
+      "11 target not set",
+      "2 no data",
+      "4 on target",
+      "9 off target",
+      "At risk",
+      "Current",
+      "Has a stale input",
+      "No data",
+      "No target set",
+      "Off target",
+      "On target",
+      "Stale",
+      "Target not set",
+      "Worst: Off target",
+      "Worst: On target"
+    ],
+    "companyCells": [
+      "CARR signed (total) = $800 [Off target]",
+      "Expansion share of new CARR = 50.0% [Off target]"
+    ],
+    "offPlanCards": 10,
+    "offPlanText": "CARR signed (total): $800 vs target $37,400,000 by 2027-12-31Off targetOwnerOwner not set (Sales owns signing; owner not named in the source prompt)Graded as80.0% of plan-to-date ($1,000 for 2027-03)ImpactNot entered by the ownerFixNot entered by the ownerTren",
+    "focusItems": [
+      "L1-LATE",
+      "L1-PARTS",
+      "L1-ROBOTS",
+      "L1-QUALITY",
+      "L1-FLEET",
+      "L1-SITE-NO",
+      "L2-CARR",
+      "L2-MIX"
+    ],
+    "focusTags": [
+      "FACT",
+      "JUDGMENT"
+    ],
+    "dqCards": [
+      "sources",
+      "CRM fields on expansion deals",
+      "CRM fields on late-stage deals",
+      "Supplier lead-time coverage",
+      "Reorder-point coverage",
+      "no-data"
+    ],
+    "lastCheckedHeading": null,
+    "banner": "2 of 27 metrics have no dataA metric with no data cannot show as off target. See Data quality for each one and its source.",
+    "chipBg": "rgb(253, 227, 224)",
+    "bodyBg": "rgb(244, 245, 247)"
+  },
+  {
+    "name": "synthetic_mixed",
+    "viewport": "phone",
+    "scheme": "dark",
+    "url": "http://127.0.0.1:8766/site/",
+    "screenshot": "synthetic_mixed_phone_dark.png",
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": [],
+    "externalRequests": [],
+    "requests": [
+      "http://127.0.0.1:8766/site/",
+      "http://127.0.0.1:8766/site/app.css",
+      "http://127.0.0.1:8766/site/app.js",
+      "http://127.0.0.1:8766/data/latest.json",
+      "http://127.0.0.1:8766/data/focus/latest.json"
+    ],
+    "overflow": false,
+    "overflowWhenAllOpen": false,
+    "scrollWidth": 390,
+    "innerWidth": 390,
+    "elementsPastRightEdge": 1,
+    "tiles": [
+      {
+        "team": "ops",
+        "worst": "red",
+        "components": [
+          {
+            "id": "ops_on_time_deployments",
+            "value": "66.7%",
+            "status": "Off target",
+            "hasTarget": true,
+            "hasAsOf": true,
+            "hasTrend": true
+          },
+          {
+            "id": "ops_delivered_paid_revenue",
+            "value": "$2,000",
+            "status": "On target",
+            "hasTarget": true,
+            "hasAsOf": true,
+            "hasTrend": true
+          }
+        ],
+        "supporting": 3
+      },
+      {
+        "team": "service_delivery",
+        "worst": "red",
+        "components": [
+          {
+            "id": "sd_would_recommend_share",
+            "value": "75.0%",
+            "status": "At risk",
+            "hasTarget": true,
+            "hasAsOf": true,
+            "hasTrend": true
+          },
+          {
+            "id": "sd_fleet_availability",
+            "value": "98.0%",
+            "status": "Off target",
+            "hasTarget": true,
+            "hasAsOf": true,
+            "hasTrend": true
+          }
+        ],
+        "supporting": 1
+      },
+      {
+        "team": "production",
+        "worst": "red",
+        "components": [
+          {
+            "id": "prod_robots_ready_early",
+            "value": "50.0%",
+            "status": "Off target",
+            "hasTarget": true,
+            "hasAsOf": true,
+            "hasTrend": true
+          }
+        ],
+        "supporting": 0
+      },
+      {
+        "team": "quality",
+        "worst": "red",
+        "components": [
+          {
+            "id": "qual_expansion_lost_to_quality",
+            "value": "1",
+            "status": "Off target",
+            "hasTarget": true,
+            "hasAsOf": true,
+            "hasTrend": true
+          },
+          {
+            "id": "qual_carrier_mod_gates_off_schedule",
+            "value": "1",
+            "status": "Off target",
+            "hasTarget": true,
+            "hasAsOf": true,
+            "hasTrend": true
+          }
+        ],
+        "supporting": 0
+      },
+      {
+        "team": "supply_chain",
+        "worst": "red",
+        "components": [
+          {
+            "id": "sc_deployments_late_parts",
+            "value": "1",
+            "status": "Off target",
+            "hasTarget": true,
+            "hasAsOf": true,
+            "hasTrend": true
+          },
+          {
+            "id": "sc_inventory_days_on_hand",
+            "value": "40 days",
+            "status": "On target",
+            "hasTarget": true,
+            "hasAsOf": true,
+            "hasTrend": true
+          }
+        ],
+        "supporting": 5
+      },
+      {
+        "team": "finance",
+        "worst": "green",
+        "components": [
+          {
+            "id": "fin_close_days",
+            "value": "9 days",
+            "status": "On target",
+            "hasTarget": true,
+            "hasAsOf": true,
+            "hasTrend": true
+          },
+          {
+            "id": "fin_commitment_cash_check",
+            "value": "100.0%",
+            "status": "On target",
+            "hasTarget": true,
+            "hasAsOf": true,
+            "hasTrend": true
+          }
+        ],
+        "supporting": 0
+      }
+    ],
+    "statusWordsOnPage": [
+      "1 at risk",
+      "11 target not set",
+      "2 no data",
+      "4 on target",
+      "9 off target",
+      "At risk",
+      "Current",
+      "Has a stale input",
+      "No data",
+      "No target set",
+      "Off target",
+      "On target",
+      "Stale",
+      "Target not set",
+      "Worst: Off target",
+      "Worst: On target"
+    ],
+    "companyCells": [
+      "CARR signed (total) = $800 [Off target]",
+      "Expansion share of new CARR = 50.0% [Off target]"
+    ],
+    "offPlanCards": 10,
+    "offPlanText": "CARR signed (total): $800 vs target $37,400,000 by 2027-12-31Off targetOwnerOwner not set (Sales owns signing; owner not named in the source prompt)Graded as80.0% of plan-to-date ($1,000 for 2027-03)ImpactNot entered by the ownerFixNot entered by the ownerTren",
+    "focusItems": [
+      "L1-LATE",
+      "L1-PARTS",
+      "L1-ROBOTS",
+      "L1-QUALITY",
+      "L1-FLEET",
+      "L1-SITE-NO",
+      "L2-CARR",
+      "L2-MIX"
+    ],
+    "focusTags": [
+      "FACT",
+      "JUDGMENT"
+    ],
+    "dqCards": [
+      "sources",
+      "CRM fields on expansion deals",
+      "CRM fields on late-stage deals",
+      "Supplier lead-time coverage",
+      "Reorder-point coverage",
+      "no-data"
+    ],
+    "lastCheckedHeading": null,
+    "banner": "2 of 27 metrics have no dataA metric with no data cannot show as off target. See Data quality for each one and its source.",
+    "chipBg": "rgb(61, 22, 20)",
+    "bodyBg": "rgb(14, 17, 21)"
+  },
+  {
+    "name": "synthetic_mixed",
+    "viewport": "desktop",
+    "scheme": "light",
+    "url": "http://127.0.0.1:8766/site/",
+    "screenshot": "synthetic_mixed_desktop_light.png",
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": [],
+    "externalRequests": [],
+    "requests": [
+      "http://127.0.0.1:8766/site/",
+      "http://127.0.0.1:8766/site/app.css",
+      "http://127.0.0.1:8766/site/app.js",
+      "http://127.0.0.1:8766/data/latest.json",
+      "http://127.0.0.1:8766/data/focus/latest.json"
+    ],
+    "overflow": false,
+    "overflowWhenAllOpen": false,
+    "scrollWidth": 1280,
+    "innerWidth": 1280,
+    "elementsPastRightEdge": 0,
+    "tiles": [
+      {
+        "team": "ops",
+        "worst": "red",
+        "components": [
+          {
+            "id": "ops_on_time_deployments",
+            "value": "66.7%",
+            "status": "Off target",
+            "hasTarget": true,
+            "hasAsOf": true,
+            "hasTrend": true
+          },
+          {
+            "id": "ops_delivered_paid_revenue",
+            "value": "$2,000",
+            "status": "On target",
+            "hasTarget": true,
+            "hasAsOf": true,
+            "hasTrend": true
+          }
+        ],
+        "supporting": 3
+      },
+      {
+        "team": "service_delivery",
+        "worst": "red",
+        "components": [
+          {
+            "id": "sd_would_recommend_share",
+            "value": "75.0%",
+            "status": "At risk",
+            "hasTarget": true,
+            "hasAsOf": true,
+            "hasTrend": true
+          },
+          {
+            "id": "sd_fleet_availability",
+            "value": "98.0%",
+            "status": "Off target",
+            "hasTarget": true,
+            "hasAsOf": true,
+            "hasTrend": true
+          }
+        ],
+        "supporting": 1
+      },
+      {
+        "team": "production",
+        "worst": "red",
+        "components": [
+          {
+            "id": "prod_robots_ready_early",
+            "value": "50.0%",
+            "status": "Off target",
+            "hasTarget": true,
+            "hasAsOf": true,
+            "hasTrend": true
+          }
+        ],
+        "supporting": 0
+      },
+      {
+        "team": "quality",
+        "worst": "red",
+        "components": [
+          {
+            "id": "qual_expansion_lost_to_quality",
+            "value": "1",
+            "status": "Off target",
+            "hasTarget": true,
+            "hasAsOf": true,
+            "hasTrend": true
+          },
+          {
+            "id": "qual_carrier_mod_gates_off_schedule",
+            "value": "1",
+            "status": "Off target",
+            "hasTarget": true,
+            "hasAsOf": true,
+            "hasTrend": true
+          }
+        ],
+        "supporting": 0
+      },
+      {
+        "team": "supply_chain",
+        "worst": "red",
+        "components": [
+          {
+            "id": "sc_deployments_late_parts",
+            "value": "1",
+            "status": "Off target",
+            "hasTarget": true,
+            "hasAsOf": true,
+            "hasTrend": true
+          },
+          {
+            "id": "sc_inventory_days_on_hand",
+            "value": "40 days",
+            "status": "On target",
+            "hasTarget": true,
+            "hasAsOf": true,
+            "hasTrend": true
+          }
+        ],
+        "supporting": 5
+      },
+      {
+        "team": "finance",
+        "worst": "green",
+        "components": [
+          {
+            "id": "fin_close_days",
+            "value": "9 days",
+            "status": "On target",
+            "hasTarget": true,
+            "hasAsOf": true,
+            "hasTrend": true
+          },
+          {
+            "id": "fin_commitment_cash_check",
+            "value": "100.0%",
+            "status": "On target",
+            "hasTarget": true,
+            "hasAsOf": true,
+            "hasTrend": true
+          }
+        ],
+        "supporting": 0
+      }
+    ],
+    "statusWordsOnPage": [
+      "1 at risk",
+      "11 target not set",
+      "2 no data",
+      "4 on target",
+      "9 off target",
+      "At risk",
+      "Current",
+      "Has a stale input",
+      "No data",
+      "No target set",
+      "Off target",
+      "On target",
+      "Stale",
+      "Target not set",
+      "Worst: Off target",
+      "Worst: On target"
+    ],
+    "companyCells": [
+      "CARR signed (total) = $800 [Off target]",
+      "Expansion share of new CARR = 50.0% [Off target]"
+    ],
+    "offPlanCards": 10,
+    "offPlanText": "CARR signed (total): $800 vs target $37,400,000 by 2027-12-31Off targetOwnerOwner not set (Sales owns signing; owner not named in the source prompt)Graded as80.0% of plan-to-date ($1,000 for 2027-03)ImpactNot entered by the ownerFixNot entered by the ownerTren",
+    "focusItems": [
+      "L1-LATE",
+      "L1-PARTS",
+      "L1-ROBOTS",
+      "L1-QUALITY",
+      "L1-FLEET",
+      "L1-SITE-NO",
+      "L2-CARR",
+      "L2-MIX"
+    ],
+    "focusTags": [
+      "FACT",
+      "JUDGMENT"
+    ],
+    "dqCards": [
+      "sources",
+      "CRM fields on expansion deals",
+      "CRM fields on late-stage deals",
+      "Supplier lead-time coverage",
+      "Reorder-point coverage",
+      "no-data"
+    ],
+    "lastCheckedHeading": null,
+    "banner": "2 of 27 metrics have no dataA metric with no data cannot show as off target. See Data quality for each one and its source.",
+    "chipBg": "rgb(253, 227, 224)",
+    "bodyBg": "rgb(244, 245, 247)"
+  },
+  {
+    "name": "synthetic_mixed",
+    "viewport": "desktop",
+    "scheme": "dark",
+    "url": "http://127.0.0.1:8766/site/",
+    "screenshot": "synthetic_mixed_desktop_dark.png",
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": [],
+    "externalRequests": [],
+    "requests": [
+      "http://127.0.0.1:8766/site/",
+      "http://127.0.0.1:8766/site/app.css",
+      "http://127.0.0.1:8766/site/app.js",
+      "http://127.0.0.1:8766/data/latest.json",
+      "http://127.0.0.1:8766/data/focus/latest.json"
+    ],
+    "overflow": false,
+    "overflowWhenAllOpen": false,
+    "scrollWidth": 1280,
+    "innerWidth": 1280,
+    "elementsPastRightEdge": 0,
+    "tiles": [
+      {
+        "team": "ops",
+        "worst": "red",
+        "components": [
+          {
+            "id": "ops_on_time_deployments",
+            "value": "66.7%",
+            "status": "Off target",
+            "hasTarget": true,
+            "hasAsOf": true,
+            "hasTrend": true
+          },
+          {
+            "id": "ops_delivered_paid_revenue",
+            "value": "$2,000",
+            "status": "On target",
+            "hasTarget": true,
+            "hasAsOf": true,
+            "hasTrend": true
+          }
+        ],
+        "supporting": 3
+      },
+      {
+        "team": "service_delivery",
+        "worst": "red",
+        "components": [
+          {
+            "id": "sd_would_recommend_share",
+            "value": "75.0%",
+            "status": "At risk",
+            "hasTarget": true,
+            "hasAsOf": true,
+            "hasTrend": true
+          },
+          {
+            "id": "sd_fleet_availability",
+            "value": "98.0%",
+            "status": "Off target",
+            "hasTarget": true,
+            "hasAsOf": true,
+            "hasTrend": true
+          }
+        ],
+        "supporting": 1
+      },
+      {
+        "team": "production",
+        "worst": "red",
+        "components": [
+          {
+            "id": "prod_robots_ready_early",
+            "value": "50.0%",
+            "status": "Off target",
+            "hasTarget": true,
+            "hasAsOf": true,
+            "hasTrend": true
+          }
+        ],
+        "supporting": 0
+      },
+      {
+        "team": "quality",
+        "worst": "red",
+        "components": [
+          {
+            "id": "qual_expansion_lost_to_quality",
+            "value": "1",
+            "status": "Off target",
+            "hasTarget": true,
+            "hasAsOf": true,
+            "hasTrend": true
+          },
+          {
+            "id": "qual_carrier_mod_gates_off_schedule",
+            "value": "1",
+            "status": "Off target",
+            "hasTarget": true,
+            "hasAsOf": true,
+            "hasTrend": true
+          }
+        ],
+        "supporting": 0
+      },
+      {
+        "team": "supply_chain",
+        "worst": "red",
+        "components": [
+          {
+            "id": "sc_deployments_late_parts",
+            "value": "1",
+            "status": "Off target",
+            "hasTarget": true,
+            "hasAsOf": true,
+            "hasTrend": true
+          },
+          {
+            "id": "sc_inventory_days_on_hand",
+            "value": "40 days",
+            "status": "On target",
+            "hasTarget": true,
+            "hasAsOf": true,
+            "hasTrend": true
+          }
+        ],
+        "supporting": 5
+      },
+      {
+        "team": "finance",
+        "worst": "green",
+        "components": [
+          {
+            "id": "fin_close_days",
+            "value": "9 days",
+            "status": "On target",
+            "hasTarget": true,
+            "hasAsOf": true,
+            "hasTrend": true
+          },
+          {
+            "id": "fin_commitment_cash_check",
+            "value": "100.0%",
+            "status": "On target",
+            "hasTarget": true,
+            "hasAsOf": true,
+            "hasTrend": true
+          }
+        ],
+        "supporting": 0
+      }
+    ],
+    "statusWordsOnPage": [
+      "1 at risk",
+      "11 target not set",
+      "2 no data",
+      "4 on target",
+      "9 off target",
+      "At risk",
+      "Current",
+      "Has a stale input",
+      "No data",
+      "No target set",
+      "Off target",
+      "On target",
+      "Stale",
+      "Target not set",
+      "Worst: Off target",
+      "Worst: On target"
+    ],
+    "companyCells": [
+      "CARR signed (total) = $800 [Off target]",
+      "Expansion share of new CARR = 50.0% [Off target]"
+    ],
+    "offPlanCards": 10,
+    "offPlanText": "CARR signed (total): $800 vs target $37,400,000 by 2027-12-31Off targetOwnerOwner not set (Sales owns signing; owner not named in the source prompt)Graded as80.0% of plan-to-date ($1,000 for 2027-03)ImpactNot entered by the ownerFixNot entered by the ownerTren",
+    "focusItems": [
+      "L1-LATE",
+      "L1-PARTS",
+      "L1-ROBOTS",
+      "L1-QUALITY",
+      "L1-FLEET",
+      "L1-SITE-NO",
+      "L2-CARR",
+      "L2-MIX"
+    ],
+    "focusTags": [
+      "FACT",
+      "JUDGMENT"
+    ],
+    "dqCards": [
+      "sources",
+      "CRM fields on expansion deals",
+      "CRM fields on late-stage deals",
+      "Supplier lead-time coverage",
+      "Reorder-point coverage",
+      "no-data"
+    ],
+    "lastCheckedHeading": null,
+    "banner": "2 of 27 metrics have no dataA metric with no data cannot show as off target. See Data quality for each one and its source.",
+    "chipBg": "rgb(61, 22, 20)",
+    "bodyBg": "rgb(14, 17, 21)"
+  },
+  {
+    "name": "synthetic_not_graded",
+    "viewport": "phone",
+    "scheme": "light",
+    "url": "http://127.0.0.1:8767/site/",
+    "screenshot": "synthetic_not_graded_phone_light.png",
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": [],
+    "externalRequests": [],
+    "requests": [
+      "http://127.0.0.1:8767/site/",
+      "http://127.0.0.1:8767/site/app.css",
+      "http://127.0.0.1:8767/site/app.js",
+      "http://127.0.0.1:8767/data/latest.json",
+      "http://127.0.0.1:8767/data/focus/latest.json"
+    ],
+    "overflow": false,
+    "overflowWhenAllOpen": false,
+    "scrollWidth": 390,
+    "innerWidth": 390,
+    "elementsPastRightEdge": 1,
+    "tiles": [
+      {
+        "team": "ops",
+        "worst": "no_data",
+        "components": [
+          {
+            "id": "ops_on_time_deployments",
+            "value": "No data",
+            "status": "No data",
+            "hasTarget": true,
+            "hasAsOf": true,
+            "hasTrend": true
+          },
+          {
+            "id": "ops_delivered_paid_revenue",
+            "value": "No data",
+            "status": "No data",
+            "hasTarget": true,
+            "hasAsOf": true,
+            "hasTrend": true
+          }
+        ],
+        "supporting": 3
+      },
+      {
+        "team": "service_delivery",
+        "worst": "no_data",
+        "components": [
+          {
+            "id": "sd_would_recommend_share",
+            "value": "No data",
+            "status": "No data",
+            "hasTarget": true,
+            "hasAsOf": true,
+            "hasTrend": true
+          },
+          {
+            "id": "sd_fleet_availability",
+            "value": "No data",
+            "status": "No data",
+            "hasTarget": true,
+            "hasAsOf": true,
+            "hasTrend": true
+          }
+        ],
+        "supporting": 1
+      },
+      {
+        "team": "production",
+        "worst": "no_data",
+        "components": [
+          {
+            "id": "prod_robots_ready_early",
+            "value": "No data",
+            "status": "No data",
+            "hasTarget": true,
+            "hasAsOf": true,
+            "hasTrend": true
+          }
+        ],
+        "supporting": 0
+      },
+      {
+        "team": "quality",
+        "worst": "no_data",
+        "components": [
+          {
+            "id": "qual_expansion_lost_to_quality",
+            "value": "No data",
+            "status": "No data",
+            "hasTarget": true,
+            "hasAsOf": true,
+            "hasTrend": true
+          },
+          {
+            "id": "qual_carrier_mod_gates_off_schedule",
+            "value": "No data",
+            "status": "No data",
+            "hasTarget": true,
+            "hasAsOf": true,
+            "hasTrend": true
+          }
+        ],
+        "supporting": 0
+      },
+      {
+        "team": "supply_chain",
+        "worst": "no_data",
+        "components": [
+          {
+            "id": "sc_deployments_late_parts",
+            "value": "No data",
+            "status": "No data",
+            "hasTarget": true,
+            "hasAsOf": true,
+            "hasTrend": true
+          },
+          {
+            "id": "sc_inventory_days_on_hand",
+            "value": "No data",
+            "status": "No data",
+            "hasTarget": true,
+            "hasAsOf": true,
+            "hasTrend": true
+          }
+        ],
+        "supporting": 5
+      },
+      {
+        "team": "finance",
+        "worst": "no_data",
+        "components": [
+          {
+            "id": "fin_close_days",
+            "value": "No data",
+            "status": "No data",
+            "hasTarget": true,
+            "hasAsOf": true,
+            "hasTrend": true
+          },
+          {
+            "id": "fin_commitment_cash_check",
+            "value": "No data",
+            "status": "No data",
+            "hasTarget": true,
+            "hasAsOf": true,
+            "hasTrend": true
+          }
+        ],
+        "supporting": 0
+      }
+    ],
+    "statusWordsOnPage": [
+      "1 not graded",
+      "26 no data",
+      "Current",
+      "No data",
+      "Not graded",
+      "Worst: No data"
+    ],
+    "companyCells": [
+      "CARR signed (total) = $5,000,000 [Not graded]",
+      "Expansion share of new CARR = No data [No data]"
+    ],
+    "offPlanCards": 0,
+    "offPlanText": "Nothing off plan reported.26 of 27 metrics have no data, so they cannot show as off plan. An empty list here is not a clean bill of health.1 metric cannot be graded yet (target not set, or not graded).Leaders' off-plan table: manual/off_plan_items.csv has no u",
+    "focusItems": [
+      "L1-BLIND",
+      "L2-BLIND-EXP",
+      "L3-BLIND",
+      "L3-TARGETS",
+      "L5-BLIND"
+    ],
+    "focusTags": [
+      "FACT",
+      "JUDGMENT"
+    ],
+    "dqCards": [
+      "sources",
+      "CRM fields on expansion deals",
+      "CRM fields on late-stage deals",
+      "Supplier lead-time coverage",
+      "Reorder-point coverage",
+      "no-data"
+    ],
+    "lastCheckedHeading": null,
+    "banner": "26 of 27 metrics have no dataA metric with no data cannot show as off target. See Data quality for each one and its source.",
+    "chipBg": "rgb(239, 229, 250)",
+    "bodyBg": "rgb(244, 245, 247)"
+  },
+  {
+    "name": "synthetic_not_graded",
+    "viewport": "phone",
+    "scheme": "dark",
+    "url": "http://127.0.0.1:8767/site/",
+    "screenshot": "synthetic_not_graded_phone_dark.png",
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": [],
+    "externalRequests": [],
+    "requests": [
+      "http://127.0.0.1:8767/site/",
+      "http://127.0.0.1:8767/site/app.css",
+      "http://127.0.0.1:8767/site/app.js",
+      "http://127.0.0.1:8767/data/latest.json",
+      "http://127.0.0.1:8767/data/focus/latest.json"
+    ],
+    "overflow": false,
+    "overflowWhenAllOpen": false,
+    "scrollWidth": 390,
+    "innerWidth": 390,
+    "elementsPastRightEdge": 1,
+    "tiles": [
+      {
+        "team": "ops",
+        "worst": "no_data",
+        "components": [
+          {
+            "id": "ops_on_time_deployments",
+            "value": "No data",
+            "status": "No data",
+            "hasTarget": true,
+            "hasAsOf": true,
+            "hasTrend": true
+          },
+          {
+            "id": "ops_delivered_paid_revenue",
+            "value": "No data",
+            "status": "No data",
+            "hasTarget": true,
+            "hasAsOf": true,
+            "hasTrend": true
+          }
+        ],
+        "supporting": 3
+      },
+      {
+        "team": "service_delivery",
+        "worst": "no_data",
+        "components": [
+          {
+            "id": "sd_would_recommend_share",
+            "value": "No data",
+            "status": "No data",
+            "hasTarget": true,
+            "hasAsOf": true,
+            "hasTrend": true
+          },
+          {
+            "id": "sd_fleet_availability",
+            "value": "No data",
+            "status": "No data",
+            "hasTarget": true,
+            "hasAsOf": true,
+            "hasTrend": true
+          }
+        ],
+        "supporting": 1
+      },
+      {
+        "team": "production",
+        "worst": "no_data",
+        "components": [
+          {
+            "id": "prod_robots_ready_early",
+            "value": "No data",
+            "status": "No data",
+            "hasTarget": true,
+            "hasAsOf": true,
+            "hasTrend": true
+          }
+        ],
+        "supporting": 0
+      },
+      {
+        "team": "quality",
+        "worst": "no_data",
+        "components": [
+          {
+            "id": "qual_expansion_lost_to_quality",
+            "value": "No data",
+            "status": "No data",
+            "hasTarget": true,
+            "hasAsOf": true,
+            "hasTrend": true
+          },
+          {
+            "id": "qual_carrier_mod_gates_off_schedule",
+            "value": "No data",
+            "status": "No data",
+            "hasTarget": true,
+            "hasAsOf": true,
+            "hasTrend": true
+          }
+        ],
+        "supporting": 0
+      },
+      {
+        "team": "supply_chain",
+        "worst": "no_data",
+        "components": [
+          {
+            "id": "sc_deployments_late_parts",
+            "value": "No data",
+            "status": "No data",
+            "hasTarget": true,
+            "hasAsOf": true,
+            "hasTrend": true
+          },
+          {
+            "id": "sc_inventory_days_on_hand",
+            "value": "No data",
+            "status": "No data",
+            "hasTarget": true,
+            "hasAsOf": true,
+            "hasTrend": true
+          }
+        ],
+        "supporting": 5
+      },
+      {
+        "team": "finance",
+        "worst": "no_data",
+        "components": [
+          {
+            "id": "fin_close_days",
+            "value": "No data",
+            "status": "No data",
+            "hasTarget": true,
+            "hasAsOf": true,
+            "hasTrend": true
+          },
+          {
+            "id": "fin_commitment_cash_check",
+            "value": "No data",
+            "status": "No data",
+            "hasTarget": true,
+            "hasAsOf": true,
+            "hasTrend": true
+          }
+        ],
+        "supporting": 0
+      }
+    ],
+    "statusWordsOnPage": [
+      "1 not graded",
+      "26 no data",
+      "Current",
+      "No data",
+      "Not graded",
+      "Worst: No data"
+    ],
+    "companyCells": [
+      "CARR signed (total) = $5,000,000 [Not graded]",
+      "Expansion share of new CARR = No data [No data]"
+    ],
+    "offPlanCards": 0,
+    "offPlanText": "Nothing off plan reported.26 of 27 metrics have no data, so they cannot show as off plan. An empty list here is not a clean bill of health.1 metric cannot be graded yet (target not set, or not graded).Leaders' off-plan table: manual/off_plan_items.csv has no u",
+    "focusItems": [
+      "L1-BLIND",
+      "L2-BLIND-EXP",
+      "L3-BLIND",
+      "L3-TARGETS",
+      "L5-BLIND"
+    ],
+    "focusTags": [
+      "FACT",
+      "JUDGMENT"
+    ],
+    "dqCards": [
+      "sources",
+      "CRM fields on expansion deals",
+      "CRM fields on late-stage deals",
+      "Supplier lead-time coverage",
+      "Reorder-point coverage",
+      "no-data"
+    ],
+    "lastCheckedHeading": null,
+    "banner": "26 of 27 metrics have no dataA metric with no data cannot show as off target. See Data quality for each one and its source.",
+    "chipBg": "rgb(43, 29, 66)",
+    "bodyBg": "rgb(14, 17, 21)"
+  },
+  {
+    "name": "synthetic_not_graded",
+    "viewport": "desktop",
+    "scheme": "light",
+    "url": "http://127.0.0.1:8767/site/",
+    "screenshot": "synthetic_not_graded_desktop_light.png",
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": [],
+    "externalRequests": [],
+    "requests": [
+      "http://127.0.0.1:8767/site/",
+      "http://127.0.0.1:8767/site/app.css",
+      "http://127.0.0.1:8767/site/app.js",
+      "http://127.0.0.1:8767/data/latest.json",
+      "http://127.0.0.1:8767/data/focus/latest.json"
+    ],
+    "overflow": false,
+    "overflowWhenAllOpen": false,
+    "scrollWidth": 1280,
+    "innerWidth": 1280,
+    "elementsPastRightEdge": 0,
+    "tiles": [
+      {
+        "team": "ops",
+        "worst": "no_data",
+        "components": [
+          {
+            "id": "ops_on_time_deployments",
+            "value": "No data",
+            "status": "No data",
+            "hasTarget": true,
+            "hasAsOf": true,
+            "hasTrend": true
+          },
+          {
+            "id": "ops_delivered_paid_revenue",
+            "value": "No data",
+            "status": "No data",
+            "hasTarget": true,
+            "hasAsOf": true,
+            "hasTrend": true
+          }
+        ],
+        "supporting": 3
+      },
+      {
+        "team": "service_delivery",
+        "worst": "no_data",
+        "components": [
+          {
+            "id": "sd_would_recommend_share",
+            "value": "No data",
+            "status": "No data",
+            "hasTarget": true,
+            "hasAsOf": true,
+            "hasTrend": true
+          },
+          {
+            "id": "sd_fleet_availability",
+            "value": "No data",
+            "status": "No data",
+            "hasTarget": true,
+            "hasAsOf": true,
+            "hasTrend": true
+          }
+        ],
+        "supporting": 1
+      },
+      {
+        "team": "production",
+        "worst": "no_data",
+        "components": [
+          {
+            "id": "prod_robots_ready_early",
+            "value": "No data",
+            "status": "No data",
+            "hasTarget": true,
+            "hasAsOf": true,
+            "hasTrend": true
+          }
+        ],
+        "supporting": 0
+      },
+      {
+        "team": "quality",
+        "worst": "no_data",
+        "components": [
+          {
+            "id": "qual_expansion_lost_to_quality",
+            "value": "No data",
+            "status": "No data",
+            "hasTarget": true,
+            "hasAsOf": true,
+            "hasTrend": true
+          },
+          {
+            "id": "qual_carrier_mod_gates_off_schedule",
+            "value": "No data",
+            "status": "No data",
+            "hasTarget": true,
+            "hasAsOf": true,
+            "hasTrend": true
+          }
+        ],
+        "supporting": 0
+      },
+      {
+        "team": "supply_chain",
+        "worst": "no_data",
+        "components": [
+          {
+            "id": "sc_deployments_late_parts",
+            "value": "No data",
+            "status": "No data",
+            "hasTarget": true,
+            "hasAsOf": true,
+            "hasTrend": true
+          },
+          {
+            "id": "sc_inventory_days_on_hand",
+            "value": "No data",
+            "status": "No data",
+            "hasTarget": true,
+            "hasAsOf": true,
+            "hasTrend": true
+          }
+        ],
+        "supporting": 5
+      },
+      {
+        "team": "finance",
+        "worst": "no_data",
+        "components": [
+          {
+            "id": "fin_close_days",
+            "value": "No data",
+            "status": "No data",
+            "hasTarget": true,
+            "hasAsOf": true,
+            "hasTrend": true
+          },
+          {
+            "id": "fin_commitment_cash_check",
+            "value": "No data",
+            "status": "No data",
+            "hasTarget": true,
+            "hasAsOf": true,
+            "hasTrend": true
+          }
+        ],
+        "supporting": 0
+      }
+    ],
+    "statusWordsOnPage": [
+      "1 not graded",
+      "26 no data",
+      "Current",
+      "No data",
+      "Not graded",
+      "Worst: No data"
+    ],
+    "companyCells": [
+      "CARR signed (total) = $5,000,000 [Not graded]",
+      "Expansion share of new CARR = No data [No data]"
+    ],
+    "offPlanCards": 0,
+    "offPlanText": "Nothing off plan reported.26 of 27 metrics have no data, so they cannot show as off plan. An empty list here is not a clean bill of health.1 metric cannot be graded yet (target not set, or not graded).Leaders' off-plan table: manual/off_plan_items.csv has no u",
+    "focusItems": [
+      "L1-BLIND",
+      "L2-BLIND-EXP",
+      "L3-BLIND",
+      "L3-TARGETS",
+      "L5-BLIND"
+    ],
+    "focusTags": [
+      "FACT",
+      "JUDGMENT"
+    ],
+    "dqCards": [
+      "sources",
+      "CRM fields on expansion deals",
+      "CRM fields on late-stage deals",
+      "Supplier lead-time coverage",
+      "Reorder-point coverage",
+      "no-data"
+    ],
+    "lastCheckedHeading": null,
+    "banner": "26 of 27 metrics have no dataA metric with no data cannot show as off target. See Data quality for each one and its source.",
+    "chipBg": "rgb(239, 229, 250)",
+    "bodyBg": "rgb(244, 245, 247)"
+  },
+  {
+    "name": "synthetic_not_graded",
+    "viewport": "desktop",
+    "scheme": "dark",
+    "url": "http://127.0.0.1:8767/site/",
+    "screenshot": "synthetic_not_graded_desktop_dark.png",
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": [],
+    "externalRequests": [],
+    "requests": [
+      "http://127.0.0.1:8767/site/",
+      "http://127.0.0.1:8767/site/app.css",
+      "http://127.0.0.1:8767/site/app.js",
+      "http://127.0.0.1:8767/data/latest.json",
+      "http://127.0.0.1:8767/data/focus/latest.json"
+    ],
+    "overflow": false,
+    "overflowWhenAllOpen": false,
+    "scrollWidth": 1280,
+    "innerWidth": 1280,
+    "elementsPastRightEdge": 0,
+    "tiles": [
+      {
+        "team": "ops",
+        "worst": "no_data",
+        "components": [
+          {
+            "id": "ops_on_time_deployments",
+            "value": "No data",
+            "status": "No data",
+            "hasTarget": true,
+            "hasAsOf": true,
+            "hasTrend": true
+          },
+          {
+            "id": "ops_delivered_paid_revenue",
+            "value": "No data",
+            "status": "No data",
+            "hasTarget": true,
+            "hasAsOf": true,
+            "hasTrend": true
+          }
+        ],
+        "supporting": 3
+      },
+      {
+        "team": "service_delivery",
+        "worst": "no_data",
+        "components": [
+          {
+            "id": "sd_would_recommend_share",
+            "value": "No data",
+            "status": "No data",
+            "hasTarget": true,
+            "hasAsOf": true,
+            "hasTrend": true
+          },
+          {
+            "id": "sd_fleet_availability",
+            "value": "No data",
+            "status": "No data",
+            "hasTarget": true,
+            "hasAsOf": true,
+            "hasTrend": true
+          }
+        ],
+        "supporting": 1
+      },
+      {
+        "team": "production",
+        "worst": "no_data",
+        "components": [
+          {
+            "id": "prod_robots_ready_early",
+            "value": "No data",
+            "status": "No data",
+            "hasTarget": true,
+            "hasAsOf": true,
+            "hasTrend": true
+          }
+        ],
+        "supporting": 0
+      },
+      {
+        "team": "quality",
+        "worst": "no_data",
+        "components": [
+          {
+            "id": "qual_expansion_lost_to_quality",
+            "value": "No data",
+            "status": "No data",
+            "hasTarget": true,
+            "hasAsOf": true,
+            "hasTrend": true
+          },
+          {
+            "id": "qual_carrier_mod_gates_off_schedule",
+            "value": "No data",
+            "status": "No data",
+            "hasTarget": true,
+            "hasAsOf": true,
+            "hasTrend": true
+          }
+        ],
+        "supporting": 0
+      },
+      {
+        "team": "supply_chain",
+        "worst": "no_data",
+        "components": [
+          {
+            "id": "sc_deployments_late_parts",
+            "value": "No data",
+            "status": "No data",
+            "hasTarget": true,
+            "hasAsOf": true,
+            "hasTrend": true
+          },
+          {
+            "id": "sc_inventory_days_on_hand",
+            "value": "No data",
+            "status": "No data",
+            "hasTarget": true,
+            "hasAsOf": true,
+            "hasTrend": true
+          }
+        ],
+        "supporting": 5
+      },
+      {
+        "team": "finance",
+        "worst": "no_data",
+        "components": [
+          {
+            "id": "fin_close_days",
+            "value": "No data",
+            "status": "No data",
+            "hasTarget": true,
+            "hasAsOf": true,
+            "hasTrend": true
+          },
+          {
+            "id": "fin_commitment_cash_check",
+            "value": "No data",
+            "status": "No data",
+            "hasTarget": true,
+            "hasAsOf": true,
+            "hasTrend": true
+          }
+        ],
+        "supporting": 0
+      }
+    ],
+    "statusWordsOnPage": [
+      "1 not graded",
+      "26 no data",
+      "Current",
+      "No data",
+      "Not graded",
+      "Worst: No data"
+    ],
+    "companyCells": [
+      "CARR signed (total) = $5,000,000 [Not graded]",
+      "Expansion share of new CARR = No data [No data]"
+    ],
+    "offPlanCards": 0,
+    "offPlanText": "Nothing off plan reported.26 of 27 metrics have no data, so they cannot show as off plan. An empty list here is not a clean bill of health.1 metric cannot be graded yet (target not set, or not graded).Leaders' off-plan table: manual/off_plan_items.csv has no u",
+    "focusItems": [
+      "L1-BLIND",
+      "L2-BLIND-EXP",
+      "L3-BLIND",
+      "L3-TARGETS",
+      "L5-BLIND"
+    ],
+    "focusTags": [
+      "FACT",
+      "JUDGMENT"
+    ],
+    "dqCards": [
+      "sources",
+      "CRM fields on expansion deals",
+      "CRM fields on late-stage deals",
+      "Supplier lead-time coverage",
+      "Reorder-point coverage",
+      "no-data"
+    ],
+    "lastCheckedHeading": null,
+    "banner": "26 of 27 metrics have no dataA metric with no data cannot show as off target. See Data quality for each one and its source.",
+    "chipBg": "rgb(43, 29, 66)",
+    "bodyBg": "rgb(14, 17, 21)"
+  },
+  {
+    "name": "synthetic_trends",
+    "viewport": "phone",
+    "scheme": "light",
+    "url": "http://127.0.0.1:8768/site/",
+    "screenshot": "synthetic_trends_phone_light.png",
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": [],
+    "externalRequests": [],
+    "requests": [
+      "http://127.0.0.1:8768/site/",
+      "http://127.0.0.1:8768/site/app.css",
+      "http://127.0.0.1:8768/site/app.js",
+      "http://127.0.0.1:8768/data/latest.json",
+      "http://127.0.0.1:8768/data/focus/latest.json"
+    ],
+    "overflow": false,
+    "overflowWhenAllOpen": false,
+    "scrollWidth": 390,
+    "innerWidth": 390,
+    "elementsPastRightEdge": 1,
+    "tiles": [
+      {
+        "team": "ops",
+        "worst": "green",
+        "components": [
+          {
+            "id": "ops_on_time_deployments",
+            "value": "100.0%",
+            "status": "On target",
+            "hasTarget": true,
+            "hasAsOf": true,
+            "hasTrend": true
+          },
+          {
+            "id": "ops_delivered_paid_revenue",
+            "value": "$2,000",
+            "status": "On target",
+            "hasTarget": true,
+            "hasAsOf": true,
+            "hasTrend": true
+          }
+        ],
+        "supporting": 3
+      },
+      {
+        "team": "service_delivery",
+        "worst": "green",
+        "components": [
+          {
+            "id": "sd_would_recommend_share",
+            "value": "80.0%",
+            "status": "On target",
+            "hasTarget": true,
+            "hasAsOf": true,
+            "hasTrend": true
+          },
+          {
+            "id": "sd_fleet_availability",
+            "value": "99.0%",
+            "status": "On target",
+            "hasTarget": true,
+            "hasAsOf": true,
+            "hasTrend": true
+          }
+        ],
+        "supporting": 1
+      },
+      {
+        "team": "production",
+        "worst": "green",
+        "components": [
+          {
+            "id": "prod_robots_ready_early",
+            "value": "100.0%",
+            "status": "On target",
+            "hasTarget": true,
+            "hasAsOf": true,
+            "hasTrend": true
+          }
+        ],
+        "supporting": 0
+      },
+      {
+        "team": "quality",
+        "worst": "green",
+        "components": [
+          {
+            "id": "qual_expansion_lost_to_quality",
+            "value": "0",
+            "status": "On target",
+            "hasTarget": true,
+            "hasAsOf": true,
+            "hasTrend": true
+          },
+          {
+            "id": "qual_carrier_mod_gates_off_schedule",
+            "value": "0",
+            "status": "On target",
+            "hasTarget": true,
+            "hasAsOf": true,
+            "hasTrend": true
+          }
+        ],
+        "supporting": 0
+      },
+      {
+        "team": "supply_chain",
+        "worst": "yellow",
+        "components": [
+          {
+            "id": "sc_deployments_late_parts",
+            "value": "0",
+            "status": "On target",
+            "hasTarget": true,
+            "hasAsOf": true,
+            "hasTrend": true
+          },
+          {
+            "id": "sc_inventory_days_on_hand",
+            "value": "50 days",
+            "status": "At risk",
+            "hasTarget": true,
+            "hasAsOf": true,
+            "hasTrend": true
+          }
+        ],
+        "supporting": 5
+      },
+      {
+        "team": "finance",
+        "worst": "yellow",
+        "components": [
+          {
+            "id": "fin_close_days",
+            "value": "12 days",
+            "status": "At risk",
+            "hasTarget": true,
+            "hasAsOf": true,
+            "hasTrend": true
+          },
+          {
+            "id": "fin_commitment_cash_check",
+            "value": "100.0%",
+            "status": "On target",
+            "hasTarget": true,
+            "hasAsOf": true,
+            "hasTrend": true
+          }
+        ],
+        "supporting": 0
+      }
+    ],
+    "statusWordsOnPage": [
+      "12 on target",
+      "13 target not set",
+      "2 at risk",
+      "At risk",
+      "Current",
+      "No target set",
+      "On target",
+      "Target not set",
+      "Worst: At risk",
+      "Worst: On target"
+    ],
+    "companyCells": [
+      "CARR signed (total) = $1,000 [On target]",
+      "Expansion share of new CARR = 70.0% [On target]"
+    ],
+    "offPlanCards": 2,
+    "offPlanText": "Month-end close, business days: 12 days vs target 10 daysAt riskOwnerGaby, HannahGraded as12 days vs target 10 days (thresholds proposed)ImpactNot entered by the ownerFixNot entered by the ownerTrend↑ Up, worse since 2027-03-14As of2027-03-14Sourcemanual entry",
+    "focusItems": [
+      "L3-YELLOW"
+    ],
+    "focusTags": [
+      "FACT",
+      "JUDGMENT"
+    ],
+    "dqCards": [
+      "sources",
+      "CRM fields on expansion deals",
+      "CRM fields on late-stage deals",
+      "Supplier lead-time coverage",
+      "Reorder-point coverage",
+      "no-data"
+    ],
+    "lastCheckedHeading": null,
+    "banner": "",
+    "chipBg": "rgb(253, 239, 200)",
+    "bodyBg": "rgb(244, 245, 247)"
+  },
+  {
+    "name": "synthetic_trends",
+    "viewport": "phone",
+    "scheme": "dark",
+    "url": "http://127.0.0.1:8768/site/",
+    "screenshot": "synthetic_trends_phone_dark.png",
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": [],
+    "externalRequests": [],
+    "requests": [
+      "http://127.0.0.1:8768/site/",
+      "http://127.0.0.1:8768/site/app.css",
+      "http://127.0.0.1:8768/site/app.js",
+      "http://127.0.0.1:8768/data/latest.json",
+      "http://127.0.0.1:8768/data/focus/latest.json"
+    ],
+    "overflow": false,
+    "overflowWhenAllOpen": false,
+    "scrollWidth": 390,
+    "innerWidth": 390,
+    "elementsPastRightEdge": 1,
+    "tiles": [
+      {
+        "team": "ops",
+        "worst": "green",
+        "components": [
+          {
+            "id": "ops_on_time_deployments",
+            "value": "100.0%",
+            "status": "On target",
+            "hasTarget": true,
+            "hasAsOf": true,
+            "hasTrend": true
+          },
+          {
+            "id": "ops_delivered_paid_revenue",
+            "value": "$2,000",
+            "status": "On target",
+            "hasTarget": true,
+            "hasAsOf": true,
+            "hasTrend": true
+          }
+        ],
+        "supporting": 3
+      },
+      {
+        "team": "service_delivery",
+        "worst": "green",
+        "components": [
+          {
+            "id": "sd_would_recommend_share",
+            "value": "80.0%",
+            "status": "On target",
+            "hasTarget": true,
+            "hasAsOf": true,
+            "hasTrend": true
+          },
+          {
+            "id": "sd_fleet_availability",
+            "value": "99.0%",
+            "status": "On target",
+            "hasTarget": true,
+            "hasAsOf": true,
+            "hasTrend": true
+          }
+        ],
+        "supporting": 1
+      },
+      {
+        "team": "production",
+        "worst": "green",
+        "components": [
+          {
+            "id": "prod_robots_ready_early",
+            "value": "100.0%",
+            "status": "On target",
+            "hasTarget": true,
+            "hasAsOf": true,
+            "hasTrend": true
+          }
+        ],
+        "supporting": 0
+      },
+      {
+        "team": "quality",
+        "worst": "green",
+        "components": [
+          {
+            "id": "qual_expansion_lost_to_quality",
+            "value": "0",
+            "status": "On target",
+            "hasTarget": true,
+            "hasAsOf": true,
+            "hasTrend": true
+          },
+          {
+            "id": "qual_carrier_mod_gates_off_schedule",
+            "value": "0",
+            "status": "On target",
+            "hasTarget": true,
+            "hasAsOf": true,
+            "hasTrend": true
+          }
+        ],
+        "supporting": 0
+      },
+      {
+        "team": "supply_chain",
+        "worst": "yellow",
+        "components": [
+          {
+            "id": "sc_deployments_late_parts",
+            "value": "0",
+            "status": "On target",
+            "hasTarget": true,
+            "hasAsOf": true,
+            "hasTrend": true
+          },
+          {
+            "id": "sc_inventory_days_on_hand",
+            "value": "50 days",
+            "status": "At risk",
+            "hasTarget": true,
+            "hasAsOf": true,
+            "hasTrend": true
+          }
+        ],
+        "supporting": 5
+      },
+      {
+        "team": "finance",
+        "worst": "yellow",
+        "components": [
+          {
+            "id": "fin_close_days",
+            "value": "12 days",
+            "status": "At risk",
+            "hasTarget": true,
+            "hasAsOf": true,
+            "hasTrend": true
+          },
+          {
+            "id": "fin_commitment_cash_check",
+            "value": "100.0%",
+            "status": "On target",
+            "hasTarget": true,
+            "hasAsOf": true,
+            "hasTrend": true
+          }
+        ],
+        "supporting": 0
+      }
+    ],
+    "statusWordsOnPage": [
+      "12 on target",
+      "13 target not set",
+      "2 at risk",
+      "At risk",
+      "Current",
+      "No target set",
+      "On target",
+      "Target not set",
+      "Worst: At risk",
+      "Worst: On target"
+    ],
+    "companyCells": [
+      "CARR signed (total) = $1,000 [On target]",
+      "Expansion share of new CARR = 70.0% [On target]"
+    ],
+    "offPlanCards": 2,
+    "offPlanText": "Month-end close, business days: 12 days vs target 10 daysAt riskOwnerGaby, HannahGraded as12 days vs target 10 days (thresholds proposed)ImpactNot entered by the ownerFixNot entered by the ownerTrend↑ Up, worse since 2027-03-14As of2027-03-14Sourcemanual entry",
+    "focusItems": [
+      "L3-YELLOW"
+    ],
+    "focusTags": [
+      "FACT",
+      "JUDGMENT"
+    ],
+    "dqCards": [
+      "sources",
+      "CRM fields on expansion deals",
+      "CRM fields on late-stage deals",
+      "Supplier lead-time coverage",
+      "Reorder-point coverage",
+      "no-data"
+    ],
+    "lastCheckedHeading": null,
+    "banner": "",
+    "chipBg": "rgb(56, 41, 10)",
+    "bodyBg": "rgb(14, 17, 21)"
+  },
+  {
+    "name": "synthetic_trends",
+    "viewport": "desktop",
+    "scheme": "light",
+    "url": "http://127.0.0.1:8768/site/",
+    "screenshot": "synthetic_trends_desktop_light.png",
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": [],
+    "externalRequests": [],
+    "requests": [
+      "http://127.0.0.1:8768/site/",
+      "http://127.0.0.1:8768/site/app.css",
+      "http://127.0.0.1:8768/site/app.js",
+      "http://127.0.0.1:8768/data/latest.json",
+      "http://127.0.0.1:8768/data/focus/latest.json"
+    ],
+    "overflow": false,
+    "overflowWhenAllOpen": false,
+    "scrollWidth": 1280,
+    "innerWidth": 1280,
+    "elementsPastRightEdge": 0,
+    "tiles": [
+      {
+        "team": "ops",
+        "worst": "green",
+        "components": [
+          {
+            "id": "ops_on_time_deployments",
+            "value": "100.0%",
+            "status": "On target",
+            "hasTarget": true,
+            "hasAsOf": true,
+            "hasTrend": true
+          },
+          {
+            "id": "ops_delivered_paid_revenue",
+            "value": "$2,000",
+            "status": "On target",
+            "hasTarget": true,
+            "hasAsOf": true,
+            "hasTrend": true
+          }
+        ],
+        "supporting": 3
+      },
+      {
+        "team": "service_delivery",
+        "worst": "green",
+        "components": [
+          {
+            "id": "sd_would_recommend_share",
+            "value": "80.0%",
+            "status": "On target",
+            "hasTarget": true,
+            "hasAsOf": true,
+            "hasTrend": true
+          },
+          {
+            "id": "sd_fleet_availability",
+            "value": "99.0%",
+            "status": "On target",
+            "hasTarget": true,
+            "hasAsOf": true,
+            "hasTrend": true
+          }
+        ],
+        "supporting": 1
+      },
+      {
+        "team": "production",
+        "worst": "green",
+        "components": [
+          {
+            "id": "prod_robots_ready_early",
+            "value": "100.0%",
+            "status": "On target",
+            "hasTarget": true,
+            "hasAsOf": true,
+            "hasTrend": true
+          }
+        ],
+        "supporting": 0
+      },
+      {
+        "team": "quality",
+        "worst": "green",
+        "components": [
+          {
+            "id": "qual_expansion_lost_to_quality",
+            "value": "0",
+            "status": "On target",
+            "hasTarget": true,
+            "hasAsOf": true,
+            "hasTrend": true
+          },
+          {
+            "id": "qual_carrier_mod_gates_off_schedule",
+            "value": "0",
+            "status": "On target",
+            "hasTarget": true,
+            "hasAsOf": true,
+            "hasTrend": true
+          }
+        ],
+        "supporting": 0
+      },
+      {
+        "team": "supply_chain",
+        "worst": "yellow",
+        "components": [
+          {
+            "id": "sc_deployments_late_parts",
+            "value": "0",
+            "status": "On target",
+            "hasTarget": true,
+            "hasAsOf": true,
+            "hasTrend": true
+          },
+          {
+            "id": "sc_inventory_days_on_hand",
+            "value": "50 days",
+            "status": "At risk",
+            "hasTarget": true,
+            "hasAsOf": true,
+            "hasTrend": true
+          }
+        ],
+        "supporting": 5
+      },
+      {
+        "team": "finance",
+        "worst": "yellow",
+        "components": [
+          {
+            "id": "fin_close_days",
+            "value": "12 days",
+            "status": "At risk",
+            "hasTarget": true,
+            "hasAsOf": true,
+            "hasTrend": true
+          },
+          {
+            "id": "fin_commitment_cash_check",
+            "value": "100.0%",
+            "status": "On target",
+            "hasTarget": true,
+            "hasAsOf": true,
+            "hasTrend": true
+          }
+        ],
+        "supporting": 0
+      }
+    ],
+    "statusWordsOnPage": [
+      "12 on target",
+      "13 target not set",
+      "2 at risk",
+      "At risk",
+      "Current",
+      "No target set",
+      "On target",
+      "Target not set",
+      "Worst: At risk",
+      "Worst: On target"
+    ],
+    "companyCells": [
+      "CARR signed (total) = $1,000 [On target]",
+      "Expansion share of new CARR = 70.0% [On target]"
+    ],
+    "offPlanCards": 2,
+    "offPlanText": "Month-end close, business days: 12 days vs target 10 daysAt riskOwnerGaby, HannahGraded as12 days vs target 10 days (thresholds proposed)ImpactNot entered by the ownerFixNot entered by the ownerTrend↑ Up, worse since 2027-03-14As of2027-03-14Sourcemanual entry",
+    "focusItems": [
+      "L3-YELLOW"
+    ],
+    "focusTags": [
+      "FACT",
+      "JUDGMENT"
+    ],
+    "dqCards": [
+      "sources",
+      "CRM fields on expansion deals",
+      "CRM fields on late-stage deals",
+      "Supplier lead-time coverage",
+      "Reorder-point coverage",
+      "no-data"
+    ],
+    "lastCheckedHeading": null,
+    "banner": "",
+    "chipBg": "rgb(253, 239, 200)",
+    "bodyBg": "rgb(244, 245, 247)"
+  },
+  {
+    "name": "synthetic_trends",
+    "viewport": "desktop",
+    "scheme": "dark",
+    "url": "http://127.0.0.1:8768/site/",
+    "screenshot": "synthetic_trends_desktop_dark.png",
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": [],
+    "externalRequests": [],
+    "requests": [
+      "http://127.0.0.1:8768/site/",
+      "http://127.0.0.1:8768/site/app.css",
+      "http://127.0.0.1:8768/site/app.js",
+      "http://127.0.0.1:8768/data/latest.json",
+      "http://127.0.0.1:8768/data/focus/latest.json"
+    ],
+    "overflow": false,
+    "overflowWhenAllOpen": false,
+    "scrollWidth": 1280,
+    "innerWidth": 1280,
+    "elementsPastRightEdge": 0,
+    "tiles": [
+      {
+        "team": "ops",
+        "worst": "green",
+        "components": [
+          {
+            "id": "ops_on_time_deployments",
+            "value": "100.0%",
+            "status": "On target",
+            "hasTarget": true,
+            "hasAsOf": true,
+            "hasTrend": true
+          },
+          {
+            "id": "ops_delivered_paid_revenue",
+            "value": "$2,000",
+            "status": "On target",
+            "hasTarget": true,
+            "hasAsOf": true,
+            "hasTrend": true
+          }
+        ],
+        "supporting": 3
+      },
+      {
+        "team": "service_delivery",
+        "worst": "green",
+        "components": [
+          {
+            "id": "sd_would_recommend_share",
+            "value": "80.0%",
+            "status": "On target",
+            "hasTarget": true,
+            "hasAsOf": true,
+            "hasTrend": true
+          },
+          {
+            "id": "sd_fleet_availability",
+            "value": "99.0%",
+            "status": "On target",
+            "hasTarget": true,
+            "hasAsOf": true,
+            "hasTrend": true
+          }
+        ],
+        "supporting": 1
+      },
+      {
+        "team": "production",
+        "worst": "green",
+        "components": [
+          {
+            "id": "prod_robots_ready_early",
+            "value": "100.0%",
+            "status": "On target",
+            "hasTarget": true,
+            "hasAsOf": true,
+            "hasTrend": true
+          }
+        ],
+        "supporting": 0
+      },
+      {
+        "team": "quality",
+        "worst": "green",
+        "components": [
+          {
+            "id": "qual_expansion_lost_to_quality",
+            "value": "0",
+            "status": "On target",
+            "hasTarget": true,
+            "hasAsOf": true,
+            "hasTrend": true
+          },
+          {
+            "id": "qual_carrier_mod_gates_off_schedule",
+            "value": "0",
+            "status": "On target",
+            "hasTarget": true,
+            "hasAsOf": true,
+            "hasTrend": true
+          }
+        ],
+        "supporting": 0
+      },
+      {
+        "team": "supply_chain",
+        "worst": "yellow",
+        "components": [
+          {
+            "id": "sc_deployments_late_parts",
+            "value": "0",
+            "status": "On target",
+            "hasTarget": true,
+            "hasAsOf": true,
+            "hasTrend": true
+          },
+          {
+            "id": "sc_inventory_days_on_hand",
+            "value": "50 days",
+            "status": "At risk",
+            "hasTarget": true,
+            "hasAsOf": true,
+            "hasTrend": true
+          }
+        ],
+        "supporting": 5
+      },
+      {
+        "team": "finance",
+        "worst": "yellow",
+        "components": [
+          {
+            "id": "fin_close_days",
+            "value": "12 days",
+            "status": "At risk",
+            "hasTarget": true,
+            "hasAsOf": true,
+            "hasTrend": true
+          },
+          {
+            "id": "fin_commitment_cash_check",
+            "value": "100.0%",
+            "status": "On target",
+            "hasTarget": true,
+            "hasAsOf": true,
+            "hasTrend": true
+          }
+        ],
+        "supporting": 0
+      }
+    ],
+    "statusWordsOnPage": [
+      "12 on target",
+      "13 target not set",
+      "2 at risk",
+      "At risk",
+      "Current",
+      "No target set",
+      "On target",
+      "Target not set",
+      "Worst: At risk",
+      "Worst: On target"
+    ],
+    "companyCells": [
+      "CARR signed (total) = $1,000 [On target]",
+      "Expansion share of new CARR = 70.0% [On target]"
+    ],
+    "offPlanCards": 2,
+    "offPlanText": "Month-end close, business days: 12 days vs target 10 daysAt riskOwnerGaby, HannahGraded as12 days vs target 10 days (thresholds proposed)ImpactNot entered by the ownerFixNot entered by the ownerTrend↑ Up, worse since 2027-03-14As of2027-03-14Sourcemanual entry",
+    "focusItems": [
+      "L3-YELLOW"
+    ],
+    "focusTags": [
+      "FACT",
+      "JUDGMENT"
+    ],
+    "dqCards": [
+      "sources",
+      "CRM fields on expansion deals",
+      "CRM fields on late-stage deals",
+      "Supplier lead-time coverage",
+      "Reorder-point coverage",
+      "no-data"
+    ],
+    "lastCheckedHeading": null,
+    "banner": "",
+    "chipBg": "rgb(56, 41, 10)",
+    "bodyBg": "rgb(14, 17, 21)"
+  }
+]

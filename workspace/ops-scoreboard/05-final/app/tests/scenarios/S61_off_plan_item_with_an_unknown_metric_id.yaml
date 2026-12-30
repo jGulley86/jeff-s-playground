@@ -1,0 +1,37 @@
+# SYNTHETIC. Not real Slip data. Added after review (critic O-9 validation part, O-10 disclosure part; fix F11).
+id: S61
+synthetic: true
+title: An off-plan item naming a metric id that does not exist is still listed, with a warning
+tests: [off-plan metric_id validation, unknown metric id, warning in the data-quality panel, undisclosed signal gaps listed]
+date: "2027-03-15"
+base: healthy
+manual:
+  off_plan_items:
+    - {item_id: SYN-O7, team: production, metric_id: prod_robots_ready_erly, what_slipped: synthetic slip seven, impact: synthetic impact seven, fix: synthetic fix seven, status: open, opened_date: 2027-03-10, owner: SYN Production, as_of: 2027-03-12}
+# Worked by hand: the leader meant prod_robots_ready_early and mistyped it. The id is not in the
+# dictionary. The item must still be on the off-plan list (dropping a leader's item for a typo
+# would hide a slip), flagged as not linked, with a warning in the gap list that names the id.
+# It cannot be routed by a metric it does not match, so it is an "other" off-plan item:
+# L3-OFFPLAN, a check-in, this week. (With the id spelled right it would be L1-OFFPLAN: S46.)
+# The JSON also lists what the engine cannot raise: the handoff, plus the two gaps the review
+# found (no early warning before a contracted date is missed; no rule for blind CARR / share).
+expect:
+  status_counts: {green: 14, target_not_set: 13}
+  metrics:
+    ops_off_plan_items_open: {value: 1, status: target_not_set}
+  off_plan_metrics: []
+  off_plan_items: [SYN-O7]
+  off_plan_item_fields:
+    SYN-O7:
+      metric_id: prod_robots_ready_erly
+      metric_id_known: false
+      metric_id_warning_contains: "metric_id 'prod_robots_ready_erly' is not a metric in metrics.yaml"
+  data_quality:
+    warnings_contain: ["metric_id 'prod_robots_ready_erly' is not a metric in metrics.yaml"]
+  focus:
+    today: []
+    week: [L3-OFFPLAN SYN-O7]
+    month: []
+    top: L3-OFFPLAN
+    jeff: {L3-OFFPLAN SYN-O7: check_in}
+    without_signal: [L4-HANDOFF, L1-EARLY, L2-BLIND-CARR]

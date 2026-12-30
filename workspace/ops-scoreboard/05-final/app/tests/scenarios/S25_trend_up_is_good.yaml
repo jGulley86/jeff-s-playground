@@ -1,0 +1,21 @@
+# SYNTHETIC. Not real Slip data.
+id: S25
+synthetic: true
+title: Lead-time coverage 70 then 75 trends up, which is good
+tests: [trend up, trend direction good for higher_better, trend names the earlier snapshot]
+date: "2027-03-15"
+history:
+  - date: "2027-03-14"
+    raw:
+      sc_lead_time_coverage: {row: {parts: 200, with_lead_time: 140}}
+raw:
+  sc_lead_time_coverage: {row: {parts: 200, with_lead_time: 150}}
+# Worked by hand: 140 / 200 = 70 on Mar 14; 150 / 200 = 75 on Mar 15. Up. Higher is better -> good.
+expect:
+  metrics:
+    sc_lead_time_coverage: {value: 75, trend: up, trend_good: true, trend_vs: {date: "2027-03-14", value: 70}}
+  focus:
+    today: [L1-BLIND ops_on_time_deployments, L2-BLIND-EXP dq_crm_expansion_completeness]
+    week: [L3-BLIND L3-BLIND]
+    month: [L3-TARGETS L3-TARGETS, L5-BLIND hc_headcount_over_baseline]
+    not_recommended: []

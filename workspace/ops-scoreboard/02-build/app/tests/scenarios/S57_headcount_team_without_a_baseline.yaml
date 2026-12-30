@@ -1,0 +1,39 @@
+# SYNTHETIC. Not real Slip data. Added after review (critic O-3; fix F7).
+id: S57
+synthetic: true
+title: A team with a current headcount row but no baseline row means headcount over baseline cannot be stated
+tests: [status no_data, headcount team without baseline, focus level 5 blind, no number from a missing baseline]
+date: "2027-03-15"
+base: healthy
+manual:
+  headcount:
+    - {team: SYN Team A, category: other, headcount: 10, is_baseline: yes, as_of: 2027-01-01}
+    - {team: SYN Team A, category: other, headcount: 10, is_baseline: no, as_of: 2027-03-01}
+    - {team: SYN Team B, category: other, headcount: 4, is_baseline: no, as_of: 2027-03-01}
+    - {team: SYN Team A, category: field_technician, headcount: 3, is_baseline: yes, as_of: 2027-01-01}
+    - {team: SYN Team A, category: field_technician, headcount: 3, is_baseline: no, as_of: 2027-03-01}
+# Worked by hand: Team A is 10 against a baseline of 10. Team B has 4 people today and no
+# baseline row. Before the fix all 4 counted as over baseline (value 4, red, a "measured"
+# level-5 item) on the strength of a row nobody entered. Now: no value, reason names Team B.
+# Field technicians are counted separately and are unaffected: 3.
+# Statuses: healthy 14 green / 13 target not set; headcount goes green -> no data.
+# Focus: the only thing wrong is a blind level-5 metric -> L5-BLIND, a no-data item, this month.
+expect:
+  status_counts: {green: 13, no_data: 1, target_not_set: 13}
+  metrics:
+    hc_headcount_over_baseline:
+      value: null
+      display: no data
+      status: no_data
+      gap_code: not_computable
+      gap_reason_contains: "team(s) with a current headcount row but no baseline row: SYN Team B."
+    hc_field_technicians: {value: 3, status: target_not_set}
+  off_plan_metrics: []
+  focus:
+    today: []
+    week: []
+    month: [L5-BLIND hc_headcount_over_baseline]
+    top: L5-BLIND
+    all_absence: true
+    basis: {L5-BLIND hc_headcount_over_baseline: absence_of_data}
+    fact_contains: {L5-BLIND hc_headcount_over_baseline: rows exist but no value can be computed}

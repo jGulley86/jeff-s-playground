@@ -1,0 +1,40 @@
+# SYNTHETIC. Not real Slip data. Added after the second verification (failure 2; fix G2).
+id: S66
+synthetic: true
+title: With room to spare, This week and This month items show their title and one Do line
+tests: [week and month items with a Do line, closing line says where the detail is, one phone screen]
+date: "2027-03-15"
+base: healthy
+manual:
+  carrier_mod_gates:
+    - {gate_id: SYN-G1, gate_name: SYN gate one, planned_date: 2027-03-01, actual_date: 2027-03-01, result: fail, as_of: 2027-03-12}
+  headcount:
+    - {team: SYN Team A, category: other, headcount: 10, is_baseline: yes, as_of: 2027-01-01}
+    - {team: SYN Team A, category: other, headcount: 11, is_baseline: no, as_of: 2027-03-01}
+    - {team: SYN Team A, category: field_technician, headcount: 3, is_baseline: yes, as_of: 2027-01-01}
+    - {team: SYN Team A, category: field_technician, headcount: 3, is_baseline: no, as_of: 2027-03-01}
+raw:
+  dq_crm_expansion_completeness: {row: {opportunities: 10, complete: 2, with_units: 9, with_target_ship: 9, with_forecast_category: 2, with_payment_terms: 9, with_close_date: 10}}
+# Worked by hand: the inputs of S62 without the context file. Three items: L2-CRM-EXP (Today,
+# in full), L3-RED gates (This week), L5-HEADCOUNT (This month). One Today item leaves room,
+# so each later item shows its title and its Do line, and only that: no Why, Owner or Change
+# line under them. Because they are not in full, the note ends by saying where the detail is.
+expect:
+  status_counts: {green: 12, red: 2, target_not_set: 13}
+  focus:
+    today: [L2-CRM-EXP dq_crm_expansion_completeness]
+    week: [L3-RED qual_carrier_mod_gates_off_schedule]
+    month: [L5-HEADCOUNT hc_headcount_over_baseline]
+    fits_one_screen: true
+    md_form:
+      L2-CRM-EXP dq_crm_expansion_completeness: full
+      L3-RED qual_carrier_mod_gates_off_schedule: do
+      L5-HEADCOUNT hc_headcount_over_baseline: do
+    md_item_fields:
+      L2-CRM-EXP dq_crm_expansion_completeness: [Why, Owner, Do, Change]
+      L3-RED qual_carrier_mod_gates_off_schedule: [Do]
+      L5-HEADCOUNT hc_headcount_over_baseline: [Do]
+    md_contains:
+      - "**Do:** JUDGMENT 30-minute block with Marques and Dennis (engineering): re-plan the gate that slipped."
+      - "**Do:** JUDGMENT Decide which role returns to baseline, or take the exception to the CEO."
+      - "Full detail for This week and This month is on the scoreboard and in the JSON."

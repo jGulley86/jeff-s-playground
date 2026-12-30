@@ -1,0 +1,33 @@
+# SYNTHETIC. Not real Slip data.
+# The counts copy the "last known" figures in source prompt section 3 (169 open deals: units
+# on 37, ship date on 3, forecast category on 2, payment terms on 1, close date missing on
+# 19) to check the coverage arithmetic against answers worked by hand. They are fed in as a
+# synthetic late-stage result only because that metric has the five coverage fields; section 3
+# gives no late-stage split. "complete: 0" is an assumption of this scenario.
+id: S36
+synthetic: true
+title: Known answer, 169 open deals with 37, 3, 2, 1 and 150 fields filled
+tests: [known-answer coverage arithmetic, section 3 figures, level 2 measured late-stage]
+date: "2027-03-15"
+raw:
+  dq_crm_late_stage_completeness:
+    row: {opportunities: 169, complete: 0, with_units: 37, with_target_ship: 3, with_forecast_category: 2, with_payment_terms: 1, with_close_date: 150}
+# Worked by hand, to 4 places:
+#   37 / 169 = 0.2189349 -> 21.8935      3 / 169 = 0.0177515 -> 1.7751
+#    2 / 169 = 0.0118343 ->  1.1834      1 / 169 = 0.0059172 -> 0.5917
+#   169 - 19 = 150 with a close date; 150 / 169 = 0.8875740 -> 88.7574
+#   complete 0 / 169 = 0.
+# Focus: 0 is under the proposed 50 line -> L2-CRM-LATE (a this-week rule; expansion has no
+# measured item to fold it into). Payment terms are also under their line, folded into it.
+expect:
+  status_counts: {target_not_set: 1, no_data: 26}
+  metrics:
+    dq_crm_late_stage_completeness: {value: 0, display: "0.0%", status: target_not_set}
+  coverage:
+    dq_crm_late_stage_completeness: {units_by_product: 21.8935, target_ship_date: 1.7751, forecast_category: 1.1834, payment_terms: 0.5917, close_date: 88.7574}
+  focus:
+    today: [L1-BLIND ops_on_time_deployments, L2-BLIND-EXP dq_crm_expansion_completeness]
+    week: [L2-CRM-LATE dq_crm_late_stage_completeness, L3-BLIND L3-BLIND]
+    month: [L3-TARGETS L3-TARGETS, L5-BLIND hc_headcount_over_baseline]
+    suppressed: [L4-TERMS]
+    fact_contains: {L2-CRM-LATE dq_crm_late_stage_completeness: "Lowest field: payment terms, on 1 of 169."}

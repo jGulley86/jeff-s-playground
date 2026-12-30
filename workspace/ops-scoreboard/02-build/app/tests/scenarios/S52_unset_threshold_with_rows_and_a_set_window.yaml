@@ -1,0 +1,41 @@
+# SYNTHETIC. Not real Slip data. Added after review (fix F1).
+id: S52
+synthetic: true
+title: With rows entered, an unset cash-check threshold blocks the value and is named; a set ready window is not flagged
+tests: [status target_not_set, parameter not set, parameter set clears the flag, focus on an open parameter]
+date: "2027-03-15"
+base: healthy
+dictionary_patch:
+  fin_commitment_cash_check:
+    parameters: {commitment_threshold_usd: {value: null, status: not_set}}
+# Worked by hand: the healthy base sets both parameters with synthetic values. This scenario puts
+# the cash-check threshold back to "not set" (as in the real dictionary). One commitment is
+# logged, but without a threshold nobody can say whether it needed a check, so there is no value
+# and the tile reads "target not set", naming the threshold. The ready window is set (14 days,
+# synthetic), so robots ready early computes (100, green) and nothing is flagged on it.
+# CARR has a plan row for 2027-03, so no grading basis is missing.
+# Statuses: healthy is 14 green / 13 target not set; cash check moves from green -> 13 / 14.
+# Focus: one open headline parameter -> L3-TARGETS (a this-month, no-data item). Nothing else.
+expect:
+  status_counts: {green: 13, target_not_set: 14}
+  metrics:
+    fin_commitment_cash_check:
+      value: null
+      display: target not set
+      status: target_not_set
+      gap_code: parameter_not_set
+      gap_parameter: commitment_threshold_usd
+      gap_reason_contains: "cannot be computed: the dollar threshold above which a commitment needs a cash check is not set"
+      gap_reason_not_contains: commitment_threshold_usd
+      target_not_set_reason: "the dollar threshold above which a commitment needs a cash check (source prompt shows over $[X], which is not a decision)"
+    prod_robots_ready_early: {value: 100, status: green, target_not_set_reason: null, target_parameters_not_set: []}
+    co_carr_total: {value: 1000, status: green, grading_basis_missing: null}
+  off_plan_metrics: []
+  focus:
+    today: []
+    week: []
+    month: [L3-TARGETS L3-TARGETS]
+    top: L3-TARGETS
+    quiet: false
+    all_absence: true
+    fact_contains: {L3-TARGETS L3-TARGETS: ["1 headline target or parameter is not set.", "Commitments cash-checked (the dollar threshold"]}

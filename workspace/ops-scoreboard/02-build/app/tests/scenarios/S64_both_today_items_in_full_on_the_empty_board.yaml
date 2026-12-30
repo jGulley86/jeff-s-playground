@@ -1,0 +1,37 @@
+# SYNTHETIC. Not real Slip data. Added after the second verification (failure 2; fix G2).
+id: S64
+synthetic: true
+title: On the empty board both Today items carry Why, Owner, Do and Change in the note, and it still fits one screen
+tests: [every Today item in full, four labelled fields with tags, one phone screen, closing line says where the detail is]
+date: "2027-03-15"
+# Worked by hand: no input at all, as on the real board. Focus list as S01: two Today items
+# (L1-BLIND, L2-BLIND-EXP), one This week, two This month. Required: each Today item has its
+# own Why, Owner, Do and Change line, each starting with FACT or JUDGMENT. The three later
+# items are title lines (there is no room for a Do line under any of them), and the note
+# ends by saying where their full detail is. That this note fits one screen is not something
+# that can be worked by hand: it is the engine's estimate, checked against a browser
+# measurement in validation/notes_height_v3.json.
+expect:
+  status_counts: {no_data: 27}
+  focus:
+    today: [L1-BLIND ops_on_time_deployments, L2-BLIND-EXP dq_crm_expansion_completeness]
+    week: [L3-BLIND L3-BLIND]
+    month: [L3-TARGETS L3-TARGETS, L5-BLIND hc_headcount_over_baseline]
+    fits_one_screen: true
+    md_form:
+      L1-BLIND ops_on_time_deployments: full
+      L2-BLIND-EXP dq_crm_expansion_completeness: full
+      L3-BLIND L3-BLIND: title
+      L3-TARGETS L3-TARGETS: title
+      L5-BLIND hc_headcount_over_baseline: title
+    md_item_fields:
+      L1-BLIND ops_on_time_deployments: [Why, Owner, Do, Change]
+      L2-BLIND-EXP dq_crm_expansion_completeness: [Why, Owner, Do, Change]
+    md_contains:
+      - "**2. Get the expansion-deal CRM check run** (L2-BLIND-EXP, P1)"
+      - "**Why:** FACT Expansion-deal CRM completeness: no data, no query result for this date"
+      - "**Owner:** FACT No owner named. JUDGMENT Jeff acts: crosses teams."
+      - "**Do:** JUDGMENT Decide who runs the read-only CRM completeness query, and by when."
+      - "**Change:** JUDGMENT Drops when the check has a current result."
+      - "3. Get the headline tables started"
+      - "Full detail for This week and This month is on the scoreboard and in the JSON."

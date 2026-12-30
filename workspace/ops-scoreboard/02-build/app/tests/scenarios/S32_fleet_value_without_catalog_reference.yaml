@@ -1,0 +1,20 @@
+# SYNTHETIC. Not real Slip data.
+id: S32
+synthetic: true
+title: A fleet availability figure that does not name its catalog metric is refused
+tests: [malformed raw file, catalog-governed metric, a plausible number is still refused without provenance]
+date: "2027-03-15"
+raw:
+  sd_fleet_availability: {omit_catalog: true, row: {availability_pct: 99.9}}
+# Worked by hand: fleet availability is governed by the Slip-OS catalog. Without
+# provenance.catalog_metric the file is rejected, however good the number looks.
+expect:
+  status_counts: {no_data: 27}
+  metrics:
+    sd_fleet_availability: {value: null, display: no data, status: no_data, gap_code: raw_rejected, gap_reason_contains: catalog_metric}
+  focus:
+    today: [L1-BLIND ops_on_time_deployments, L2-BLIND-EXP dq_crm_expansion_completeness]
+    week: [L3-BLIND L3-BLIND]
+    month: [L3-TARGETS L3-TARGETS, L5-BLIND hc_headcount_over_baseline]
+    fact_contains: {L3-BLIND L3-BLIND: 11 of 11 headline components have no data.}   # v2 (B-1): was 10 of 11
+    md_not_contains: ["99.9"]

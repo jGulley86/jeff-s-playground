@@ -1,0 +1,24 @@
+# SYNTHETIC. Not real Slip data.
+id: S11
+synthetic: true
+title: On day 31 the same unanswered product "no" is a miss, red
+tests: [status red, one past the 30-day rule, lower_better, no yellow band, level 1 quality]
+date: "2027-03-16"
+manual:
+  site_no_log:
+    - {no_id: SYN-N1, customer: SYNTHETIC Customer A, site: SYN Site 1, reason: product, opened_date: 2027-02-13, as_of: 2027-03-14}
+# Worked by hand: Mar 16 is day 31, past the window with no root cause -> count 1. Target 0, no
+# yellow band -> red. Level 1 order: quality rule, then the open-"no" rule.
+expect:
+  status_counts: {red: 1, target_not_set: 1, no_data: 25}
+  metrics:
+    qual_expansion_lost_to_quality: {value: 1, display: "1", status: red}
+    sd_site_no_open: {value: 1}
+  off_plan_metrics: [qual_expansion_lost_to_quality]
+  focus:
+    today: [L1-BLIND ops_on_time_deployments, L2-BLIND-EXP dq_crm_expansion_completeness]
+    week: [L1-QUALITY qual_expansion_lost_to_quality, L1-SITE-NO sd_site_no_open, L3-BLIND L3-BLIND]
+    month: [L3-TARGETS L3-TARGETS, L5-BLIND hc_headcount_over_baseline]
+    top: L1-QUALITY
+    jeff: {L1-QUALITY qual_expansion_lost_to_quality: check_in}
+    fact_contains: {L1-SITE-NO sd_site_no_open: "open 31 days"}

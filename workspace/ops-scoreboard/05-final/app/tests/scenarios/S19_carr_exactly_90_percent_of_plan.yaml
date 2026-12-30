@@ -1,0 +1,25 @@
+# SYNTHETIC. Not real Slip data.
+id: S19
+synthetic: true
+title: CARR at exactly 90 percent of plan-to-date is yellow and takes a Today slot
+tests: [status yellow, boundary exactly on yellow threshold, plan-to-date grading, level 2 the constraint, today overflow moves down]
+date: "2027-03-15"
+manual:
+  carr_plan:
+    - {month: 2027-03, plan_total_carr_usd: 1000, as_of: 2027-01-05}
+raw:
+  co_carr_total: {row: {carr_signed_usd: 900}}
+# Worked by hand: 900 / 1000 = 90.0% of plan. Yellow is 90 to under 100.
+# Rank: L1-BLIND, L2-CARR, L2-BLIND-EXP, L3-BLIND, ... Three Today-rules, cap 2, so the third
+# (L2-BLIND-EXP) moves to the front of This week.
+expect:
+  status_counts: {yellow: 1, no_data: 26}
+  metrics:
+    co_carr_total: {value: 900, display: "$900", status: yellow, pct_of_plan: 90}
+  off_plan_metrics: [co_carr_total]
+  focus:
+    today: [L1-BLIND ops_on_time_deployments, L2-CARR co_carr_total]
+    week: [L2-BLIND-EXP dq_crm_expansion_completeness, L3-BLIND L3-BLIND]
+    month: [L3-TARGETS L3-TARGETS, L5-BLIND hc_headcount_over_baseline]
+    jeff: {L2-CARR co_carr_total: "personal:constraint"}
+    fact_contains: {L2-CARR co_carr_total: "90.0% of plan-to-date"}

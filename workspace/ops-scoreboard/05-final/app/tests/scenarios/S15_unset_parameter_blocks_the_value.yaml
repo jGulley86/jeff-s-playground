@@ -1,0 +1,27 @@
+# SYNTHETIC. Not real Slip data.
+id: S15
+synthetic: true
+title: Robots have data but the ready window is not set, so the tile says target not set
+tests: [status target_not_set, parameter not set, no value is computed from a bracketed guess]
+date: "2027-03-15"
+manual:
+  robots_ready_early:
+    - {robot_id: SYN-R1, committed_ship_date: 2027-03-01, ready_date: 2027-02-10, as_of: 2027-03-12}
+# Worked by hand: the real dictionary has ready_lead_days not set ([2 weeks] is a note, not a
+# decision). So no value, display "target not set". It is not "no data", so it is not counted
+# among blind headlines: 10 no-data headline components -> 10 of 11. (v2, critic B-1: this said
+# "9 of 11" because the one covered by L1-BLIND was left out of the count.)
+expect:
+  status_counts: {target_not_set: 1, no_data: 26}
+  metrics:
+    prod_robots_ready_early: {value: null, display: target not set, status: target_not_set, gap_code: parameter_not_set, gap_parameter: ready_lead_days, gap_reason_contains: "the ready window (how many days before the committed ship date a robot must be ready) is not set"}
+    # v2 (verifier note, fix F8): gap_reason used to be checked for "ready_lead_days is not set". That is an
+    # internal name shown to the reader; the reason is now in plain words and the name is in gap_parameter.
+  off_plan_metrics: []
+  focus:
+    today: [L1-BLIND ops_on_time_deployments, L2-BLIND-EXP dq_crm_expansion_completeness]
+    week: [L3-BLIND L3-BLIND]
+    month: [L3-TARGETS L3-TARGETS, L5-BLIND hc_headcount_over_baseline]
+    fact_contains:
+      L3-BLIND L3-BLIND: 10 of 11 headline components have no data.
+      L3-TARGETS L3-TARGETS: 6 headline targets or parameters are not set.

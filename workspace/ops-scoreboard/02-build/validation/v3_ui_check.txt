@@ -1,0 +1,121 @@
+S01 to S50 (the 50 iterations):   run 50 | passed 50 | failed 0
+S51 onward (added after review):  run 16 | passed 16 | failed 0
+scenarios run: 66 | passed: 66 | failed: 0
+notes that say they are over one screen (two full Today items; estimate, px plain/panel): S03 870.5/878, S04 870.5/878, S19 910.5/958, S20 910.5/958, S37 890.5/938, S48 926.5/864, S65 910.5/958
+invariants checked on every run: I1, I2, I3, I4, I5, I6, I7, I8, I9, I10, I11, I12, I13, I14, I15, I16
+real data/ and manual/ byte-identical before and after: YES (19 files hashed)
+built S48 at /tmp/tmp.xfzNezlIwH/mixed (snapshot exit 0, focus exit 0)
+REAL_2026-12-30  chars 1231 | plain: est  830.5 measured  831 px | panel: est    818 measured  818 px | ff|t|tt
+S01              chars 1231 | plain: est  830.5 measured  831 px | panel: est    818 measured  818 px | ff|t|tt
+S02              chars 1166 | plain: est  810.5 measured  811 px | panel: est    822 measured  802 px | f|d|dd
+S03              chars 1294 | plain: est  870.5 measured  851 px | panel: est    878 measured  858 px | ff|t|tt | SAYS OVER ONE SCREEN
+S04              chars 1294 | plain: est  870.5 measured  851 px | panel: est    878 measured  858 px | ff|t|tt | SAYS OVER ONE SCREEN
+S05              chars 1240 | plain: est  830.5 measured  831 px | panel: est    820 measured  800 px | ff|t|cc
+S06              chars 1222 | plain: est  830.5 measured  831 px | panel: est    822 measured  802 px | ff|cc|cc
+S07              chars 1240 | plain: est  830.5 measured  831 px | panel: est    820 measured  800 px | ff|t|cc
+S08              chars 1222 | plain: est  830.5 measured  831 px | panel: est    822 measured  802 px | ff|cc|cc
+S09              chars 1240 | plain: est  830.5 measured  831 px | panel: est    800 measured  800 px | ff|t|cc
+S10              chars 1222 | plain: est  830.5 measured  831 px | panel: est    822 measured  802 px | ff|cc|cc
+S11              chars 1224 | plain: est  830.5 measured  831 px | panel: est    822 measured  802 px | ff|ccc|cc
+S12              chars 1240 | plain: est  830.5 measured  831 px | panel: est    820 measured  800 px | ff|t|cc
+S13              chars 1240 | plain: est  830.5 measured  831 px | panel: est    820 measured  800 px | ff|t|cc
+S14              chars 1222 | plain: est  830.5 measured  831 px | panel: est    822 measured  802 px | ff|cc|cc
+S15              chars 1231 | plain: est  830.5 measured  831 px | panel: est    818 measured  818 px | ff|t|tt
+S16              chars 1240 | plain: est  830.5 measured  831 px | panel: est    820 measured  800 px | ff|t|cc
+S17              chars 1222 | plain: est  830.5 measured  831 px | panel: est    822 measured  802 px | ff|cc|cc
+S18              chars 1240 | plain: est  830.5 measured  831 px | panel: est    820 measured  800 px | ff|t|cc
+S19              chars 1391 | plain: est  910.5 measured  911 px | panel: est    958 measured  918 px | ff|tt|tt | SAYS OVER ONE SCREEN
+S20              chars 1391 | plain: est  910.5 measured  911 px | panel: est    958 measured  918 px | ff|tt|tt | SAYS OVER ONE SCREEN
+S21              chars 1236 | plain: est  830.5 measured  831 px | panel: est    818 measured  818 px | ff|t|tt
+S22              chars 1166 | plain: est  810.5 measured  811 px | panel: est    822 measured  802 px | f|d|dd
+S23              chars 1210 | plain: est  830.5 measured  811 px | panel: est    798 measured  798 px | ff|t|tt
+S24              chars 1240 | plain: est  830.5 measured  831 px | panel: est    820 measured  800 px | ff|t|cc
+S25              chars 1240 | plain: est  830.5 measured  831 px | panel: est    820 measured  800 px | ff|t|cc
+S26              chars 1240 | plain: est  830.5 measured  831 px | panel: est    820 measured  800 px | ff|t|cc
+S27              chars 1240 | plain: est  830.5 measured  831 px | panel: est    820 measured  800 px | ff|t|cc
+S28              chars 1240 | plain: est  830.5 measured  831 px | panel: est    820 measured  800 px | ff|t|cc
+S29              chars 1240 | plain: est  830.5 measured  831 px | panel: est    800 measured  800 px | ff|t|cc
+S30              chars 1231 | plain: est  830.5 measured  831 px | panel: est    818 measured  818 px | ff|t|tt
+S31              chars 1231 | plain: est  830.5 measured  831 px | panel: est    818 measured  818 px | ff|t|tt
+S32              chars 1231 | plain: est  830.5 measured  831 px | panel: est    818 measured  818 px | ff|t|tt
+S33              chars 1166 | plain: est  810.5 measured  811 px | panel: est    822 measured  802 px | f|d|dd
+S34              chars 1231 | plain: est  830.5 measured  831 px | panel: est    818 measured  818 px | ff|t|tt
+S35              chars 1162 | plain: est  826.5 measured  807 px | panel: est    806 measured  786 px | f|dd|dt
+S36              chars 1222 | plain: est  830.5 measured  831 px | panel: est    822 measured  802 px | ff|cc|cc
+S37              chars 1394 | plain: est  890.5 measured  891 px | panel: est    938 measured  898 px | ff|t|tt | SAYS OVER ONE SCREEN
+S38              chars 1240 | plain: est  830.5 measured  831 px | panel: est    800 measured  800 px | ff|t|cc
+S39              chars  237 | plain: est  338.5 measured  339 px | panel: est    330 measured  330 px | ||
+S40              chars 1114 | plain: est  810.5 measured  791 px | panel: est    778 measured  758 px | ff|tt|t
+S41              chars 1046 | plain: est  734.5 measured  735 px | panel: est    716 measured  716 px | f|d|d
+S42              chars  967 | plain: est  730.5 measured  711 px | panel: est    722 measured  722 px | |f|dd
+S43              chars 1069 | plain: est  754.5 measured  755 px | panel: est    756 measured  756 px | ||ff
+S44              chars  560 | plain: est  498.5 measured  499 px | panel: est    490 measured  490 px | ||f
+S45              chars 1035 | plain: est  754.5 measured  735 px | panel: est    756 measured  756 px | |ff|
+S46              chars 1088 | plain: est  786.5 measured  787 px | panel: est    788 measured  788 px | |fdd|d
+S47              chars  581 | plain: est  498.5 measured  499 px | panel: est    510 measured  510 px | |f|
+S48              chars 1277 | plain: est  926.5 measured  907 px | panel: est    864 measured  844 px | ff|ttt|ttt | SAYS OVER ONE SCREEN
+S49              chars  237 | plain: est  338.5 measured  339 px | panel: est    330 measured  330 px | ||
+S50              chars 1158 | plain: est  794.5 measured  795 px | panel: est    796 measured  796 px | |ff|
+S51              chars 1231 | plain: est  830.5 measured  831 px | panel: est    818 measured  818 px | ff|t|tt
+S52              chars  617 | plain: est  498.5 measured  499 px | panel: est    490 measured  490 px | ||f
+S53              chars 1010 | plain: est  718.5 measured  719 px | panel: est    710 measured  710 px | f|f|
+S54              chars 1162 | plain: est  826.5 measured  807 px | panel: est    806 measured  786 px | f|dd|dt
+S55              chars 1240 | plain: est  830.5 measured  831 px | panel: est    820 measured  800 px | ff|t|cc
+S56              chars  995 | plain: est  710.5 measured  711 px | panel: est    722 measured  722 px | f|dd|
+S57              chars  706 | plain: est  558.5 measured  559 px | panel: est    550 measured  550 px | ||f
+S58              chars  237 | plain: est  338.5 measured  339 px | panel: est    330 measured  330 px | ||
+S59              chars  660 | plain: est  538.5 measured  539 px | panel: est    530 measured  530 px | |f|
+S60              chars  330 | plain: est   null measured  244 px | panel: est   null measured  199 px | || | failure note
+S61              chars  586 | plain: est  498.5 measured  499 px | panel: est    510 measured  510 px | |f|
+S62              chars 1172 | plain: est  810.5 measured  811 px | panel: est    782 measured  782 px | f|d|d
+S63              chars 1231 | plain: est  830.5 measured  831 px | panel: est    818 measured  818 px | ff|t|tt
+S64              chars 1231 | plain: est  830.5 measured  831 px | panel: est    818 measured  818 px | ff|t|tt
+S65              chars 1391 | plain: est  910.5 measured  911 px | panel: est    958 measured  918 px | ff|tt|tt | SAYS OVER ONE SCREEN
+S66              chars 1046 | plain: est  734.5 measured  735 px | panel: est    716 measured  716 px | f|d|d
+{"limit_px":844,"viewport":"390 x 844, deviceScaleFactor 1","notes":67,"tallest_plain":{"id":"S19","px":911},"tallest_panel":{"id":"S19","px":918},"largest_estimate_error_plain_px":19.5,"largest_estimate_error_panel_px":40,"over_limit_not_declared":[],"declared_over_one_screen":[{"id":"S03","plain_px":851,"panel_px":858},{"id":"S04","plain_px":851,"panel_px":858},{"id":"S19","plain_px":911,"panel_px":918},{"id":"S20","plain_px":911,"panel_px":918},{"id":"S37","plain_px":891,"panel_px":898},{"id":"S48","plain_px":907,"panel_px":844},{"id":"S65","plain_px":911,"panel_px":918}],"says_over_but_measured_within":[],"notes_with_two_today_items":42,"today_item_missing_a_field":[],"estimate_below_measured":[],"chromium":"159.0.8154.112"}
+note measurement exit 0
+OK   real: no stale banner on the snapshot date
+OK   real: page not marked stale
+OK   real: banner says all metrics have no data
+OK   real: prod_robots_ready_early tile says No data
+OK   real: prod_robots_ready_early tile says Target not set and which parameter
+OK   real: prod_robots_ready_early tile shows no bare "Target 100"
+OK   real: fin_commitment_cash_check tile says No data
+OK   real: fin_commitment_cash_check tile says Target not set and which parameter
+OK   real: fin_commitment_cash_check tile shows no bare "Target 100"
+OK   real: of the 11 headline components and 2 company-goal metrics, exactly the two parameter tiles are flagged
+OK   real: CARR tile says it cannot be graded yet (no plan row)
+OK   real: short note is shown in the focus panel at 16 px type
+OK   real: short note in the focus panel fits one 844 px screen (heading to end of note)
+OK   real: note says 11 of 11 is not contradicted (no "10 of 11" anywhere on the page)
+OK   real: full items still listed under the note
+OK   real: no internal code shown anywhere (all panels open)
+OK   real: expedite baseline reads "about $360K (estimate)" with its basis
+OK   real: no "$360,000" anywhere
+OK   real: last-checked block cites section 1 for the expedite baseline
+OK   real: the three things the engine cannot raise are listed
+OK   real: no console errors, failed or external requests, no sideways scroll
+OK   stale: 1 day old shows no banner
+OK   stale: 6 days old shows "Snapshot is 6 days old. Values are not current."
+OK   stale: banner is the first thing in the page body
+OK   stale: status chips are muted
+OK   stale: focus note carries the same warning
+OK   stale: no console errors, failed or external requests, no sideways scroll
+OK   stale: 2 days old shows the banner
+OK   synthetic: CARR tile is marked "Untested query"
+OK   synthetic: a manual-entry tile is not marked untested
+OK   synthetic: the catalog-governed fleet tile is not marked untested
+OK   synthetic: with the window set (synthetic), the robots tile shows its target and no "not set"
+OK   synthetic: off-plan cards show no internal code
+OK   synthetic: off-plan cards say how graded in plain words
+OK   synthetic: short note in the focus panel fits one 844 px screen
+OK   synthetic: no stale banner on its own date
+OK   synthetic: no console errors, failed or external requests, no sideways scroll
+OK   failure note (S60): the panel says the note could not be produced, and why
+OK   failure note (S60): no focus item is shown
+OK   failure note: no console errors, failed or external requests, no sideways scroll
+OK   unknown metric id (S61): the item is still on the off-plan list, with the check note
+OK   unknown metric id (S61): the warning is in the data-quality panel
+OK   unknown metric id: no console errors, failed or external requests, no sideways scroll
+ui check v2: 43 checks, 43 passed, 0 failed
+ui check v2 exit 0

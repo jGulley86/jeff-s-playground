@@ -1,0 +1,26 @@
+# SYNTHETIC. Not real Slip data. Added after review (critic O-11; fix F9).
+id: S60
+synthetic: true
+title: When the note fails its own checks, a note is still written that says so and why
+tests: [self-check failure, failure note, never silently nothing, status no_data]
+date: "2026-12-30"
+rules_patch:
+  markdown: {hard_cap_chars: 40}
+# Worked by hand: the rules are patched (synthetically) so that no note can pass: a 40-character
+# cap is shorter than any note with item 1 in full. focus.py must stop with exit code 3. Before
+# the fix it then wrote nothing at all, so that day looked like no run. Now it writes the three
+# files: the note says it could not be produced, gives the reason in words, tells the reader it
+# is a tool fault and not a quiet day, and holds no item and no recommendation.
+expect:
+  focus_exit: 3
+  status_counts: {no_data: 27}
+  focus:
+    today: []
+    week: []
+    month: []
+    md_contains:
+      - "**Focus 2026-12-30.** FACT The focus note for 2026-12-30 could not be produced: it failed its own checks, so no recommendation is shown."
+      - "JUDGMENT Treat this as a fault in the tool, not as a quiet day."
+      - "Why it failed:"
+      - "- even the shortest note, with item 1 in full, is over the character cap."
+    md_not_contains: ["## Today", "List the contracted deployments", "Nothing needs you"]

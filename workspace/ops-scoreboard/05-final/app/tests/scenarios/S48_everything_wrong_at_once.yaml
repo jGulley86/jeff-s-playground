@@ -1,0 +1,88 @@
+# SYNTHETIC. Not real Slip data.
+# Also used as the mixed state for viewing the scoreboard:
+#   python3 validate.py --materialize S48 --out <new folder>; python3 serve.py --root <that folder>
+id: S48
+synthetic: true
+title: Twelve things fire at once; the caps hold and the overflow is counted, not hidden
+tests: [section caps, overflow, hard character cap under load, prioritization order across levels, mixed statuses]
+date: "2027-03-15"
+base: healthy
+manual:
+  deployments:
+    - {deployment_id: SYN-D1, customer: SYNTHETIC Customer A, site: SYN Site 1, contracted_date: 2027-02-01, delivered_date: 2027-01-30, paid_date: 2027-02-20, paid_amount_usd: 1200, as_of: 2027-03-12}
+    - {deployment_id: SYN-D2, customer: SYNTHETIC Customer B, site: SYN Site 2, contracted_date: 2027-03-01, delivered_date: 2027-03-01, paid_date: 2027-03-10, paid_amount_usd: 800, as_of: 2027-03-12}
+    - {deployment_id: SYN-D3, customer: SYNTHETIC Customer B, site: SYN Site 3, contracted_date: 2027-03-01, late_reason: parts, as_of: 2027-03-12}
+  would_recommend_responses:
+    - {response_id: SYN-W1, customer: SYNTHETIC Customer A, site: SYN Site 1, response_date: 2027-02-15, would_recommend: yes, as_of: 2027-03-12}
+    - {response_id: SYN-W2, customer: SYNTHETIC Customer A, site: SYN Site 2, response_date: 2027-02-15, would_recommend: yes, as_of: 2027-03-12}
+    - {response_id: SYN-W3, customer: SYNTHETIC Customer A, site: SYN Site 3, response_date: 2027-02-15, would_recommend: yes, as_of: 2027-03-12}
+    - {response_id: SYN-W4, customer: SYNTHETIC Customer B, site: SYN Site 4, response_date: 2027-02-15, would_recommend: no, as_of: 2027-03-12}
+  robots_ready_early:
+    - {robot_id: SYN-R1, committed_ship_date: 2027-03-01, ready_date: 2027-02-10, as_of: 2027-03-12}
+    - {robot_id: SYN-R2, committed_ship_date: 2027-03-10, as_of: 2027-03-12}
+  site_no_log:
+    - {no_id: SYN-N1, customer: SYNTHETIC Customer A, site: SYN Site 1, reason: product, opened_date: 2027-01-10, closed_date: 2027-02-01, root_cause: synthetic cause, corrective_action: synthetic action, corrective_action_owner: SYN Fixer, rca_completed_date: 2027-01-25, as_of: 2027-03-12}
+    - {no_id: SYN-N2, customer: SYNTHETIC Customer B, site: SYN Site 2, reason: product, opened_date: 2027-02-01, as_of: 2027-03-12}
+  carrier_mod_gates:
+    - {gate_id: SYN-G1, gate_name: SYN gate one, planned_date: 2027-03-01, actual_date: 2027-03-01, result: fail, as_of: 2027-03-12}
+  headcount:
+    - {team: SYN Team A, category: other, headcount: 10, is_baseline: yes, as_of: 2027-01-01}
+    - {team: SYN Team A, category: other, headcount: 11, is_baseline: no, as_of: 2027-03-01}
+    - {team: SYN Team A, category: field_technician, headcount: 3, is_baseline: yes, as_of: 2027-01-01}
+    - {team: SYN Team A, category: field_technician, headcount: 3, is_baseline: no, as_of: 2027-03-01}
+  inventory_health:
+    - {measure: days_on_hand, value: 40, method: SYN count, as_of: 2027-03-01}
+    - {measure: inventory_accuracy_pct, value: 90, method: SYN count, as_of: 2027-03-01}
+raw:
+  sd_fleet_availability: {row: {availability_pct: 98.0}}
+  co_carr_total: {row: {carr_signed_usd: 800}}
+  co_expansion_share: {row: {expansion_carr_usd: 500, new_carr_usd: 1000}}
+  dq_crm_expansion_completeness: {row: {opportunities: 10, complete: 2, with_units: 9, with_target_ship: 9, with_forecast_category: 2, with_payment_terms: 9, with_close_date: 10}}
+  sc_reorder_point_coverage: {ran_at: "2027-03-12T06:00:00Z", row: {items: 100, with_reorder_point: 80}}
+  sc_expedite_spend_short_lead_est: null
+# Worked by hand, metric by metric (others as in the healthy base):
+#   on time 2 / 3 = 66.6667 red; late for parts 1 red; fleet 98.0 < 98.5 red;
+#   robots: R2 deadline Mar 10 - 14 = Feb 24, passed, not ready -> 1 / 2 = 50 red;
+#   product "no" N2 opened Feb 1, no root cause, Mar 15 is day 42 > 30 -> 1 red; 1 open "no";
+#   gates 1 red; CARR 800 / 1000 = 80% of plan red; expansion share 500 / 1000 = 50 red;
+#   headcount +1 red  => 9 red.
+#   would recommend 3 / 4 = 75, synthetic band 70 to under 80 -> yellow, no trend => 1 yellow.
+#   still green: paid revenue 2000, days on hand 40, close 9, cash check 100 => 4 green.
+#   reorder coverage: query ran 3 days ago, limit 2 -> stale; short-lead estimate: no file
+#   => 2 no data. The other 11 valued-without-target metrics are unchanged.
+# Rank by rule order: 1 L1-LATE, 2 L1-PARTS, 3 L1-ROBOTS, 4 L1-QUALITY, 5 L1-FLEET,
+#   6 L1-SITE-NO, 7 L2-CARR, 8 L2-MIX, 9 L2-CRM-EXP, 10 L3-RED gates, 11 L4-INVENTORY,
+#   12 L5-HEADCOUNT.
+# Today rules: 1, 2 (no Supply Chain owner -> Jeff's decision -> Today), 7, 9. Cap 2 -> 1, 2.
+# Week: carried 7, 9 plus week rules 3, 4, 5, 6, 8, 10; by rank the first three are 3, 4, 5.
+# Month: carried 6, 7, 8, 9, 10 plus 11, 12; the first three are 6, 7, 8.
+# Not shown: 9, 10, 11, 12. Would-recommend is yellow with no trend: not recommended.
+expect:
+  status_counts: {red: 9, yellow: 1, green: 4, target_not_set: 11, no_data: 2}
+  metrics:
+    ops_on_time_deployments: {value: 66.6667, status: red}
+    sc_deployments_late_parts: {value: 1, status: red}
+    sd_fleet_availability: {value: 98, status: red}
+    prod_robots_ready_early: {value: 50, status: red}
+    qual_expansion_lost_to_quality: {value: 1, status: red}
+    sd_site_no_open: {value: 1, status: target_not_set}
+    qual_carrier_mod_gates_off_schedule: {value: 1, status: red}
+    co_carr_total: {value: 800, status: red, pct_of_plan: 80}
+    co_expansion_share: {value: 50, status: red}
+    hc_headcount_over_baseline: {value: 1, status: red}
+    sd_would_recommend_share: {value: 75, display: "75.0%", status: yellow, trend: none}
+    sc_reorder_point_coverage: {value: null, status: no_data, stale: true, gap_code: stale}
+    sc_expedite_spend_short_lead_est: {value: null, status: no_data, gap_code: raw_missing}
+    ops_delivered_paid_revenue: {value: 2000, status: green}
+  off_plan_metrics: [co_carr_total, co_expansion_share, hc_headcount_over_baseline, ops_on_time_deployments, prod_robots_ready_early, qual_carrier_mod_gates_off_schedule, qual_expansion_lost_to_quality, sc_deployments_late_parts, sd_fleet_availability, sd_would_recommend_share]
+  data_quality: {no_data_count: 2}
+  focus:
+    today: [L1-LATE ops_on_time_deployments, L1-PARTS sc_deployments_late_parts]
+    week: [L1-ROBOTS prod_robots_ready_early, L1-QUALITY qual_expansion_lost_to_quality, L1-FLEET sd_fleet_availability]
+    month: [L1-SITE-NO sd_site_no_open, L2-CARR co_carr_total, L2-MIX co_expansion_share]
+    not_shown: [L2-CRM-EXP dq_crm_expansion_completeness, L3-RED qual_carrier_mod_gates_off_schedule, L4-INVENTORY sc_inventory_accuracy, L5-HEADCOUNT hc_headcount_over_baseline]
+    top: L1-LATE
+    suppressed: []
+    not_recommended: [sd_would_recommend_share]
+    fact_contains: {L1-SITE-NO sd_site_no_open: "the oldest (SYN-N2) has been open 42 days"}
+    md_contains: ["(Four more items did not fit the section caps: see the scoreboard.)"]

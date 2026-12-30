@@ -1,0 +1,1177 @@
+# 2027 Ops Scoreboard: metric dictionary.
+# Single source read by snapshot.py, the UI and the focus engine.
+#
+# Rules this file follows (source prompt sections 1-3, brief v1):
+#   - No number here is a measured value. Targets are only those stated in the
+#     source prompt. Anything shown there in [brackets] is target_status: not_set
+#     with the bracketed text kept as proposed_note only.
+#   - threshold_status is never "agreed". Values:
+#       proposed                    builder's proposal, needs Jeff's approval
+#       derived_from_stated_target  green = meets the stated target, anything else red
+#                                   (no yellow band invented); still needs Jeff's sign-off
+#       not_set                     no target, so nothing to grade against
+#   - status: live (computable now) | partial (source exists, coverage or column
+#     names unverified) | manual (no system source).
+#   - tested: false on every query. Nobody with warehouse access has run them.
+#   - Identifiers beginning TODO_UNVERIFIED_ in queries/ are placeholders, not columns.
+#   - reference_check text is "last known, checked Dec 21-28 2026, not re-verified".
+#     snapshot.py never reads it and never writes it into a snapshot.
+
+version: "1.2.0"
+updated: "2026-12-30"
+scoreboard_year: 2027
+period:
+  start: "2027-01-01"
+  end: "2027-12-31"
+stale_rule_status: proposed   # every stale_after_days / source_stale_after_days below is a builder proposal
+# stale_after_days: judged on as_of (manual: latest row's as_of; warehouse: when the query ran).
+# source_stale_after_days (warehouse/catalog only, optional): also judged on source_freshness,
+#   the newest data the source held. null = not enforced.
+# A stale metric shows "no data" with the reason; its value moves to last_known, labelled.
+
+# Snapshot statuses:
+#   green / yellow / red   value graded against a set target
+#   no_data                no value (missing, rejected or stale input)
+#   target_not_set         the target, or a parameter the target needs, has not been set. Only that.
+#   not_graded             value present and target set, but no agreed basis to grade against
+#                          (today: CARR total with no row in manual/carr_plan.csv for the month)
+statuses: [green, yellow, red, no_data, target_not_set, not_graded]
+
+teams:
+  - id: ops
+    name: Ops
+    owner: Jeff
+    headline: [ops_on_time_deployments, ops_delivered_paid_revenue]
+  - id: service_delivery
+    name: Service Delivery
+    owner: Rasheen
+    headline: [sd_would_recommend_share, sd_fleet_availability]
+  - id: production
+    name: Production
+    owner: Drew
+    headline: [prod_robots_ready_early]
+  - id: quality
+    name: Quality
+    owner: Marques
+    headline: [qual_expansion_lost_to_quality, qual_carrier_mod_gates_off_schedule]
+  - id: supply_chain
+    name: Supply Chain
+    owner: null
+    owner_status: not_set
+    owner_proposed_note: "[Kendricks or Lan]"
+    headline: [sc_deployments_late_parts, sc_inventory_days_on_hand]
+  - id: finance
+    name: Finance
+    owner: "Gaby, Hannah"
+    headline: [fin_close_days, fin_commitment_cash_check]
+  - id: company
+    name: Company goal
+    owner: null
+    owner_status: not_set
+    owner_proposed_note: "Sales owns signing; not named in the source prompt"
+    headline: [co_carr_total, co_expansion_share]
+
+# ---------------------------------------------------------------------------
+# Manual-entry tables. Column spec is the single source for manual/*.csv headers,
+# manual/README.md and snapshot.py row validation.
+# Types: text | date (YYYY-MM-DD) | month (YYYY-MM) | number | integer |
+#        bool (yes/no) | enum (one of values)
+# Every table ends with owner and as_of; both are required on every row.
+# steward_status: proposed means the builder suggested who keeps the table.
+# ---------------------------------------------------------------------------
+manual_tables:
+  deployments:
+    file: manual/deployments.csv
+    steward: Jeff
+    steward_status: proposed
+    key: deployment_id
+    purpose: One row per contracted deployment. Feeds on-time deployments, delivered-and-paid revenue and deployments late for parts.
+    columns:
+      - {name: deployment_id, type: text, required: true, description: "Stable id for the deployment. Re-enter the same id to update; the row with the latest as_of wins."}
+      - {name: customer, type: text, required: true, description: "Customer name."}
+      - {name: site, type: text, required: true, description: "Customer site."}
+      - {name: contracted_date, type: date, required: true, description: "Contracted delivery date."}
+      - {name: delivered_date, type: date, required: false, description: "Actual delivery date. Blank until delivered."}
+      - {name: late_reason, type: enum, required: false, values: [parts, production, quality, service, customer_side, other], description: "Why it was or is late. Blank if not late. 'parts' feeds the Supply Chain headline."}
+      - {name: late_reason_note, type: text, required: false, description: "Free-text detail on the late reason."}
+      - {name: paid_date, type: date, required: false, description: "Date payment was received. Blank until paid."}
+      - {name: paid_amount_usd, type: number, required: false, description: "Amount received in USD. Blank until paid."}
+      - {name: owner, type: text, required: true, description: "Person who owns this entry."}
+      - {name: as_of, type: date, required: true, description: "Date this row was true."}
+  would_recommend_responses:
+    file: manual/would_recommend_responses.csv
+    steward: Rasheen
+    steward_status: proposed
+    key: response_id
+    purpose: One row per site-lead answer to "would you recommend Slip to another site in your company?". Replaces CSAT, which is too thin to use.
+    columns:
+      - {name: response_id, type: text, required: true, description: "Stable id for the response."}
+      - {name: customer, type: text, required: true, description: "Customer name."}
+      - {name: site, type: text, required: true, description: "Deployed site."}
+      - {name: respondent_role, type: text, required: false, description: "Role of the person who answered (expected: site lead)."}
+      - {name: response_date, type: date, required: true, description: "Date the answer was given."}
+      - {name: would_recommend, type: bool, required: true, description: "yes or no."}
+      - {name: comment, type: text, required: false, description: "What they said, in their words."}
+      - {name: collected_by, type: text, required: false, description: "Who asked."}
+      - {name: owner, type: text, required: true, description: "Person who owns this entry."}
+      - {name: as_of, type: date, required: true, description: "Date this row was true."}
+  robots_ready_early:
+    file: manual/robots_ready_early.csv
+    steward: Drew
+    steward_status: proposed
+    key: robot_id
+    purpose: One row per robot with a committed ship date. Feeds robots ready before ship date.
+    columns:
+      - {name: robot_id, type: text, required: true, description: "Serial number or build id. The row with the latest as_of wins."}
+      - {name: order_ref, type: text, required: false, description: "Order or deployment the robot is built for."}
+      - {name: customer, type: text, required: false, description: "Customer name."}
+      - {name: committed_ship_date, type: date, required: true, description: "Committed ship date."}
+      - {name: ready_date, type: date, required: false, description: "Date the robot was ready to ship. Blank until ready."}
+      - {name: owner, type: text, required: true, description: "Person who owns this entry."}
+      - {name: as_of, type: date, required: true, description: "Date this row was true."}
+  site_no_log:
+    file: manual/site_no_log.csv
+    steward: Rasheen
+    steward_status: proposed
+    key: no_id
+    purpose: One row per "no" from a site. Feeds the site "no" log and zero expansion lost to quality.
+    columns:
+      - {name: no_id, type: text, required: true, description: "Stable id for the 'no'. The row with the latest as_of wins."}
+      - {name: customer, type: text, required: true, description: "Customer name."}
+      - {name: site, type: text, required: true, description: "Site that said no."}
+      - {name: reason, type: enum, required: true, values: [product, service, relationship, customer_side], description: "Reason category."}
+      - {name: reason_detail, type: text, required: false, description: "What the site said."}
+      - {name: opened_date, type: date, required: true, description: "Date the 'no' was heard."}
+      - {name: closed_date, type: date, required: false, description: "Date it was resolved or closed. Blank while open."}
+      - {name: root_cause, type: text, required: false, description: "Root cause. Required for product-caused entries within 30 days."}
+      - {name: corrective_action, type: text, required: false, description: "Corrective action. Required for product-caused entries within 30 days."}
+      - {name: corrective_action_owner, type: text, required: false, description: "Named owner of the corrective action."}
+      - {name: rca_completed_date, type: date, required: false, description: "Date root cause AND owned corrective action were both recorded."}
+      - {name: owner, type: text, required: true, description: "Owner of this 'no'."}
+      - {name: as_of, type: date, required: true, description: "Date this row was true."}
+  carrier_mod_gates:
+    file: manual/carrier_mod_gates.csv
+    steward: Marques
+    steward_status: proposed
+    key: gate_id
+    purpose: One row per carrier-modification gate. Used unless an RTM project is confirmed to track these gates.
+    columns:
+      - {name: gate_id, type: text, required: true, description: "Stable id for the gate. The row with the latest as_of wins."}
+      - {name: gate_name, type: text, required: true, description: "Gate name."}
+      - {name: planned_date, type: date, required: true, description: "Scheduled gate date."}
+      - {name: actual_date, type: date, required: false, description: "Date the gate review was held. Blank until held."}
+      - {name: result, type: enum, required: false, values: [pass, fail], description: "Gate result. Blank until held."}
+      - {name: notes, type: text, required: false, description: "Notes."}
+      - {name: owner, type: text, required: true, description: "Person who owns this entry."}
+      - {name: as_of, type: date, required: true, description: "Date this row was true."}
+  month_end_close:
+    file: manual/month_end_close.csv
+    steward: "Gaby, Hannah"
+    steward_status: proposed
+    key: period
+    purpose: One row per accounting month. Feeds month-end close days.
+    columns:
+      - {name: period, type: month, required: true, description: "Accounting month closed, YYYY-MM."}
+      - {name: close_completed_date, type: date, required: false, description: "Date the close was completed."}
+      - {name: close_business_days, type: number, required: true, description: "Business days from month end to close."}
+      - {name: owner, type: text, required: true, description: "Person who owns this entry."}
+      - {name: as_of, type: date, required: true, description: "Date this row was true."}
+  commitment_cash_checks:
+    file: manual/commitment_cash_checks.csv
+    steward: "Gaby, Hannah"
+    steward_status: proposed
+    key: commitment_id
+    purpose: One row per commitment signed. Feeds the cash-check headline. Commitments not logged here are invisible to the metric.
+    columns:
+      - {name: commitment_id, type: text, required: true, description: "Stable id for the commitment. The row with the latest as_of wins."}
+      - {name: description, type: text, required: true, description: "What was committed."}
+      - {name: counterparty, type: text, required: false, description: "Who it was committed to."}
+      - {name: amount_usd, type: number, required: true, description: "Total commitment in USD."}
+      - {name: signed_date, type: date, required: true, description: "Date signed."}
+      - {name: cash_checked, type: bool, required: true, description: "yes if Finance cash-checked it."}
+      - {name: cash_check_date, type: date, required: false, description: "Date of the cash check. Must be on or before signed_date to count."}
+      - {name: checked_by, type: text, required: false, description: "Who did the cash check."}
+      - {name: owner, type: text, required: true, description: "Person who owns this entry."}
+      - {name: as_of, type: date, required: true, description: "Date this row was true."}
+  headcount:
+    file: manual/headcount.csv
+    steward: Jeff
+    steward_status: proposed
+    key: null
+    purpose: Headcount per team. One baseline row per team and category for the start of 2027, then a new row whenever it changes.
+    columns:
+      - {name: team, type: text, required: true, description: "Team name."}
+      - {name: category, type: enum, required: true, values: [field_technician, other], description: "field_technician is tracked separately (the CEO's only exception to the headcount cap)."}
+      - {name: headcount, type: number, required: true, description: "People on the team in this category on the as_of date."}
+      - {name: is_baseline, type: bool, required: true, description: "yes for the start-of-year baseline row, no for later counts."}
+      - {name: owner, type: text, required: true, description: "Person who owns this entry."}
+      - {name: as_of, type: date, required: true, description: "Date this count was true."}
+  off_plan_items:
+    file: manual/off_plan_items.csv
+    steward: Each team leader
+    steward_status: proposed
+    key: item_id
+    purpose: What each leader reports as off plan. Starts empty; leader plans are due Jan 8.
+    columns:
+      - {name: item_id, type: text, required: true, description: "Stable id for the item. The row with the latest as_of wins."}
+      - {name: team, type: enum, required: true, values: [ops, service_delivery, production, quality, supply_chain, finance, company], description: "Team id."}
+      - {name: metric_id, type: text, required: false, description: "Metric id from metrics.yaml this item affects, if any."}
+      - {name: what_slipped, type: text, required: true, description: "What slipped."}
+      - {name: impact, type: text, required: true, description: "The impact."}
+      - {name: fix, type: text, required: true, description: "The fix."}
+      - {name: fix_due_date, type: date, required: false, description: "When the fix lands."}
+      - {name: status, type: enum, required: true, values: [open, closed], description: "open or closed."}
+      - {name: opened_date, type: date, required: true, description: "Date it went off plan."}
+      - {name: closed_date, type: date, required: false, description: "Date it was back on plan."}
+      - {name: owner, type: text, required: true, description: "Owner of the fix."}
+      - {name: as_of, type: date, required: true, description: "Date this row was true."}
+  expedite_spend:
+    file: manual/expedite_spend.csv
+    steward: null
+    steward_status: not_set
+    key: entry_id
+    purpose: Expedite premiums paid, with a reason. Used because reason is not derivable from purchasing data.
+    columns:
+      - {name: entry_id, type: text, required: true, description: "Stable id for the entry. The row with the latest as_of wins."}
+      - {name: po_number, type: text, required: false, description: "PO the expedite relates to."}
+      - {name: supplier, type: text, required: false, description: "Supplier."}
+      - {name: spend_date, type: date, required: true, description: "Date the expedite cost was incurred."}
+      - {name: reason, type: text, required: true, description: "Why it was expedited. Reason list is not agreed yet; use short consistent labels."}
+      - {name: amount_usd, type: number, required: true, description: "Expedite premium paid in USD (the extra cost, not the PO value)."}
+      - {name: notes, type: text, required: false, description: "Notes."}
+      - {name: owner, type: text, required: true, description: "Person who owns this entry."}
+      - {name: as_of, type: date, required: true, description: "Date this row was true."}
+  inventory_health:
+    file: manual/inventory_health.csv
+    steward: null
+    steward_status: not_set
+    key: null
+    purpose: Inventory days on hand and inventory accuracy. No inventory table was named in the source prompt, so both are manual until one is.
+    columns:
+      - {name: measure, type: enum, required: true, values: [days_on_hand, inventory_accuracy_pct], description: "Which measure this row reports."}
+      - {name: value, type: number, required: true, description: "Days on hand (days) or accuracy (percent, 0-100)."}
+      - {name: method, type: text, required: true, description: "How it was measured (for example cycle count, system report)."}
+      - {name: scope, type: text, required: false, description: "What is covered (for example all stocked parts, one warehouse)."}
+      - {name: owner, type: text, required: true, description: "Person who owns this entry."}
+      - {name: as_of, type: date, required: true, description: "Date this value was true."}
+  carr_plan:
+    file: manual/carr_plan.csv
+    steward: "Gaby, Hannah"
+    steward_status: proposed
+    key: month
+    purpose: Planned total CARR by month end. Needed to grade CARR signed against plan; without it the CARR strip shows a value but no colour.
+    columns:
+      - {name: month, type: month, required: true, description: "Plan month, YYYY-MM."}
+      - {name: plan_total_carr_usd, type: number, required: true, description: "Planned total CARR at the end of that month, in USD."}
+      - {name: owner, type: text, required: true, description: "Person who owns this entry."}
+      - {name: as_of, type: date, required: true, description: "Date this plan figure was set."}
+
+# ---------------------------------------------------------------------------
+# Metrics
+# ---------------------------------------------------------------------------
+metrics:
+
+  # ----- Ops (Jeff) --------------------------------------------------------
+  - id: ops_on_time_deployments
+    team: ops
+    tier: headline
+    name: Deployments delivered on or before contracted date
+    owner: Jeff
+    definition: Of the 2027 contracted deployments that are due or already delivered, the share delivered on or before the contracted date.
+    formula: "on_time / due x 100, where due = delivered, or contracted date already passed; on_time = delivered_date <= contracted_date; only deployments with contracted_date in the period"
+    unit: percent
+    direction: higher_better
+    source:
+      type: manual
+      label: manual entry (manual/deployments.csv)
+      tables: [manual/deployments.csv]
+      columns: [deployment_id, contracted_date, delivered_date]
+    refresh: weekly, and on every delivery
+    stale_after_days: 7
+    target: 100
+    target_status: set
+    target_basis: "Source prompt section 1: 100% of contracted deployments delivered on or before the contracted date"
+    thresholds: {green: 100, yellow: 95}
+    threshold_status: proposed
+    threshold_note: "Green at 100 comes from the target. The yellow band (95 to under 100) is a proposal."
+    status: manual
+    status_note: "ANALYTICS.SUPERSET.DEPLOYMENTS is broken and must not be used; no other deployment source was named."
+    query: null
+    tested: false
+    catalog_draft: false
+    compute: {kind: manual, function: on_time_deployments, table: deployments}
+
+  - id: ops_delivered_paid_revenue
+    team: ops
+    tier: headline
+    name: Delivered-and-paid revenue
+    owner: Jeff
+    definition: Cash received in 2027 for deployments that have been delivered.
+    formula: "sum(paid_amount_usd) where delivered_date and paid_date are both on or before the snapshot date and paid_date is in the period"
+    unit: usd
+    direction: higher_better
+    source:
+      type: manual
+      label: manual entry (manual/deployments.csv)
+      tables: [manual/deployments.csv]
+      columns: [deployment_id, delivered_date, paid_date, paid_amount_usd]
+    refresh: weekly
+    stale_after_days: 7
+    target: null
+    target_status: not_set
+    proposed_note: "[target, to set with Finance]"
+    thresholds: null
+    threshold_status: not_set
+    status: manual
+    status_note: "No system source yet (source prompt section 3)."
+    query: null
+    tested: false
+    catalog_draft: false
+    compute: {kind: manual, function: delivered_paid_revenue, table: deployments}
+
+  # ----- Service Delivery (Rasheen) ----------------------------------------
+  - id: sd_would_recommend_share
+    team: service_delivery
+    tier: headline
+    name: Site leads who would recommend Slip to another site
+    owner: Rasheen
+    definition: Share of deployed sites whose site lead would recommend Slip to another site in their company, using each site's most recent answer.
+    formula: "sites whose latest answer is yes / sites with an answer x 100"
+    unit: percent
+    direction: higher_better
+    source:
+      type: manual
+      label: manual entry (manual/would_recommend_responses.csv)
+      tables: [manual/would_recommend_responses.csv]
+      columns: [customer, site, response_date, would_recommend]
+    refresh: quarterly at minimum, and whenever a site lead is asked
+    stale_after_days: 100
+    target: null
+    target_status: not_set
+    proposed_note: "Target to be set after the Q1 baseline"
+    thresholds: null
+    threshold_status: not_set
+    status: manual
+    status_note: "ANALYTICS.CSAT.COMBINED_CSAT_RESPONSES is too thin for a metric (source prompt section 3). Denominator is sites with an answer, not all deployed sites: no deployed-site list is wired in."
+    reference_check: "CSAT last known (checked Dec 21-28, not re-verified): 12 responses in six months, none since Sep 24, no customer names."
+    query: null
+    tested: false
+    catalog_draft: false
+    compute: {kind: manual, function: would_recommend_share, table: would_recommend_responses}
+
+  - id: sd_fleet_availability
+    team: service_delivery
+    tier: headline
+    name: Fleet availability (floor)
+    owner: Rasheen
+    definition: Fleet availability exactly as defined in the Slip-OS metrics catalog. This file does not define it.
+    formula: "Governed by the Slip-OS metrics catalog. Look it up with find_metric and use that definition unchanged."
+    unit: percent
+    direction: higher_better
+    source:
+      type: catalog
+      label: Slip-OS metrics catalog (find_metric), via Slip Lens
+      tables: []
+      columns: []
+    refresh: daily
+    stale_after_days: 2
+    source_stale_after_days: 2
+    target: 98.5
+    target_status: set
+    target_kind: floor
+    target_basis: "Source prompt section 1: floor, fleet availability of 98.5% or better"
+    thresholds: {green: 98.5, yellow: null}
+    threshold_status: derived_from_stated_target
+    threshold_note: "At or above the floor is green, below it is red. No yellow band."
+    status: partial
+    status_note: "Catalog definition not looked up by the builder (no warehouse access). The runner must supply the value using the catalog metric and name it in provenance.catalog_metric; snapshot.py rejects the file otherwise. Do not use IN_ROTATION for SlipLifts."
+    catalog_governed: true
+    query: null
+    tested: false
+    catalog_draft: false
+    reference_check: "Fleet last known (checked Dec 21-28, not re-verified): 29 SlipLifts and 97 carriers deployed at customers; all 29 lifts show IN_ROTATION = false, which is why that flag is not used for lifts."
+    compute: {kind: raw_scalar, field: availability_pct}
+
+  # ----- Production (Drew) -------------------------------------------------
+  - id: prod_robots_ready_early
+    team: production
+    tier: headline
+    name: Robots ready to ship ahead of committed ship date
+    owner: Drew
+    definition: Share of robots that were ready to ship at least the agreed number of days before their committed ship date.
+    formula: "ready_on_time / due x 100, where deadline = committed_ship_date - ready_lead_days; due = already ready, or deadline already passed; ready_on_time = ready_date <= deadline"
+    unit: percent
+    direction: higher_better
+    source:
+      type: manual
+      label: manual entry (manual/robots_ready_early.csv)
+      tables: [manual/robots_ready_early.csv]
+      columns: [robot_id, committed_ship_date, ready_date]
+    refresh: weekly
+    stale_after_days: 7
+    target: 100
+    target_status: set
+    target_basis: "Source prompt section 1: 100% of robots ready to ship [2 weeks] before the committed ship date. The 100% is set; the lead window is not."
+    parameters:
+      ready_lead_days:
+        label: "the ready window (how many days before the committed ship date a robot must be ready)"
+        value: null
+        status: not_set
+        proposed_note: "[2 weeks]"
+    thresholds: {green: 100, yellow: 90}
+    threshold_status: proposed
+    threshold_note: "Green at 100 comes from the target. The yellow band is a proposal."
+    status: manual
+    status_note: "No system source yet. Cannot be computed until ready_lead_days is set; until then the tile shows target not set."
+    query: null
+    tested: false
+    catalog_draft: false
+    compute: {kind: manual, function: robots_ready_early, table: robots_ready_early}
+
+  # ----- Quality (Marques) -------------------------------------------------
+  - id: qual_expansion_lost_to_quality
+    team: quality
+    tier: headline
+    name: Product-caused "no" not root-caused within 30 days
+    owner: Marques
+    definition: Number of product-caused "no" entries from sites that did not get a root cause and an owned corrective action within 30 days. Zero means no expansion is being lost to product quality without a response.
+    formula: "count of site_no_log rows with reason = product, opened in the period, where root_cause, corrective_action, corrective_action_owner and rca_completed_date are not all present by opened_date + 30 days (entries still inside their 30 days are pending, not counted)"
+    unit: count
+    direction: lower_better
+    source:
+      type: manual
+      label: manual entry (manual/site_no_log.csv)
+      tables: [manual/site_no_log.csv]
+      columns: [no_id, reason, opened_date, root_cause, corrective_action, corrective_action_owner, rca_completed_date]
+    refresh: weekly
+    stale_after_days: 7
+    target: 0
+    target_status: set
+    target_basis: "Source prompt section 1: zero expansion lost to product quality; every product-caused no root-caused, with an owned corrective action, within 30 days"
+    thresholds: {green: 0, yellow: null}
+    threshold_status: derived_from_stated_target
+    threshold_note: "Zero is green, anything above zero is red. No yellow band."
+    status: manual
+    status_note: "Measures the 30-day response rule, which is the countable half of the goal. Whether a given expansion was actually lost is a judgment recorded in the log, not computed."
+    query: null
+    tested: false
+    catalog_draft: false
+    compute: {kind: manual, function: expansion_lost_to_quality, table: site_no_log}
+
+  - id: qual_carrier_mod_gates_off_schedule
+    team: quality
+    tier: headline
+    name: Carrier modification gates off schedule
+    owner: Marques
+    definition: Number of carrier-modification gates that failed, passed late, or are past their planned date without a pass.
+    formula: "count of gates where result = fail, or actual_date > planned_date, or planned_date is before the snapshot date with no pass recorded"
+    unit: count
+    direction: lower_better
+    source:
+      type: manual
+      label: manual entry (manual/carrier_mod_gates.csv)
+      tables: [manual/carrier_mod_gates.csv]
+      columns: [gate_id, planned_date, actual_date, result]
+    refresh: at every gate, and weekly
+    stale_after_days: 14
+    target: 0
+    target_status: set
+    target_basis: "Source prompt section 1: carrier modification passes every gate on schedule (so zero gates off schedule)"
+    thresholds: {green: 0, yellow: null}
+    threshold_status: derived_from_stated_target
+    threshold_note: "Zero is green, anything above zero is red. No yellow band."
+    status: manual
+    status_note: "RTM may track these gates (releases, gate reviews). Whether a carrier-modification project exists there was not checked by the builder; manual table is the fallback named in source prompt section 3."
+    query: null
+    tested: false
+    catalog_draft: false
+    compute: {kind: manual, function: carrier_mod_gates_off_schedule, table: carrier_mod_gates}
+
+  # ----- Supply Chain ([Kendricks or Lan]) ---------------------------------
+  - id: sc_deployments_late_parts
+    team: supply_chain
+    tier: headline
+    name: Deployments late because of parts
+    owner: null
+    owner_status: not_set
+    owner_proposed_note: "[Kendricks or Lan]"
+    definition: Number of 2027 contracted deployments that were or are late with parts recorded as the reason.
+    formula: "count of deployments with contracted_date in the period that are late (delivered after contracted_date, or undelivered with contracted_date passed) and late_reason = parts"
+    unit: count
+    direction: lower_better
+    source:
+      type: manual
+      label: manual entry (manual/deployments.csv)
+      tables: [manual/deployments.csv]
+      columns: [deployment_id, contracted_date, delivered_date, late_reason]
+    refresh: weekly
+    stale_after_days: 7
+    target: 0
+    target_status: set
+    target_basis: "Source prompt section 1: zero deployments late because of parts"
+    thresholds: {green: 0, yellow: null}
+    threshold_status: derived_from_stated_target
+    threshold_note: "Zero is green, anything above zero is red. No yellow band."
+    status: manual
+    status_note: "Depends on late_reason being filled in. Late deployments with no reason are reported as a warning because they could hide a parts cause. ANALYTICS.BOM.PARTS_SHORTAGE_VW exists but its columns were not given, so it is not used."
+    query: null
+    tested: false
+    catalog_draft: false
+    compute: {kind: manual, function: deployments_late_parts, table: deployments}
+
+  - id: sc_inventory_days_on_hand
+    team: supply_chain
+    tier: headline
+    name: Inventory days on hand
+    owner: null
+    owner_status: not_set
+    owner_proposed_note: "[Kendricks or Lan]"
+    definition: Days of inventory on hand, as most recently reported.
+    formula: "latest value where measure = days_on_hand"
+    unit: days
+    direction: lower_better
+    source:
+      type: manual
+      label: manual entry (manual/inventory_health.csv)
+      tables: [manual/inventory_health.csv]
+      columns: [measure, value, method]
+    refresh: monthly
+    stale_after_days: 35
+    target: null
+    target_status: not_set
+    proposed_note: "at or below [X] days on hand"
+    thresholds: null
+    threshold_status: not_set
+    status: manual
+    status_note: "No inventory table was named in source prompt section 3."
+    query: null
+    tested: false
+    catalog_draft: false
+    compute: {kind: manual, function: inventory_measure, table: inventory_health, measure: days_on_hand}
+
+  # ----- Finance (Gaby, Hannah) --------------------------------------------
+  - id: fin_close_days
+    team: finance
+    tier: headline
+    name: Month-end close, business days
+    owner: "Gaby, Hannah"
+    definition: Business days taken to close the most recently closed month.
+    formula: "close_business_days of the latest period entered"
+    unit: days
+    direction: lower_better
+    source:
+      type: manual
+      label: manual entry (manual/month_end_close.csv)
+      tables: [manual/month_end_close.csv]
+      columns: [period, close_business_days]
+    refresh: monthly
+    stale_after_days: 45
+    target: null
+    target_status: not_set
+    proposed_note: "[10] business days"
+    thresholds: null
+    threshold_status: not_set
+    status: manual
+    status_note: "No system source yet (source prompt section 3)."
+    query: null
+    tested: false
+    catalog_draft: false
+    compute: {kind: manual, function: close_days, table: month_end_close}
+
+  - id: fin_commitment_cash_check
+    team: finance
+    tier: headline
+    name: Commitments cash-checked before signing
+    owner: "Gaby, Hannah"
+    definition: Share of commitments above the agreed dollar threshold that Finance cash-checked on or before the day they were signed.
+    formula: "checked / over x 100, where over = commitments signed in the period with amount_usd > commitment_threshold_usd; checked = cash_checked = yes and cash_check_date <= signed_date"
+    unit: percent
+    direction: higher_better
+    source:
+      type: manual
+      label: manual entry (manual/commitment_cash_checks.csv)
+      tables: [manual/commitment_cash_checks.csv]
+      columns: [commitment_id, amount_usd, signed_date, cash_checked, cash_check_date]
+    refresh: weekly
+    stale_after_days: 14
+    target: 100
+    target_status: set
+    target_basis: "Source prompt section 1: every commitment over $[X] cash-checked before signing. 'Every' is set; the dollar threshold is not."
+    parameters:
+      commitment_threshold_usd:
+        label: "the dollar threshold above which a commitment needs a cash check"
+        value: null
+        status: not_set
+        proposed_note: "over $[X]"
+    thresholds: {green: 100, yellow: null}
+    threshold_status: derived_from_stated_target
+    threshold_note: "100 is green, anything below is red. No yellow band."
+    status: manual
+    status_note: "Cannot be computed until commitment_threshold_usd is set; until then the tile shows target not set. Only sees commitments that are logged."
+    query: null
+    tested: false
+    catalog_draft: false
+    compute: {kind: manual, function: commitment_cash_check, table: commitment_cash_checks}
+
+  # ----- Company goal strip ------------------------------------------------
+  - id: co_carr_total
+    team: company
+    tier: company_goal
+    name: CARR signed (total)
+    owner: null
+    owner_status: not_set
+    owner_proposed_note: "Sales owns signing; owner not named in the source prompt"
+    definition: Total contracted annual recurring revenue signed to date, against $37.4M by December 2027.
+    formula: "sum of annual value of won opportunities. Whether this equals CARR (churn, contract ends, opening balance) needs a Finance definition."
+    unit: usd
+    direction: higher_better
+    source:
+      type: warehouse
+      label: RAW.SUPABASE_CRM.OPPORTUNITIES
+      tables: [RAW.SUPABASE_CRM.OPPORTUNITIES]
+      columns: []
+      unverified_columns: [annual value, won flag or stage, last-updated timestamp]
+    refresh: daily
+    stale_after_days: 2
+    source_stale_after_days: 7
+    target: 37400000
+    target_status: set
+    target_due: "2027-12-31"
+    target_basis: "Source prompt section 1: reaching $37.4M by December 2027"
+    grade: {kind: plan_to_date, table: carr_plan}
+    thresholds: {green: 100, yellow: 90}
+    threshold_status: proposed
+    threshold_note: "Thresholds are percent of plan-to-date from manual/carr_plan.csv, not percent of the year-end target, so the strip is not red all year. Both bands are proposals. With no plan row for the month the status is not_graded (plan-to-date not supplied) and the year-end target is still shown."
+    status: partial
+    status_note: "Table exists; no OPPORTUNITIES column names were given, so the query is all placeholders."
+    query: queries/co_carr_total.sql
+    query_verified: false
+    tested: false
+    catalog_draft: false
+    catalog_note: "Candidate for a catalog draft once the query is verified and Finance agrees the CARR definition. Never confirm without Jeff."
+    compute: {kind: raw_scalar, field: carr_signed_usd}
+
+  - id: co_expansion_share
+    team: company
+    tier: company_goal
+    name: Expansion share of new CARR
+    owner: null
+    owner_status: not_set
+    owner_proposed_note: "Sales owns signing; owner not named in the source prompt"
+    definition: Share of new CARR signed in 2027 that came from existing customers expanding to more sites.
+    formula: "expansion CARR signed in 2027 / all new CARR signed in 2027 x 100"
+    unit: percent
+    direction: higher_better
+    source:
+      type: warehouse
+      label: RAW.SUPABASE_CRM.OPPORTUNITIES
+      tables: [RAW.SUPABASE_CRM.OPPORTUNITIES]
+      columns: []
+      unverified_columns: [annual value, won flag or stage, won date, expansion flag or deal type, last-updated timestamp]
+    refresh: daily
+    stale_after_days: 2
+    source_stale_after_days: 7
+    target: 70
+    target_status: set
+    target_basis: "Source prompt section 1: about 70% of new CARR is expected to come from existing customers expanding; strip shows expansion share against 70%"
+    thresholds: {green: 70, yellow: 60}
+    threshold_status: proposed
+    threshold_note: "Green at 70 comes from the target. The yellow band (60 to under 70) is a proposal."
+    status: partial
+    status_note: "Table exists; no OPPORTUNITIES column names were given, so the query is all placeholders."
+    query: queries/co_expansion_share.sql
+    query_verified: false
+    tested: false
+    catalog_draft: false
+    catalog_note: "Candidate for a catalog draft once the query is verified. Never confirm without Jeff."
+    compute: {kind: raw_ratio, numerator: expansion_carr_usd, denominator: new_carr_usd, scale: 100}
+
+  # ----- Supporting: CARR vs plan, split -----------------------------------
+  - id: co_carr_new_2027
+    team: company
+    tier: supporting
+    name: New CARR signed in 2027
+    owner: null
+    owner_status: not_set
+    owner_proposed_note: "Sales owns signing; owner not named in the source prompt"
+    definition: New contracted annual recurring revenue signed during 2027, new logo plus expansion.
+    formula: "sum of annual value of opportunities won in the period"
+    unit: usd
+    direction: higher_better
+    source:
+      type: warehouse
+      label: RAW.SUPABASE_CRM.OPPORTUNITIES
+      tables: [RAW.SUPABASE_CRM.OPPORTUNITIES]
+      columns: []
+      unverified_columns: [annual value, won flag or stage, won date, last-updated timestamp]
+    refresh: daily
+    stale_after_days: 2
+    source_stale_after_days: 7
+    target: null
+    target_status: not_set
+    proposed_note: "about $27M of new CARR in 2027 (source prompt section 1; approximate, and no monthly plan was provided)"
+    thresholds: null
+    threshold_status: not_set
+    status: partial
+    status_note: "Table exists; no OPPORTUNITIES column names were given, so the query is all placeholders."
+    query: queries/co_carr_new_2027.sql
+    query_verified: false
+    tested: false
+    catalog_draft: false
+    compute: {kind: raw_scalar, field: new_carr_usd}
+
+  - id: co_carr_new_logo_2027
+    team: company
+    tier: supporting
+    name: New-logo CARR signed in 2027
+    owner: null
+    owner_status: not_set
+    owner_proposed_note: "Sales owns signing; owner not named in the source prompt"
+    definition: New CARR signed in 2027 from customers that were not customers before.
+    formula: "sum of annual value of non-expansion opportunities won in the period"
+    unit: usd
+    direction: higher_better
+    source:
+      type: warehouse
+      label: RAW.SUPABASE_CRM.OPPORTUNITIES
+      tables: [RAW.SUPABASE_CRM.OPPORTUNITIES]
+      columns: []
+      unverified_columns: [annual value, won flag or stage, won date, expansion flag or deal type, last-updated timestamp]
+    refresh: daily
+    stale_after_days: 2
+    source_stale_after_days: 7
+    target: null
+    target_status: not_set
+    proposed_note: "No new-logo plan figure was given. Implied by 'about 70% from expansion' but not stated."
+    thresholds: null
+    threshold_status: not_set
+    status: partial
+    status_note: "Table exists; no OPPORTUNITIES column names were given, so the query is all placeholders."
+    query: queries/co_carr_new_logo_2027.sql
+    query_verified: false
+    tested: false
+    catalog_draft: false
+    compute: {kind: raw_scalar, field: new_logo_carr_usd}
+
+  - id: co_carr_expansion_2027
+    team: company
+    tier: supporting
+    name: Expansion CARR signed in 2027
+    owner: null
+    owner_status: not_set
+    owner_proposed_note: "Sales owns signing; owner not named in the source prompt"
+    definition: New CARR signed in 2027 from existing customers expanding to more sites.
+    formula: "sum of annual value of expansion opportunities won in the period"
+    unit: usd
+    direction: higher_better
+    source:
+      type: warehouse
+      label: RAW.SUPABASE_CRM.OPPORTUNITIES
+      tables: [RAW.SUPABASE_CRM.OPPORTUNITIES]
+      columns: []
+      unverified_columns: [annual value, won flag or stage, won date, expansion flag or deal type, last-updated timestamp]
+    refresh: daily
+    stale_after_days: 2
+    source_stale_after_days: 7
+    target: null
+    target_status: not_set
+    proposed_note: "No expansion plan figure was given. Implied by 'about 70% from expansion' but not stated."
+    thresholds: null
+    threshold_status: not_set
+    status: partial
+    status_note: "Table exists; no OPPORTUNITIES column names were given, so the query is all placeholders."
+    query: queries/co_carr_expansion_2027.sql
+    query_verified: false
+    tested: false
+    catalog_draft: false
+    compute: {kind: raw_scalar, field: expansion_carr_usd}
+
+  # ----- Supporting: CRM data completeness ---------------------------------
+  - id: dq_crm_expansion_completeness
+    team: company
+    tier: supporting
+    dq_panel: crm_expansion
+    name: Expansion-deal data completeness
+    owner: null
+    owner_status: not_set
+    owner_proposed_note: "Sales or RevOps; owner not named in the source prompt"
+    definition: Share of open expansion deals that carry everything Ops needs to plan builds and buys (units by product, a target ship date, a forecast category and a close date). Per-field coverage is shown alongside.
+    formula: "complete / open expansion opportunities x 100, where complete = has a line with UNITS and PRODUCT_ID, has a line with TARGET_SHIP_ON, has a forecast category and has a close date"
+    unit: percent
+    direction: higher_better
+    source:
+      type: warehouse
+      label: RAW.SUPABASE_CRM.OPPORTUNITIES + RAW.SUPABASE_CRM.OPPORTUNITY_LINES
+      tables: [RAW.SUPABASE_CRM.OPPORTUNITIES, RAW.SUPABASE_CRM.OPPORTUNITY_LINES]
+      columns: [OPPORTUNITY_LINES.UNITS, OPPORTUNITY_LINES.PRODUCT_ID, OPPORTUNITY_LINES.TARGET_SHIP_ON, OPPORTUNITY_LINES.FACILITY_ID]
+      unverified_columns: [opportunity id, line-to-opportunity key, open flag or stage, expansion flag or deal type, forecast category, payment terms, close date, last-updated timestamp]
+    refresh: daily
+    stale_after_days: 2
+    source_stale_after_days: 7
+    target: null
+    target_status: not_set
+    proposed_note: "No target stated. The definition of 'complete' is itself a proposal."
+    thresholds: null
+    threshold_status: not_set
+    status: partial
+    status_note: "Line columns are verified names; every OPPORTUNITIES column and the join key are placeholders."
+    reference_check: "Last known (checked Dec 21-28, not re-verified): 65 expansion deals ($22.1M); 9 have units, 2 have ship dates, 0 have a forecast category."
+    query: queries/dq_crm_expansion_completeness.sql
+    query_verified: false
+    tested: false
+    catalog_draft: false
+    catalog_note: "Candidate for a catalog draft once the query is verified. Never confirm without Jeff."
+    compute:
+      kind: raw_ratio
+      numerator: complete
+      denominator: opportunities
+      scale: 100
+      coverage_fields:
+        units_by_product: with_units
+        target_ship_date: with_target_ship
+        forecast_category: with_forecast_category
+        payment_terms: with_payment_terms
+        close_date: with_close_date
+
+  - id: dq_crm_late_stage_completeness
+    team: company
+    tier: data_quality
+    dq_panel: crm_late_stage
+    name: Late-stage deal data completeness
+    owner: null
+    owner_status: not_set
+    owner_proposed_note: "Sales or RevOps; owner not named in the source prompt"
+    definition: Share of open late-stage deals that carry units by product, a target ship date, a forecast category and a close date. Per-field coverage is shown alongside.
+    formula: "complete / open late-stage opportunities x 100, same 'complete' rule as expansion-deal completeness"
+    unit: percent
+    direction: higher_better
+    source:
+      type: warehouse
+      label: RAW.SUPABASE_CRM.OPPORTUNITIES + RAW.SUPABASE_CRM.OPPORTUNITY_LINES
+      tables: [RAW.SUPABASE_CRM.OPPORTUNITIES, RAW.SUPABASE_CRM.OPPORTUNITY_LINES]
+      columns: [OPPORTUNITY_LINES.UNITS, OPPORTUNITY_LINES.PRODUCT_ID, OPPORTUNITY_LINES.TARGET_SHIP_ON, OPPORTUNITY_LINES.FACILITY_ID]
+      unverified_columns: [opportunity id, line-to-opportunity key, open flag or stage, which stages count as late, forecast category, payment terms, close date, last-updated timestamp]
+    refresh: daily
+    stale_after_days: 2
+    source_stale_after_days: 7
+    target: null
+    target_status: not_set
+    proposed_note: "No target stated. Which stages count as late-stage is not defined in the source prompt."
+    thresholds: null
+    threshold_status: not_set
+    status: partial
+    status_note: "Line columns are verified names; every OPPORTUNITIES column, the join key and the late-stage stage list are placeholders."
+    reference_check: "Last known, all open deals (checked Dec 21-28, not re-verified): 169 open, about $55.8M; units on 37, ship date on 3, forecast category on 2, payment terms on 1, close date missing on 19. No late-stage split was given."
+    query: queries/dq_crm_late_stage_completeness.sql
+    query_verified: false
+    tested: false
+    catalog_draft: false
+    compute:
+      kind: raw_ratio
+      numerator: complete
+      denominator: opportunities
+      scale: 100
+      coverage_fields:
+        units_by_product: with_units
+        target_ship_date: with_target_ship
+        forecast_category: with_forecast_category
+        payment_terms: with_payment_terms
+        close_date: with_close_date
+
+  # ----- Supporting: site "no" log -----------------------------------------
+  - id: sd_site_no_open
+    team: service_delivery
+    tier: supporting
+    name: Open "no"s from sites
+    owner: Rasheen
+    owner_status: proposed
+    definition: Every open "no" from a site, with its reason (product, service, relationship, customer-side), owner and days open. The number is how many are open.
+    formula: "count of site_no_log rows opened on or before the snapshot date and not yet closed; broken down by reason; days open = snapshot date - opened_date"
+    unit: count
+    direction: lower_better
+    source:
+      type: manual
+      label: manual entry (manual/site_no_log.csv)
+      tables: [manual/site_no_log.csv]
+      columns: [no_id, customer, site, reason, owner, opened_date, closed_date]
+    refresh: weekly, and whenever a site says no
+    stale_after_days: 7
+    target: null
+    target_status: not_set
+    proposed_note: "No target stated"
+    thresholds: null
+    threshold_status: not_set
+    status: manual
+    status_note: "No system source. Owner shown is the table steward (proposed); each row carries its own owner."
+    query: null
+    tested: false
+    catalog_draft: false
+    compute: {kind: manual, function: site_no_open, table: site_no_log}
+
+  # ----- Supporting: expedite spend ----------------------------------------
+  - id: sc_expedite_spend
+    team: supply_chain
+    tier: supporting
+    name: Expedite spend by reason (2027 to date)
+    owner: null
+    owner_status: not_set
+    owner_proposed_note: "[Kendricks or Lan]"
+    definition: Expedite premiums paid in 2027 to date, broken down by reason.
+    formula: "sum(amount_usd) where spend_date is in the period and on or before the snapshot date; grouped by reason"
+    unit: usd
+    direction: lower_better
+    source:
+      type: manual
+      label: manual entry (manual/expedite_spend.csv)
+      tables: [manual/expedite_spend.csv]
+      columns: [entry_id, spend_date, reason, amount_usd]
+    refresh: monthly
+    stale_after_days: 35
+    target: null
+    target_status: not_set
+    proposed_note: "No target stated. A baseline exists; it is not a target."
+    baseline:
+      value: 360000
+      display: "about $360K"
+      unit: usd
+      label: estimate
+      period: last year
+      basis: "Source prompt section 1: about $360K last year, estimated as POs issued under 14 days against a 20-day average supplier lead time"
+    thresholds: null
+    threshold_status: not_set
+    status: manual
+    status_note: "Reason is not derivable from purchasing data, so this is manual. See sc_expedite_spend_short_lead_est for the warehouse estimate."
+    query: null
+    tested: false
+    catalog_draft: false
+    compute: {kind: manual, function: expedite_spend, table: expedite_spend}
+
+  - id: sc_expedite_spend_short_lead_est
+    team: supply_chain
+    tier: supporting
+    name: Short-lead PO spend, estimate (2027 to date)
+    owner: null
+    owner_status: not_set
+    owner_proposed_note: "[Kendricks or Lan]"
+    definition: An estimate of expedite exposure using the same method as the baseline, the value of POs issued with under 14 days to their need date. It is an estimate of exposure, not actual premium paid.
+    formula: "sum of PO line amount where (need date - issue date) < 14 days and issue date is in the period"
+    unit: usd
+    direction: lower_better
+    source:
+      type: warehouse
+      label: PO_LINE_DISTRIBUTIONS (schema RAW.SUPABASE_PURCHASING assumed)
+      tables: [PO_LINE_DISTRIBUTIONS]
+      columns: []
+      unverified_columns: [schema of PO_LINE_DISTRIBUTIONS, PO issue date, need-by or promise date, line amount, last-updated timestamp]
+    refresh: daily
+    stale_after_days: 2
+    source_stale_after_days: 7
+    target: null
+    target_status: not_set
+    proposed_note: "No target stated. A baseline exists; it is not a target."
+    baseline:
+      value: 360000
+      display: "about $360K"
+      unit: usd
+      label: estimate
+      period: last year
+      basis: "Source prompt section 1: about $360K last year, estimated as POs issued under 14 days against a 20-day average supplier lead time"
+    thresholds: null
+    threshold_status: not_set
+    status: partial
+    status_note: "Table name is from source prompt section 3 with no schema and no columns; the schema is assumed to be RAW.SUPABASE_PURCHASING and every column is a placeholder. Whether the baseline counted PO value or premium is not stated."
+    query: queries/sc_expedite_spend_short_lead_est.sql
+    query_verified: false
+    tested: false
+    catalog_draft: false
+    compute: {kind: raw_scalar, field: short_lead_po_spend_usd}
+
+  # ----- Supporting: purchasing data coverage ------------------------------
+  - id: sc_lead_time_coverage
+    team: supply_chain
+    tier: supporting
+    dq_panel: lead_time_coverage
+    name: Supplier lead-time coverage
+    owner: null
+    owner_status: not_set
+    owner_proposed_note: "[Kendricks or Lan]"
+    definition: Share of parts on the approved vendor list that have a supplier lead time recorded.
+    formula: "parts with a lead time / parts x 100"
+    unit: percent
+    direction: higher_better
+    source:
+      type: warehouse
+      label: RAW.SUPABASE_PURCHASING.AVL
+      tables: [RAW.SUPABASE_PURCHASING.AVL]
+      columns: []
+      unverified_columns: [lead-time column, part key (row grain), last-updated timestamp]
+    refresh: daily
+    stale_after_days: 2
+    source_stale_after_days: null   # reference data changes rarely; last-edit date is not a sync signal
+    target: null
+    target_status: not_set
+    proposed_note: "No target stated"
+    thresholds: null
+    threshold_status: not_set
+    status: partial
+    status_note: "Source exists, coverage is poor. Lead-time column name and whether a row is a part or a part-vendor pair were not given."
+    reference_check: "Last known (checked Dec 21-28, not re-verified): lead times on about 63% of parts (2,149 of 3,394), median 14 days."
+    query: queries/sc_lead_time_coverage.sql
+    query_verified: false
+    tested: false
+    catalog_draft: false
+    catalog_note: "Candidate for a catalog draft once the query is verified. Never confirm without Jeff."
+    compute: {kind: raw_ratio, numerator: with_lead_time, denominator: parts, scale: 100}
+
+  - id: sc_reorder_point_coverage
+    team: supply_chain
+    tier: supporting
+    dq_panel: reorder_point_coverage
+    name: Reorder-point coverage
+    owner: null
+    owner_status: not_set
+    owner_proposed_note: "[Kendricks or Lan]"
+    definition: Share of planned items that have a reorder point set.
+    formula: "items with a reorder point / items x 100"
+    unit: percent
+    direction: higher_better
+    source:
+      type: warehouse
+      label: ITEM_PLANNING_PARAMETERS (schema RAW.SUPABASE_PURCHASING assumed)
+      tables: [ITEM_PLANNING_PARAMETERS]
+      columns: []
+      unverified_columns: [schema of ITEM_PLANNING_PARAMETERS, reorder-point column, last-updated timestamp]
+    refresh: daily
+    stale_after_days: 2
+    source_stale_after_days: null   # reference data changes rarely; last-edit date is not a sync signal
+    target: null
+    target_status: not_set
+    proposed_note: "No target stated"
+    thresholds: null
+    threshold_status: not_set
+    status: partial
+    status_note: "Source exists, coverage is poor. Table name was given without a schema; RAW.SUPABASE_PURCHASING is assumed. Reorder-point column name was not given."
+    reference_check: "Last known (checked Dec 21-28, not re-verified): reorder points on 2 of 797 items."
+    query: queries/sc_reorder_point_coverage.sql
+    query_verified: false
+    tested: false
+    catalog_draft: false
+    catalog_note: "Candidate for a catalog draft once the query is verified. Never confirm without Jeff."
+    compute: {kind: raw_ratio, numerator: with_reorder_point, denominator: items, scale: 100}
+
+  - id: sc_inventory_accuracy
+    team: supply_chain
+    tier: supporting
+    name: Inventory accuracy
+    owner: null
+    owner_status: not_set
+    owner_proposed_note: "[Kendricks or Lan]"
+    definition: Inventory record accuracy, as most recently measured, with the method stated.
+    formula: "latest value where measure = inventory_accuracy_pct"
+    unit: percent
+    direction: higher_better
+    source:
+      type: manual
+      label: manual entry (manual/inventory_health.csv)
+      tables: [manual/inventory_health.csv]
+      columns: [measure, value, method]
+    refresh: monthly
+    stale_after_days: 35
+    target: null
+    target_status: not_set
+    proposed_note: "No target stated"
+    thresholds: null
+    threshold_status: not_set
+    status: manual
+    status_note: "No inventory table was named in source prompt section 3."
+    query: null
+    tested: false
+    catalog_draft: false
+    compute: {kind: manual, function: inventory_measure, table: inventory_health, measure: inventory_accuracy_pct}
+
+  # ----- Supporting: headcount ---------------------------------------------
+  - id: hc_headcount_over_baseline
+    team: ops
+    tier: supporting
+    name: Headcount over start-of-year baseline (excluding field technicians)
+    owner: Jeff
+    definition: Current Ops headcount minus the start-of-2027 baseline, leaving field technicians out. Zero or below means Ops is running on the headcount it started the year with.
+    formula: "sum(latest headcount per team, category = other) - sum(baseline headcount per team, category = other)"
+    unit: count
+    direction: lower_better
+    source:
+      type: manual
+      label: manual entry (manual/headcount.csv)
+      tables: [manual/headcount.csv]
+      columns: [team, category, headcount, is_baseline]
+    refresh: monthly, and on every hire or departure
+    stale_after_days: 35
+    target: 0
+    target_status: set
+    target_basis: "Source prompt section 1: per the CEO (Dec 29), Ops must do this with the headcount it starts 2027 with; field technicians are the only exception"
+    thresholds: {green: 0, yellow: null}
+    threshold_status: derived_from_stated_target
+    threshold_note: "At or below baseline is green, above it is red. No yellow band."
+    status: manual
+    status_note: "No system source yet (source prompt section 3). Needs a baseline row and a current row for every team."
+    query: null
+    tested: false
+    catalog_draft: false
+    compute: {kind: manual, function: headcount_over_baseline, table: headcount}
+
+  - id: hc_field_technicians
+    team: ops
+    tier: supporting
+    name: Field technician headcount
+    owner: Jeff
+    definition: Current number of field technicians, shown separately because they are the only exception to the headcount cap.
+    formula: "sum(latest headcount per team, category = field_technician); baseline shown alongside when entered"
+    unit: count
+    direction: neutral
+    source:
+      type: manual
+      label: manual entry (manual/headcount.csv)
+      tables: [manual/headcount.csv]
+      columns: [team, category, headcount, is_baseline]
+    refresh: monthly, and on every hire or departure
+    stale_after_days: 35
+    target: null
+    target_status: not_set
+    proposed_note: "No target stated; field technicians are the exception to the cap"
+    thresholds: null
+    threshold_status: not_set
+    status: manual
+    status_note: "No system source yet. Direction is neutral: more or fewer is not good or bad by itself."
+    query: null
+    tested: false
+    catalog_draft: false
+    compute: {kind: manual, function: field_technicians, table: headcount}
+
+  # ----- Supporting: off-plan items ----------------------------------------
+  - id: ops_off_plan_items_open
+    team: ops
+    tier: supporting
+    name: Open off-plan items from leaders' plans
+    owner: Jeff
+    definition: Number of items leaders have reported as off plan and not yet closed. The items themselves appear in the off-plan list.
+    formula: "count of off_plan_items rows with status = open, opened on or before the snapshot date"
+    unit: count
+    direction: lower_better
+    source:
+      type: manual
+      label: manual entry (manual/off_plan_items.csv)
+      tables: [manual/off_plan_items.csv]
+      columns: [item_id, team, what_slipped, impact, fix, status, opened_date, closed_date]
+    refresh: weekly, at staff
+    stale_after_days: 10
+    target: null
+    target_status: not_set
+    proposed_note: "No target stated"
+    thresholds: null
+    threshold_status: not_set
+    status: manual
+    status_note: "Starts empty: leader plans are due Jan 8. An empty table reads as no data, not as zero items."
+    query: null
+    tested: false
+    catalog_draft: false
+    compute: {kind: manual, function: off_plan_items_open, table: off_plan_items}

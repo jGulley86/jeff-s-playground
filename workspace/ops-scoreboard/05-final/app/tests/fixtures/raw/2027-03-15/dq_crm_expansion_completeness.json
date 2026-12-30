@@ -1,0 +1,8 @@
+{
+  "metric_id": "dq_crm_expansion_completeness",
+  "ran_at": "2027-03-15T06:00:00Z",
+  "source": "SYNTHETIC TEST FIXTURE (not a real source)",
+  "source_freshness": "2027-03-15T05:00:00Z",
+  "rows": [{"opportunities": 10, "complete": 1, "with_units": 4, "with_target_ship": 2, "with_forecast_category": 0, "with_payment_terms": 1, "with_close_date": 8}],
+  "provenance": {"synthetic": true, "note": "unit-test fixture, not real data"}
+}

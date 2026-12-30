@@ -1,0 +1,20 @@
+# SYNTHETIC. Not real Slip data.
+id: S07
+synthetic: true
+title: Fleet availability of exactly 98.5 meets the floor
+tests: [status green, boundary exactly on a floor, no yellow band, catalog-governed metric]
+date: "2027-03-15"
+raw:
+  sd_fleet_availability: {row: {availability_pct: 98.5}}
+# Worked by hand: floor is 98.5 "or better", so 98.5 is green. Headlines blind: 11 - fleet - the
+# one covered by L1-BLIND = 9.
+expect:
+  status_counts: {green: 1, no_data: 26}
+  metrics:
+    sd_fleet_availability: {value: 98.5, display: "98.5%", status: green, target_display: "98.5% floor"}
+  off_plan_metrics: []
+  focus:
+    today: [L1-BLIND ops_on_time_deployments, L2-BLIND-EXP dq_crm_expansion_completeness]
+    week: [L3-BLIND L3-BLIND]
+    month: [L3-TARGETS L3-TARGETS, L5-BLIND hc_headcount_over_baseline]
+    fact_contains: {L3-BLIND L3-BLIND: 10 of 11 headline components have no data.}   # v2 (B-1): was 9 of 11; one component is no longer left out of the count

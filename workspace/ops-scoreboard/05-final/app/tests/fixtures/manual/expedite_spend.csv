@@ -1,0 +1,4 @@
+entry_id,po_number,supplier,spend_date,reason,amount_usd,notes,owner,as_of
+SYN-E1,SYN-PO-1,SYN Supplier,2027-02-01,Late Demand,100,,SYN Owner,2027-03-01
+SYN-E2,SYN-PO-2,SYN Supplier,2027-02-15,late demand,50,,SYN Owner,2027-03-01
+SYN-E3,SYN-PO-3,SYN Supplier,2027-03-01,supplier miss,25,,SYN Owner,2027-03-01

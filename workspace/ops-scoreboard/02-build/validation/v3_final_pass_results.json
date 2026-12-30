@@ -1,0 +1,1595 @@
+{
+  "scenarios_run": 66,
+  "passed": 66,
+  "failed": 0,
+  "groups": {
+    "core": {
+      "run": 50,
+      "passed": 50,
+      "failed": 0
+    },
+    "added": {
+      "run": 16,
+      "passed": 16,
+      "failed": 0
+    }
+  },
+  "real_data_untouched": true,
+  "files_hashed": 19,
+  "invariants": {
+    "I1": "note is within the hard character cap, and its estimated height (plus the safety margin) is within one phone screen, as plain markdown and in the panel. One exception (v3, fix G2): a note with two Today items, both in full, may be over one screen if it says so (fits_one_screen false, height recorded), every later item is a title line and nothing optional was added",
+    "I2": "section caps hold: today <= 2, week <= 3, month <= 3",
+    "I3": "every item has why, owner, action and change in the JSON; every sentence is tagged FACT or JUDGMENT; why has a FACT; item 1 and every Today item is in full in the note, each with its own Why, Owner, Do and Change line, each starting with a tag",
+    "I4": "a number in an item's FACT sentence is in the snapshot entry of a metric that item cites (or its off-plan or open-target rows), a count of rows in such an entry, or a snapshot header count; a number in a JUDGMENT sentence or a title is in the rules file; no other line of the note holds a number",
+    "I5": "every Today item is one Jeff acts on personally, for one of the three allowed reasons",
+    "I6": "the engine sends nothing (sends_anything false everywhere) and every rule id exists in the rules file",
+    "I7": "ranked items are in level order 1 to 5",
+    "I8": "every metric without a value shows 'no data' or 'target not set', has a reason and a named source; every value has a derivation and an as-of date",
+    "I9": "the off-plan list holds exactly the red and yellow metrics, plus open manual items",
+    "I10": "no value comes from a non-synthetic source, and status counts add up to the number of metrics",
+    "I11": "a metric whose target needs a parameter that is not set says which one, in every state",
+    "I12": "the 'N of T headline components have no data' fact states the true N and T, and its list has N entries",
+    "I13": "a value from a query marked tested: false or query_verified: false is flagged untested, on the metric and in any focus FACT that quotes it; percents are within 0 to 100",
+    "I14": "a failed self-check still leaves a note that says it could not be produced, with no item in it",
+    "I15": "no metric shows a negative value, except headcount over baseline (a difference, which can be below zero)",
+    "I16": "a This week or This month item is in the note as a title line, a title with one Do line, or in full, or is counted in a '+N more here' line; when any of them is not in full the note says where the full detail is (scoreboard and JSON)"
+  },
+  "results": [
+    {
+      "id": "S01",
+      "group": "core",
+      "file": "S01_empty_state_all_no_data.yaml",
+      "title": "Nothing entered and no query run, every metric is no data",
+      "tests": [
+        "status no_data",
+        "focus on absence of data",
+        "labelled last-checked block",
+        "quiet is not healthy"
+      ],
+      "note": {
+        "chars": 1231,
+        "est_height_px": 830.5,
+        "est_panel_height_px": 818,
+        "fits_one_screen": true,
+        "forms": "FFttt"
+      },
+      "expected": "ops_on_time_deployments: value=, display=no data, status=no_data, gap_code=table_empty, trend=none | prod_robots_ready_early: value=, display=no data, status=no_data, gap_code=table_empty | co_carr_total: value=, status=no_data, gap_code=raw_missing | today: L1-BLIND ops_on_time_deployments; L2-BLIND-EXP dq_crm_expansion_completeness | week: L3-BLIND L3-BLIND | month: L3-TARGETS L3-TARGETS; L5-BLIND hc_headcount_over_baseline",
+      "actual": "ops_on_time_deployments: value=None, status=no_data, trend=none, gap_code=table_empty, display=no data | prod_robots_ready_early: value=None, status=no_data, gap_code=table_empty, display=no data | co_carr_total: value=None, status=no_data, gap_code=raw_missing | today: L1-BLIND ops_on_time_deployments; L2-BLIND-EXP dq_crm_expansion_completeness | week: L3-BLIND L3-BLIND | month: L3-TARGETS L3-TARGETS; L5-BLIND hc_headcount_over_baseline",
+      "result": "PASS",
+      "mismatches": [],
+      "invariant_failures": []
+    },
+    {
+      "id": "S02",
+      "group": "core",
+      "file": "S02_green_on_time_and_value_without_target.yaml",
+      "title": "Two deployments on time gives green; a value with no target is target not set",
+      "tests": [
+        "status green",
+        "status target_not_set",
+        "higher_better",
+        "delivered on the contracted date counts as on time"
+      ],
+      "note": {
+        "chars": 1166,
+        "est_height_px": 810.5,
+        "est_panel_height_px": 822,
+        "fits_one_screen": true,
+        "forms": "FDDD"
+      },
+      "expected": "ops_on_time_deployments: value=100, display=100.0%, status=green, trend=none, stale=no | sc_deployments_late_parts: value=0, display=0, status=green | ops_delivered_paid_revenue: value=0, display=$0, status=target_not_set | today: L2-BLIND-EXP dq_crm_expansion_completeness | week: L3-BLIND L3-BLIND | month: L3-TARGETS L3-TARGETS; L5-BLIND hc_headcount_over_baseline",
+      "actual": "ops_on_time_deployments: value=100, status=green, trend=none, stale=False, display=100.0% | sc_deployments_late_parts: value=0, status=green, display=0 | ops_delivered_paid_revenue: value=0, status=target_not_set, display=$0 | today: L2-BLIND-EXP dq_crm_expansion_completeness | week: L3-BLIND L3-BLIND | month: L3-TARGETS L3-TARGETS; L5-BLIND hc_headcount_over_baseline",
+      "result": "PASS",
+      "mismatches": [],
+      "invariant_failures": []
+    },
+    {
+      "id": "S03",
+      "group": "core",
+      "file": "S03_yellow_exactly_on_the_boundary.yaml",
+      "title": "19 of 20 on time is exactly 95, the yellow boundary",
+      "tests": [
+        "status yellow",
+        "boundary exactly on yellow threshold",
+        "higher_better",
+        "level 1 fires on yellow on-time"
+      ],
+      "note": {
+        "chars": 1294,
+        "est_height_px": 870.5,
+        "est_panel_height_px": 878,
+        "fits_one_screen": false,
+        "forms": "FFttt"
+      },
+      "expected": "ops_on_time_deployments: value=95, display=95.0%, status=yellow | sc_deployments_late_parts: value=0, status=green | today: L1-LATE ops_on_time_deployments; L2-BLIND-EXP dq_crm_expansion_completeness | week: L3-BLIND L3-BLIND | month: L3-TARGETS L3-TARGETS; L5-BLIND hc_headcount_over_baseline",
+      "actual": "ops_on_time_deployments: value=95, status=yellow, display=95.0% | sc_deployments_late_parts: value=0, status=green | today: L1-LATE ops_on_time_deployments; L2-BLIND-EXP dq_crm_expansion_completeness | week: L3-BLIND L3-BLIND | month: L3-TARGETS L3-TARGETS; L5-BLIND hc_headcount_over_baseline",
+      "result": "PASS",
+      "mismatches": [],
+      "invariant_failures": []
+    },
+    {
+      "id": "S04",
+      "group": "core",
+      "file": "S04_red_just_under_the_yellow_band.yaml",
+      "title": "18 of 19 on time is 94.7, just under the yellow band, so red",
+      "tests": [
+        "status red",
+        "just below a threshold",
+        "higher_better"
+      ],
+      "note": {
+        "chars": 1294,
+        "est_height_px": 870.5,
+        "est_panel_height_px": 878,
+        "fits_one_screen": false,
+        "forms": "FFttt"
+      },
+      "expected": "ops_on_time_deployments: value=94.7368, display=94.7%, status=red | today: L1-LATE ops_on_time_deployments; L2-BLIND-EXP dq_crm_expansion_completeness | week: L3-BLIND L3-BLIND | month: L3-TARGETS L3-TARGETS; L5-BLIND hc_headcount_over_baseline",
+      "actual": "ops_on_time_deployments: value=94.7368, status=red, display=94.7% | today: L1-LATE ops_on_time_deployments; L2-BLIND-EXP dq_crm_expansion_completeness | week: L3-BLIND L3-BLIND | month: L3-TARGETS L3-TARGETS; L5-BLIND hc_headcount_over_baseline",
+      "result": "PASS",
+      "mismatches": [],
+      "invariant_failures": []
+    },
+    {
+      "id": "S05",
+      "group": "core",
+      "file": "S05_expansion_share_exactly_at_target.yaml",
+      "title": "Expansion share of exactly 70 is green, and a first reading has no trend",
+      "tests": [
+        "status green",
+        "boundary exactly on green threshold",
+        "higher_better",
+        "trend none",
+        "raw ratio"
+      ],
+      "note": {
+        "chars": 1240,
+        "est_height_px": 830.5,
+        "est_panel_height_px": 820,
+        "fits_one_screen": true,
+        "forms": "FFtxx"
+      },
+      "expected": "co_expansion_share: value=70, display=70.0%, status=green, trend=none | today: L1-BLIND ops_on_time_deployments; L2-BLIND-EXP dq_crm_expansion_completeness | week: L3-BLIND L3-BLIND | month: L3-TARGETS L3-TARGETS; L5-BLIND hc_headcount_over_baseline",
+      "actual": "co_expansion_share: value=70, status=green, trend=none, display=70.0% | today: L1-BLIND ops_on_time_deployments; L2-BLIND-EXP dq_crm_expansion_completeness | week: L3-BLIND L3-BLIND | month: L3-TARGETS L3-TARGETS; L5-BLIND hc_headcount_over_baseline",
+      "result": "PASS",
+      "mismatches": [],
+      "invariant_failures": []
+    },
+    {
+      "id": "S06",
+      "group": "core",
+      "file": "S06_expansion_share_exactly_at_yellow.yaml",
+      "title": "Expansion share of exactly 60 is yellow and raises a level-2 item",
+      "tests": [
+        "status yellow",
+        "boundary exactly on yellow threshold",
+        "level 2 measured",
+        "Jeff acts because it is the constraint"
+      ],
+      "note": {
+        "chars": 1222,
+        "est_height_px": 830.5,
+        "est_panel_height_px": 822,
+        "fits_one_screen": true,
+        "forms": "FFxxxx"
+      },
+      "expected": "co_expansion_share: value=60, display=60.0%, status=yellow | today: L1-BLIND ops_on_time_deployments; L2-BLIND-EXP dq_crm_expansion_completeness | week: L2-MIX co_expansion_share; L3-BLIND L3-BLIND | month: L3-TARGETS L3-TARGETS; L5-BLIND hc_headcount_over_baseline",
+      "actual": "co_expansion_share: value=60, status=yellow, display=60.0% | today: L1-BLIND ops_on_time_deployments; L2-BLIND-EXP dq_crm_expansion_completeness | week: L2-MIX co_expansion_share; L3-BLIND L3-BLIND | month: L3-TARGETS L3-TARGETS; L5-BLIND hc_headcount_over_baseline",
+      "result": "PASS",
+      "mismatches": [],
+      "invariant_failures": []
+    },
+    {
+      "id": "S07",
+      "group": "core",
+      "file": "S07_fleet_exactly_on_the_floor.yaml",
+      "title": "Fleet availability of exactly 98.5 meets the floor",
+      "tests": [
+        "status green",
+        "boundary exactly on a floor",
+        "no yellow band",
+        "catalog-governed metric"
+      ],
+      "note": {
+        "chars": 1240,
+        "est_height_px": 830.5,
+        "est_panel_height_px": 820,
+        "fits_one_screen": true,
+        "forms": "FFtxx"
+      },
+      "expected": "sd_fleet_availability: value=98.5, display=98.5%, status=green | today: L1-BLIND ops_on_time_deployments; L2-BLIND-EXP dq_crm_expansion_completeness | week: L3-BLIND L3-BLIND | month: L3-TARGETS L3-TARGETS; L5-BLIND hc_headcount_over_baseline",
+      "actual": "sd_fleet_availability: value=98.5, status=green, display=98.5% | today: L1-BLIND ops_on_time_deployments; L2-BLIND-EXP dq_crm_expansion_completeness | week: L3-BLIND L3-BLIND | month: L3-TARGETS L3-TARGETS; L5-BLIND hc_headcount_over_baseline",
+      "result": "PASS",
+      "mismatches": [],
+      "invariant_failures": []
+    },
+    {
+      "id": "S08",
+      "group": "core",
+      "file": "S08_fleet_just_under_the_floor.yaml",
+      "title": "Fleet availability of 98.4 is under the floor, red with no yellow band",
+      "tests": [
+        "status red",
+        "no yellow band",
+        "level 1 customer trust",
+        "owner acts and Jeff checks in"
+      ],
+      "note": {
+        "chars": 1222,
+        "est_height_px": 830.5,
+        "est_panel_height_px": 822,
+        "fits_one_screen": true,
+        "forms": "FFxxxx"
+      },
+      "expected": "sd_fleet_availability: value=98.4, display=98.4%, status=red | today: L1-BLIND ops_on_time_deployments; L2-BLIND-EXP dq_crm_expansion_completeness | week: L1-FLEET sd_fleet_availability; L3-BLIND L3-BLIND | month: L3-TARGETS L3-TARGETS; L5-BLIND hc_headcount_over_baseline",
+      "actual": "sd_fleet_availability: value=98.4, status=red, display=98.4% | today: L1-BLIND ops_on_time_deployments; L2-BLIND-EXP dq_crm_expansion_completeness | week: L1-FLEET sd_fleet_availability; L3-BLIND L3-BLIND | month: L3-TARGETS L3-TARGETS; L5-BLIND hc_headcount_over_baseline",
+      "result": "PASS",
+      "mismatches": [],
+      "invariant_failures": []
+    },
+    {
+      "id": "S09",
+      "group": "core",
+      "file": "S09_lower_is_better_zero_is_green.yaml",
+      "title": "A product \"no\" answered in 19 days leaves the quality count at zero, green",
+      "tests": [
+        "status green",
+        "lower_better",
+        "boundary exactly on green threshold of zero"
+      ],
+      "note": {
+        "chars": 1240,
+        "est_height_px": 830.5,
+        "est_panel_height_px": 800,
+        "fits_one_screen": true,
+        "forms": "FFtxx"
+      },
+      "expected": "qual_expansion_lost_to_quality: value=0, display=0, status=green | sd_site_no_open: value=0, status=target_not_set | today: L1-BLIND ops_on_time_deployments; L2-BLIND-EXP dq_crm_expansion_completeness | week: L3-BLIND L3-BLIND | month: L3-TARGETS L3-TARGETS; L5-BLIND hc_headcount_over_baseline",
+      "actual": "qual_expansion_lost_to_quality: value=0, status=green, display=0 | sd_site_no_open: value=0, status=target_not_set | today: L1-BLIND ops_on_time_deployments; L2-BLIND-EXP dq_crm_expansion_completeness | week: L3-BLIND L3-BLIND | month: L3-TARGETS L3-TARGETS; L5-BLIND hc_headcount_over_baseline",
+      "result": "PASS",
+      "mismatches": [],
+      "invariant_failures": []
+    },
+    {
+      "id": "S10",
+      "group": "core",
+      "file": "S10_quality_day_30_is_still_pending.yaml",
+      "title": "On day 30 an unanswered product \"no\" is still pending, not a miss",
+      "tests": [
+        "boundary exactly on the 30-day rule",
+        "lower_better",
+        "open site no raises level 1"
+      ],
+      "note": {
+        "chars": 1222,
+        "est_height_px": 830.5,
+        "est_panel_height_px": 822,
+        "fits_one_screen": true,
+        "forms": "FFxxxx"
+      },
+      "expected": "qual_expansion_lost_to_quality: value=0, status=green | sd_site_no_open: value=1, status=target_not_set | today: L1-BLIND ops_on_time_deployments; L2-BLIND-EXP dq_crm_expansion_completeness | week: L1-SITE-NO sd_site_no_open; L3-BLIND L3-BLIND | month: L3-TARGETS L3-TARGETS; L5-BLIND hc_headcount_over_baseline",
+      "actual": "qual_expansion_lost_to_quality: value=0, status=green | sd_site_no_open: value=1, status=target_not_set | today: L1-BLIND ops_on_time_deployments; L2-BLIND-EXP dq_crm_expansion_completeness | week: L1-SITE-NO sd_site_no_open; L3-BLIND L3-BLIND | month: L3-TARGETS L3-TARGETS; L5-BLIND hc_headcount_over_baseline",
+      "result": "PASS",
+      "mismatches": [],
+      "invariant_failures": []
+    },
+    {
+      "id": "S11",
+      "group": "core",
+      "file": "S11_quality_day_31_is_red.yaml",
+      "title": "On day 31 the same unanswered product \"no\" is a miss, red",
+      "tests": [
+        "status red",
+        "one past the 30-day rule",
+        "lower_better",
+        "no yellow band",
+        "level 1 quality"
+      ],
+      "note": {
+        "chars": 1224,
+        "est_height_px": 830.5,
+        "est_panel_height_px": 822,
+        "fits_one_screen": true,
+        "forms": "FFxxxxx"
+      },
+      "expected": "qual_expansion_lost_to_quality: value=1, display=1, status=red | sd_site_no_open: value=1 | today: L1-BLIND ops_on_time_deployments; L2-BLIND-EXP dq_crm_expansion_completeness | week: L1-QUALITY qual_expansion_lost_to_quality; L1-SITE-NO sd_site_no_open; L3-BLIND L3-BLIND | month: L3-TARGETS L3-TARGETS; L5-BLIND hc_headcount_over_baseline",
+      "actual": "qual_expansion_lost_to_quality: value=1, status=red, display=1 | sd_site_no_open: value=1 | today: L1-BLIND ops_on_time_deployments; L2-BLIND-EXP dq_crm_expansion_completeness | week: L1-QUALITY qual_expansion_lost_to_quality; L1-SITE-NO sd_site_no_open; L3-BLIND L3-BLIND | month: L3-TARGETS L3-TARGETS; L5-BLIND hc_headcount_over_baseline",
+      "result": "PASS",
+      "mismatches": [],
+      "invariant_failures": []
+    },
+    {
+      "id": "S12",
+      "group": "core",
+      "file": "S12_lower_is_better_exactly_at_yellow.yaml",
+      "title": "Close of exactly 12 days against a synthetic 10/12 band is yellow, and not recommended",
+      "tests": [
+        "status yellow",
+        "lower_better",
+        "boundary exactly on yellow threshold",
+        "yellow without a worsening trend is not recommended"
+      ],
+      "note": {
+        "chars": 1240,
+        "est_height_px": 830.5,
+        "est_panel_height_px": 820,
+        "fits_one_screen": true,
+        "forms": "FFtxx"
+      },
+      "expected": "fin_close_days: value=12, display=12 days, status=yellow, trend=none | today: L1-BLIND ops_on_time_deployments; L2-BLIND-EXP dq_crm_expansion_completeness | week: L3-BLIND L3-BLIND | month: L3-TARGETS L3-TARGETS; L5-BLIND hc_headcount_over_baseline",
+      "actual": "fin_close_days: value=12, status=yellow, trend=none, display=12 days | today: L1-BLIND ops_on_time_deployments; L2-BLIND-EXP dq_crm_expansion_completeness | week: L3-BLIND L3-BLIND | month: L3-TARGETS L3-TARGETS; L5-BLIND hc_headcount_over_baseline",
+      "result": "PASS",
+      "mismatches": [],
+      "invariant_failures": []
+    },
+    {
+      "id": "S13",
+      "group": "core",
+      "file": "S13_lower_is_better_exactly_at_green.yaml",
+      "title": "Close of exactly 10 days against a synthetic target of 10 is green",
+      "tests": [
+        "status green",
+        "lower_better",
+        "boundary exactly on green threshold"
+      ],
+      "note": {
+        "chars": 1240,
+        "est_height_px": 830.5,
+        "est_panel_height_px": 820,
+        "fits_one_screen": true,
+        "forms": "FFtxx"
+      },
+      "expected": "fin_close_days: value=10, display=10 days, status=green | today: L1-BLIND ops_on_time_deployments; L2-BLIND-EXP dq_crm_expansion_completeness | week: L3-BLIND L3-BLIND | month: L3-TARGETS L3-TARGETS; L5-BLIND hc_headcount_over_baseline",
+      "actual": "fin_close_days: value=10, status=green, display=10 days | today: L1-BLIND ops_on_time_deployments; L2-BLIND-EXP dq_crm_expansion_completeness | week: L3-BLIND L3-BLIND | month: L3-TARGETS L3-TARGETS; L5-BLIND hc_headcount_over_baseline",
+      "result": "PASS",
+      "mismatches": [],
+      "invariant_failures": []
+    },
+    {
+      "id": "S14",
+      "group": "core",
+      "file": "S14_lower_is_better_over_the_yellow_band.yaml",
+      "title": "Close of 12.5 days is past the yellow band, red, and raises a level-3 item",
+      "tests": [
+        "status red",
+        "lower_better",
+        "just above a threshold",
+        "level 3 red headline",
+        "owner acts and Jeff checks in"
+      ],
+      "note": {
+        "chars": 1222,
+        "est_height_px": 830.5,
+        "est_panel_height_px": 822,
+        "fits_one_screen": true,
+        "forms": "FFxxxx"
+      },
+      "expected": "fin_close_days: value=12.5, display=12.5 days, status=red | today: L1-BLIND ops_on_time_deployments; L2-BLIND-EXP dq_crm_expansion_completeness | week: L3-RED fin_close_days; L3-BLIND L3-BLIND | month: L3-TARGETS L3-TARGETS; L5-BLIND hc_headcount_over_baseline",
+      "actual": "fin_close_days: value=12.5, status=red, display=12.5 days | today: L1-BLIND ops_on_time_deployments; L2-BLIND-EXP dq_crm_expansion_completeness | week: L3-RED fin_close_days; L3-BLIND L3-BLIND | month: L3-TARGETS L3-TARGETS; L5-BLIND hc_headcount_over_baseline",
+      "result": "PASS",
+      "mismatches": [],
+      "invariant_failures": []
+    },
+    {
+      "id": "S15",
+      "group": "core",
+      "file": "S15_unset_parameter_blocks_the_value.yaml",
+      "title": "Robots have data but the ready window is not set, so the tile says target not set",
+      "tests": [
+        "status target_not_set",
+        "parameter not set",
+        "no value is computed from a bracketed guess"
+      ],
+      "note": {
+        "chars": 1231,
+        "est_height_px": 830.5,
+        "est_panel_height_px": 818,
+        "fits_one_screen": true,
+        "forms": "FFttt"
+      },
+      "expected": "prod_robots_ready_early: value=, display=target not set, status=target_not_set, gap_code=parameter_not_set | today: L1-BLIND ops_on_time_deployments; L2-BLIND-EXP dq_crm_expansion_completeness | week: L3-BLIND L3-BLIND | month: L3-TARGETS L3-TARGETS; L5-BLIND hc_headcount_over_baseline",
+      "actual": "prod_robots_ready_early: value=None, status=target_not_set, gap_code=parameter_not_set, display=target not set | today: L1-BLIND ops_on_time_deployments; L2-BLIND-EXP dq_crm_expansion_completeness | week: L3-BLIND L3-BLIND | month: L3-TARGETS L3-TARGETS; L5-BLIND hc_headcount_over_baseline",
+      "result": "PASS",
+      "mismatches": [],
+      "invariant_failures": []
+    },
+    {
+      "id": "S16",
+      "group": "core",
+      "file": "S16_robot_ready_exactly_on_the_deadline.yaml",
+      "title": "With a synthetic 14-day window, a robot ready exactly 14 days ahead is on time",
+      "tests": [
+        "status green",
+        "boundary exactly on a date deadline",
+        "parameter set by synthetic patch"
+      ],
+      "note": {
+        "chars": 1240,
+        "est_height_px": 830.5,
+        "est_panel_height_px": 820,
+        "fits_one_screen": true,
+        "forms": "FFtxx"
+      },
+      "expected": "prod_robots_ready_early: value=100, display=100.0%, status=green | today: L1-BLIND ops_on_time_deployments; L2-BLIND-EXP dq_crm_expansion_completeness | week: L3-BLIND L3-BLIND | month: L3-TARGETS L3-TARGETS; L5-BLIND hc_headcount_over_baseline",
+      "actual": "prod_robots_ready_early: value=100, status=green, display=100.0% | today: L1-BLIND ops_on_time_deployments; L2-BLIND-EXP dq_crm_expansion_completeness | week: L3-BLIND L3-BLIND | month: L3-TARGETS L3-TARGETS; L5-BLIND hc_headcount_over_baseline",
+      "result": "PASS",
+      "mismatches": [],
+      "invariant_failures": []
+    },
+    {
+      "id": "S17",
+      "group": "core",
+      "file": "S17_robot_one_day_short_is_red.yaml",
+      "title": "A robot ready 13 days ahead misses a 14-day window; 1 of 2 is 50, red",
+      "tests": [
+        "status red",
+        "one day past a date deadline",
+        "level 1 threat to a ship date",
+        "owner acts"
+      ],
+      "note": {
+        "chars": 1222,
+        "est_height_px": 830.5,
+        "est_panel_height_px": 822,
+        "fits_one_screen": true,
+        "forms": "FFxxxx"
+      },
+      "expected": "prod_robots_ready_early: value=50, display=50.0%, status=red | today: L1-BLIND ops_on_time_deployments; L2-BLIND-EXP dq_crm_expansion_completeness | week: L1-ROBOTS prod_robots_ready_early; L3-BLIND L3-BLIND | month: L3-TARGETS L3-TARGETS; L5-BLIND hc_headcount_over_baseline",
+      "actual": "prod_robots_ready_early: value=50, status=red, display=50.0% | today: L1-BLIND ops_on_time_deployments; L2-BLIND-EXP dq_crm_expansion_completeness | week: L1-ROBOTS prod_robots_ready_early; L3-BLIND L3-BLIND | month: L3-TARGETS L3-TARGETS; L5-BLIND hc_headcount_over_baseline",
+      "result": "PASS",
+      "mismatches": [],
+      "invariant_failures": []
+    },
+    {
+      "id": "S18",
+      "group": "core",
+      "file": "S18_carr_without_a_plan_is_not_graded.yaml",
+      "title": "CARR has a value and a year-end target but no plan row, so it is not graded",
+      "tests": [
+        "status not_graded",
+        "value and target shown without a colour",
+        "not on the off-plan list"
+      ],
+      "note": {
+        "chars": 1240,
+        "est_height_px": 830.5,
+        "est_panel_height_px": 820,
+        "fits_one_screen": true,
+        "forms": "FFtxx"
+      },
+      "expected": "co_carr_total: value=5000000, display=$5,000,000, status=not_graded | today: L1-BLIND ops_on_time_deployments; L2-BLIND-EXP dq_crm_expansion_completeness | week: L3-BLIND L3-BLIND | month: L3-TARGETS L3-TARGETS; L5-BLIND hc_headcount_over_baseline",
+      "actual": "co_carr_total: value=5000000, status=not_graded, display=$5,000,000 | today: L1-BLIND ops_on_time_deployments; L2-BLIND-EXP dq_crm_expansion_completeness | week: L3-BLIND L3-BLIND | month: L3-TARGETS L3-TARGETS; L5-BLIND hc_headcount_over_baseline",
+      "result": "PASS",
+      "mismatches": [],
+      "invariant_failures": []
+    },
+    {
+      "id": "S19",
+      "group": "core",
+      "file": "S19_carr_exactly_90_percent_of_plan.yaml",
+      "title": "CARR at exactly 90 percent of plan-to-date is yellow and takes a Today slot",
+      "tests": [
+        "status yellow",
+        "boundary exactly on yellow threshold",
+        "plan-to-date grading",
+        "level 2 the constraint",
+        "today overflow moves down"
+      ],
+      "note": {
+        "chars": 1391,
+        "est_height_px": 910.5,
+        "est_panel_height_px": 958,
+        "fits_one_screen": false,
+        "forms": "FFtttt"
+      },
+      "expected": "co_carr_total: value=900, display=$900, status=yellow | today: L1-BLIND ops_on_time_deployments; L2-CARR co_carr_total | week: L2-BLIND-EXP dq_crm_expansion_completeness; L3-BLIND L3-BLIND | month: L3-TARGETS L3-TARGETS; L5-BLIND hc_headcount_over_baseline",
+      "actual": "co_carr_total: value=900, status=yellow, display=$900 | today: L1-BLIND ops_on_time_deployments; L2-CARR co_carr_total | week: L2-BLIND-EXP dq_crm_expansion_completeness; L3-BLIND L3-BLIND | month: L3-TARGETS L3-TARGETS; L5-BLIND hc_headcount_over_baseline",
+      "result": "PASS",
+      "mismatches": [],
+      "invariant_failures": []
+    },
+    {
+      "id": "S20",
+      "group": "core",
+      "file": "S20_carr_just_under_90_percent_of_plan.yaml",
+      "title": "CARR at 89.9 percent of plan-to-date is red",
+      "tests": [
+        "status red",
+        "just below a threshold",
+        "plan-to-date grading"
+      ],
+      "note": {
+        "chars": 1391,
+        "est_height_px": 910.5,
+        "est_panel_height_px": 958,
+        "fits_one_screen": false,
+        "forms": "FFtttt"
+      },
+      "expected": "co_carr_total: value=899, status=red | today: L1-BLIND ops_on_time_deployments; L2-CARR co_carr_total | week: L2-BLIND-EXP dq_crm_expansion_completeness; L3-BLIND L3-BLIND | month: L3-TARGETS L3-TARGETS; L5-BLIND hc_headcount_over_baseline",
+      "actual": "co_carr_total: value=899, status=red | today: L1-BLIND ops_on_time_deployments; L2-CARR co_carr_total | week: L2-BLIND-EXP dq_crm_expansion_completeness; L3-BLIND L3-BLIND | month: L3-TARGETS L3-TARGETS; L5-BLIND hc_headcount_over_baseline",
+      "result": "PASS",
+      "mismatches": [],
+      "invariant_failures": []
+    },
+    {
+      "id": "S21",
+      "group": "core",
+      "file": "S21_manual_table_one_day_stale.yaml",
+      "title": "A deployments table last updated 8 days ago is stale, so its values are withheld",
+      "tests": [
+        "stale source",
+        "stale shows as no data with last known kept",
+        "level 1 blind on a stale table"
+      ],
+      "note": {
+        "chars": 1236,
+        "est_height_px": 830.5,
+        "est_panel_height_px": 818,
+        "fits_one_screen": true,
+        "forms": "FFttt"
+      },
+      "expected": "ops_on_time_deployments: value=, display=no data, status=no_data, stale=yes, gap_code=stale | sc_deployments_late_parts: value=, stale=yes | today: L1-BLIND ops_on_time_deployments; L2-BLIND-EXP dq_crm_expansion_completeness | week: L3-BLIND L3-BLIND | month: L3-TARGETS L3-TARGETS; L5-BLIND hc_headcount_over_baseline",
+      "actual": "ops_on_time_deployments: value=None, status=no_data, stale=True, gap_code=stale, display=no data | sc_deployments_late_parts: value=None, stale=True | today: L1-BLIND ops_on_time_deployments; L2-BLIND-EXP dq_crm_expansion_completeness | week: L3-BLIND L3-BLIND | month: L3-TARGETS L3-TARGETS; L5-BLIND hc_headcount_over_baseline",
+      "result": "PASS",
+      "mismatches": [],
+      "invariant_failures": []
+    },
+    {
+      "id": "S22",
+      "group": "core",
+      "file": "S22_manual_table_exactly_at_the_stale_limit.yaml",
+      "title": "A deployments table updated exactly 7 days ago is still current",
+      "tests": [
+        "stale boundary exactly on the limit",
+        "status green"
+      ],
+      "note": {
+        "chars": 1166,
+        "est_height_px": 810.5,
+        "est_panel_height_px": 822,
+        "fits_one_screen": true,
+        "forms": "FDDD"
+      },
+      "expected": "ops_on_time_deployments: value=100, status=green, stale=no | today: L2-BLIND-EXP dq_crm_expansion_completeness | week: L3-BLIND L3-BLIND | month: L3-TARGETS L3-TARGETS; L5-BLIND hc_headcount_over_baseline",
+      "actual": "ops_on_time_deployments: value=100, status=green, stale=False | today: L2-BLIND-EXP dq_crm_expansion_completeness | week: L3-BLIND L3-BLIND | month: L3-TARGETS L3-TARGETS; L5-BLIND hc_headcount_over_baseline",
+      "result": "PASS",
+      "mismatches": [],
+      "invariant_failures": []
+    },
+    {
+      "id": "S23",
+      "group": "core",
+      "file": "S23_query_stale_on_source_freshness.yaml",
+      "title": "A CRM query run today on data 8 days old is stale",
+      "tests": [
+        "stale source",
+        "source freshness clock",
+        "level 2 blind on stale CRM data",
+        "data-quality source state"
+      ],
+      "note": {
+        "chars": 1210,
+        "est_height_px": 830.5,
+        "est_panel_height_px": 798,
+        "fits_one_screen": true,
+        "forms": "FFttt"
+      },
+      "expected": "dq_crm_expansion_completeness: value=, display=no data, status=no_data, stale=yes, gap_code=stale | today: L1-BLIND ops_on_time_deployments; L2-BLIND-EXP dq_crm_expansion_completeness | week: L3-BLIND L3-BLIND | month: L3-TARGETS L3-TARGETS; L5-BLIND hc_headcount_over_baseline",
+      "actual": "dq_crm_expansion_completeness: value=None, status=no_data, stale=True, gap_code=stale, display=no data | today: L1-BLIND ops_on_time_deployments; L2-BLIND-EXP dq_crm_expansion_completeness | week: L3-BLIND L3-BLIND | month: L3-TARGETS L3-TARGETS; L5-BLIND hc_headcount_over_baseline",
+      "result": "PASS",
+      "mismatches": [],
+      "invariant_failures": []
+    },
+    {
+      "id": "S24",
+      "group": "core",
+      "file": "S24_query_run_date_at_and_past_the_limit.yaml",
+      "title": "A result from a query run 2 days ago is current; one run 3 days ago is stale",
+      "tests": [
+        "stale boundary exactly on the limit",
+        "stale source",
+        "query run-date clock"
+      ],
+      "note": {
+        "chars": 1240,
+        "est_height_px": 830.5,
+        "est_panel_height_px": 820,
+        "fits_one_screen": true,
+        "forms": "FFtxx"
+      },
+      "expected": "sc_lead_time_coverage: value=75, display=75.0%, status=target_not_set, stale=no | sc_reorder_point_coverage: value=, status=no_data, stale=yes, gap_code=stale | today: L1-BLIND ops_on_time_deployments; L2-BLIND-EXP dq_crm_expansion_completeness | week: L3-BLIND L3-BLIND | month: L3-TARGETS L3-TARGETS; L5-BLIND hc_headcount_over_baseline",
+      "actual": "sc_lead_time_coverage: value=75, status=target_not_set, stale=False, display=75.0% | sc_reorder_point_coverage: value=None, status=no_data, stale=True, gap_code=stale | today: L1-BLIND ops_on_time_deployments; L2-BLIND-EXP dq_crm_expansion_completeness | week: L3-BLIND L3-BLIND | month: L3-TARGETS L3-TARGETS; L5-BLIND hc_headcount_over_baseline",
+      "result": "PASS",
+      "mismatches": [],
+      "invariant_failures": []
+    },
+    {
+      "id": "S25",
+      "group": "core",
+      "file": "S25_trend_up_is_good.yaml",
+      "title": "Lead-time coverage 70 then 75 trends up, which is good",
+      "tests": [
+        "trend up",
+        "trend direction good for higher_better",
+        "trend names the earlier snapshot"
+      ],
+      "note": {
+        "chars": 1240,
+        "est_height_px": 830.5,
+        "est_panel_height_px": 820,
+        "fits_one_screen": true,
+        "forms": "FFtxx"
+      },
+      "expected": "sc_lead_time_coverage: value=75, trend=up | today: L1-BLIND ops_on_time_deployments; L2-BLIND-EXP dq_crm_expansion_completeness | week: L3-BLIND L3-BLIND | month: L3-TARGETS L3-TARGETS; L5-BLIND hc_headcount_over_baseline",
+      "actual": "sc_lead_time_coverage: value=75, trend=up | today: L1-BLIND ops_on_time_deployments; L2-BLIND-EXP dq_crm_expansion_completeness | week: L3-BLIND L3-BLIND | month: L3-TARGETS L3-TARGETS; L5-BLIND hc_headcount_over_baseline",
+      "result": "PASS",
+      "mismatches": [],
+      "invariant_failures": []
+    },
+    {
+      "id": "S26",
+      "group": "core",
+      "file": "S26_trend_down_is_bad_but_still_green.yaml",
+      "title": "Fleet availability slips 99.2 to 98.9, still green, so it is noted but not recommended",
+      "tests": [
+        "trend down",
+        "trend direction bad",
+        "Theory of Constraints filter",
+        "green metric is never recommended"
+      ],
+      "note": {
+        "chars": 1240,
+        "est_height_px": 830.5,
+        "est_panel_height_px": 820,
+        "fits_one_screen": true,
+        "forms": "FFtxx"
+      },
+      "expected": "sd_fleet_availability: value=98.9, status=green, trend=down | today: L1-BLIND ops_on_time_deployments; L2-BLIND-EXP dq_crm_expansion_completeness | week: L3-BLIND L3-BLIND | month: L3-TARGETS L3-TARGETS; L5-BLIND hc_headcount_over_baseline",
+      "actual": "sd_fleet_availability: value=98.9, status=green, trend=down | today: L1-BLIND ops_on_time_deployments; L2-BLIND-EXP dq_crm_expansion_completeness | week: L3-BLIND L3-BLIND | month: L3-TARGETS L3-TARGETS; L5-BLIND hc_headcount_over_baseline",
+      "result": "PASS",
+      "mismatches": [],
+      "invariant_failures": []
+    },
+    {
+      "id": "S27",
+      "group": "core",
+      "file": "S27_trend_flat.yaml",
+      "title": "Fleet availability 99.0 on both days is flat",
+      "tests": [
+        "trend flat",
+        "flat is neither good nor bad"
+      ],
+      "note": {
+        "chars": 1240,
+        "est_height_px": 830.5,
+        "est_panel_height_px": 820,
+        "fits_one_screen": true,
+        "forms": "FFtxx"
+      },
+      "expected": "sd_fleet_availability: value=99, status=green, trend=flat | today: L1-BLIND ops_on_time_deployments; L2-BLIND-EXP dq_crm_expansion_completeness | week: L3-BLIND L3-BLIND | month: L3-TARGETS L3-TARGETS; L5-BLIND hc_headcount_over_baseline",
+      "actual": "sd_fleet_availability: value=99, status=green, trend=flat | today: L1-BLIND ops_on_time_deployments; L2-BLIND-EXP dq_crm_expansion_completeness | week: L3-BLIND L3-BLIND | month: L3-TARGETS L3-TARGETS; L5-BLIND hc_headcount_over_baseline",
+      "result": "PASS",
+      "mismatches": [],
+      "invariant_failures": []
+    },
+    {
+      "id": "S28",
+      "group": "core",
+      "file": "S28_trend_skips_a_day_with_no_data.yaml",
+      "title": "With no result yesterday, trend compares against the last day that had a value",
+      "tests": [
+        "trend up",
+        "trend across a gap day",
+        "partial history"
+      ],
+      "note": {
+        "chars": 1240,
+        "est_height_px": 830.5,
+        "est_panel_height_px": 820,
+        "fits_one_screen": true,
+        "forms": "FFtxx"
+      },
+      "expected": "sc_lead_time_coverage: value=75, trend=up | today: L1-BLIND ops_on_time_deployments; L2-BLIND-EXP dq_crm_expansion_completeness | week: L3-BLIND L3-BLIND | month: L3-TARGETS L3-TARGETS; L5-BLIND hc_headcount_over_baseline",
+      "actual": "sc_lead_time_coverage: value=75, trend=up | today: L1-BLIND ops_on_time_deployments; L2-BLIND-EXP dq_crm_expansion_completeness | week: L3-BLIND L3-BLIND | month: L3-TARGETS L3-TARGETS; L5-BLIND hc_headcount_over_baseline",
+      "result": "PASS",
+      "mismatches": [],
+      "invariant_failures": []
+    },
+    {
+      "id": "S29",
+      "group": "core",
+      "file": "S29_trend_up_is_bad_when_lower_is_better.yaml",
+      "title": "Open customer-side \"no\"s go 1 to 2, a bad trend, but Slip cannot fix them so no item",
+      "tests": [
+        "trend up",
+        "trend direction bad for lower_better",
+        "Theory of Constraints filter",
+        "customer-side reasons excluded"
+      ],
+      "note": {
+        "chars": 1240,
+        "est_height_px": 830.5,
+        "est_panel_height_px": 800,
+        "fits_one_screen": true,
+        "forms": "FFtxx"
+      },
+      "expected": "sd_site_no_open: value=2, status=target_not_set, trend=up | qual_expansion_lost_to_quality: value=0, status=green, trend=flat | today: L1-BLIND ops_on_time_deployments; L2-BLIND-EXP dq_crm_expansion_completeness | week: L3-BLIND L3-BLIND | month: L3-TARGETS L3-TARGETS; L5-BLIND hc_headcount_over_baseline",
+      "actual": "sd_site_no_open: value=2, status=target_not_set, trend=up | qual_expansion_lost_to_quality: value=0, status=green, trend=flat | today: L1-BLIND ops_on_time_deployments; L2-BLIND-EXP dq_crm_expansion_completeness | week: L3-BLIND L3-BLIND | month: L3-TARGETS L3-TARGETS; L5-BLIND hc_headcount_over_baseline",
+      "result": "PASS",
+      "mismatches": [],
+      "invariant_failures": []
+    },
+    {
+      "id": "S30",
+      "group": "core",
+      "file": "S30_query_results_rejected_three_ways.yaml",
+      "title": "A file that is not JSON, one with the wrong metric id and one missing a key are all rejected",
+      "tests": [
+        "malformed raw files",
+        "rejected input is no data with the reason",
+        "nothing is guessed"
+      ],
+      "note": {
+        "chars": 1231,
+        "est_height_px": 830.5,
+        "est_panel_height_px": 818,
+        "fits_one_screen": true,
+        "forms": "FFttt"
+      },
+      "expected": "co_carr_total: value=, status=no_data, gap_code=raw_rejected | co_carr_new_2027: value=, status=no_data, gap_code=raw_rejected | co_carr_new_logo_2027: value=, status=no_data, gap_code=raw_rejected | today: L1-BLIND ops_on_time_deployments; L2-BLIND-EXP dq_crm_expansion_completeness | week: L3-BLIND L3-BLIND | month: L3-TARGETS L3-TARGETS; L5-BLIND hc_headcount_over_baseline",
+      "actual": "co_carr_total: value=None, status=no_data, gap_code=raw_rejected | co_carr_new_2027: value=None, status=no_data, gap_code=raw_rejected | co_carr_new_logo_2027: value=None, status=no_data, gap_code=raw_rejected | today: L1-BLIND ops_on_time_deployments; L2-BLIND-EXP dq_crm_expansion_completeness | week: L3-BLIND L3-BLIND | month: L3-TARGETS L3-TARGETS; L5-BLIND hc_headcount_over_baseline",
+      "result": "PASS",
+      "mismatches": [],
+      "invariant_failures": []
+    },
+    {
+      "id": "S31",
+      "group": "core",
+      "file": "S31_query_results_unusable_three_ways.yaml",
+      "title": "A null result, a zero denominator and a two-row result are no data, never zero",
+      "tests": [
+        "partial data",
+        "null is not zero",
+        "zero denominator",
+        "wrong row count"
+      ],
+      "note": {
+        "chars": 1231,
+        "est_height_px": 830.5,
+        "est_panel_height_px": 818,
+        "fits_one_screen": true,
+        "forms": "FFttt"
+      },
+      "expected": "co_carr_expansion_2027: value=, display=no data, status=no_data, gap_code=raw_unusable | co_expansion_share: value=, status=no_data, gap_code=raw_unusable | sc_lead_time_coverage: value=, status=no_data, gap_code=raw_unusable | today: L1-BLIND ops_on_time_deployments; L2-BLIND-EXP dq_crm_expansion_completeness | week: L3-BLIND L3-BLIND | month: L3-TARGETS L3-TARGETS; L5-BLIND hc_headcount_over_baseline",
+      "actual": "co_carr_expansion_2027: value=None, status=no_data, gap_code=raw_unusable, display=no data | co_expansion_share: value=None, status=no_data, gap_code=raw_unusable | sc_lead_time_coverage: value=None, status=no_data, gap_code=raw_unusable | today: L1-BLIND ops_on_time_deployments; L2-BLIND-EXP dq_crm_expansion_completeness | week: L3-BLIND L3-BLIND | month: L3-TARGETS L3-TARGETS; L5-BLIND hc_headcount_over_baseline",
+      "result": "PASS",
+      "mismatches": [],
+      "invariant_failures": []
+    },
+    {
+      "id": "S32",
+      "group": "core",
+      "file": "S32_fleet_value_without_catalog_reference.yaml",
+      "title": "A fleet availability figure that does not name its catalog metric is refused",
+      "tests": [
+        "malformed raw file",
+        "catalog-governed metric",
+        "a plausible number is still refused without provenance"
+      ],
+      "note": {
+        "chars": 1231,
+        "est_height_px": 830.5,
+        "est_panel_height_px": 818,
+        "fits_one_screen": true,
+        "forms": "FFttt"
+      },
+      "expected": "sd_fleet_availability: value=, display=no data, status=no_data, gap_code=raw_rejected | today: L1-BLIND ops_on_time_deployments; L2-BLIND-EXP dq_crm_expansion_completeness | week: L3-BLIND L3-BLIND | month: L3-TARGETS L3-TARGETS; L5-BLIND hc_headcount_over_baseline",
+      "actual": "sd_fleet_availability: value=None, status=no_data, gap_code=raw_rejected, display=no data | today: L1-BLIND ops_on_time_deployments; L2-BLIND-EXP dq_crm_expansion_completeness | week: L3-BLIND L3-BLIND | month: L3-TARGETS L3-TARGETS; L5-BLIND hc_headcount_over_baseline",
+      "result": "PASS",
+      "mismatches": [],
+      "invariant_failures": []
+    },
+    {
+      "id": "S33",
+      "group": "core",
+      "file": "S33_bad_manual_rows_are_dropped_not_guessed.yaml",
+      "title": "A bad date, a short row and a future-dated row are dropped; the good row still counts",
+      "tests": [
+        "partial data",
+        "malformed manual rows",
+        "future as_of ignored",
+        "warnings logged"
+      ],
+      "note": {
+        "chars": 1166,
+        "est_height_px": 810.5,
+        "est_panel_height_px": 822,
+        "fits_one_screen": true,
+        "forms": "FDDD"
+      },
+      "expected": "ops_on_time_deployments: value=100, status=green | sc_deployments_late_parts: value=0, status=green | ops_delivered_paid_revenue: value=0 | today: L2-BLIND-EXP dq_crm_expansion_completeness | week: L3-BLIND L3-BLIND | month: L3-TARGETS L3-TARGETS; L5-BLIND hc_headcount_over_baseline",
+      "actual": "ops_on_time_deployments: value=100, status=green | sc_deployments_late_parts: value=0, status=green | ops_delivered_paid_revenue: value=0 | today: L2-BLIND-EXP dq_crm_expansion_completeness | week: L3-BLIND L3-BLIND | month: L3-TARGETS L3-TARGETS; L5-BLIND hc_headcount_over_baseline",
+      "result": "PASS",
+      "mismatches": [],
+      "invariant_failures": []
+    },
+    {
+      "id": "S34",
+      "group": "core",
+      "file": "S34_manual_table_with_the_wrong_header.yaml",
+      "title": "A headcount file with the wrong columns is a logged gap, not a guess",
+      "tests": [
+        "malformed manual table",
+        "table error",
+        "level 5 blind"
+      ],
+      "note": {
+        "chars": 1231,
+        "est_height_px": 830.5,
+        "est_panel_height_px": 818,
+        "fits_one_screen": true,
+        "forms": "FFttt"
+      },
+      "expected": "hc_headcount_over_baseline: value=, status=no_data, gap_code=table_error | hc_field_technicians: value=, status=no_data, gap_code=table_error | today: L1-BLIND ops_on_time_deployments; L2-BLIND-EXP dq_crm_expansion_completeness | week: L3-BLIND L3-BLIND | month: L3-TARGETS L3-TARGETS; L5-BLIND hc_headcount_over_baseline",
+      "actual": "hc_headcount_over_baseline: value=None, status=no_data, gap_code=table_error | hc_field_technicians: value=None, status=no_data, gap_code=table_error | today: L1-BLIND ops_on_time_deployments; L2-BLIND-EXP dq_crm_expansion_completeness | week: L3-BLIND L3-BLIND | month: L3-TARGETS L3-TARGETS; L5-BLIND hc_headcount_over_baseline",
+      "result": "PASS",
+      "mismatches": [],
+      "invariant_failures": []
+    },
+    {
+      "id": "S35",
+      "group": "core",
+      "file": "S35_coverage_with_one_field_missing.yaml",
+      "title": "A CRM result missing one field count still gives the share; that one field shows no data",
+      "tests": [
+        "partial data",
+        "per-field coverage",
+        "level 2 late-stage gap stands alone"
+      ],
+      "note": {
+        "chars": 1162,
+        "est_height_px": 826.5,
+        "est_panel_height_px": 806,
+        "fits_one_screen": true,
+        "forms": "FDDDt"
+      },
+      "expected": "dq_crm_expansion_completeness: value=80, display=80.0%, status=target_not_set | dq_crm_expansion_completeness coverage: units_by_product=90, target_ship_date=90, forecast_category=80, payment_terms=None, close_date=100 | today: L1-BLIND ops_on_time_deployments | week: L2-BLIND-LATE dq_crm_late_stage_completeness; L3-BLIND L3-BLIND | month: L3-TARGETS L3-TARGETS; L5-BLIND hc_headcount_over_baseline",
+      "actual": "dq_crm_expansion_completeness: value=80, status=target_not_set, display=80.0% | dq_crm_expansion_completeness coverage: units_by_product=90, target_ship_date=90, forecast_category=80, payment_terms=None, close_date=100 | today: L1-BLIND ops_on_time_deployments | week: L2-BLIND-LATE dq_crm_late_stage_completeness; L3-BLIND L3-BLIND | month: L3-TARGETS L3-TARGETS; L5-BLIND hc_headcount_over_baseline",
+      "result": "PASS",
+      "mismatches": [],
+      "invariant_failures": []
+    },
+    {
+      "id": "S36",
+      "group": "core",
+      "file": "S36_known_answer_crm_all_open_deals.yaml",
+      "title": "Known answer, 169 open deals with 37, 3, 2, 1 and 150 fields filled",
+      "tests": [
+        "known-answer coverage arithmetic",
+        "section 3 figures",
+        "level 2 measured late-stage"
+      ],
+      "note": {
+        "chars": 1222,
+        "est_height_px": 830.5,
+        "est_panel_height_px": 822,
+        "fits_one_screen": true,
+        "forms": "FFxxxx"
+      },
+      "expected": "dq_crm_late_stage_completeness: value=0, display=0.0%, status=target_not_set | dq_crm_late_stage_completeness coverage: units_by_product=21.8935, target_ship_date=1.7751, forecast_category=1.1834, payment_terms=0.5917, close_date=88.7574 | today: L1-BLIND ops_on_time_deployments; L2-BLIND-EXP dq_crm_expansion_completeness | week: L2-CRM-LATE dq_crm_late_stage_completeness; L3-BLIND L3-BLIND | month: L3-TARGETS L3-TARGETS; L5-BLIND hc_headcount_over_baseline",
+      "actual": "dq_crm_late_stage_completeness: value=0, status=target_not_set, display=0.0% | dq_crm_late_stage_completeness coverage: units_by_product=21.8935, target_ship_date=1.7751, forecast_category=1.1834, payment_terms=0.5917, close_date=88.7574 | today: L1-BLIND ops_on_time_deployments; L2-BLIND-EXP dq_crm_expansion_completeness | week: L2-CRM-LATE dq_crm_late_stage_completeness; L3-BLIND L3-BLIND | month: L3-TARGETS L3-TARGETS; L5-BLIND hc_headcount_over_baseline",
+      "result": "PASS",
+      "mismatches": [],
+      "invariant_failures": []
+    },
+    {
+      "id": "S37",
+      "group": "core",
+      "file": "S37_known_answer_crm_expansion_deals.yaml",
+      "title": "Known answer, 65 expansion deals with 9 units, 2 ship dates, 0 forecast categories",
+      "tests": [
+        "known-answer coverage arithmetic",
+        "section 3 figures",
+        "level 2 measured expansion",
+        "labelled last-checked block",
+        "tie on lowest field"
+      ],
+      "note": {
+        "chars": 1394,
+        "est_height_px": 890.5,
+        "est_panel_height_px": 938,
+        "fits_one_screen": false,
+        "forms": "FFttt"
+      },
+      "expected": "dq_crm_expansion_completeness: value=0, display=0.0%, status=target_not_set | dq_crm_expansion_completeness coverage: units_by_product=13.8462, target_ship_date=3.0769, forecast_category=0, payment_terms=0, close_date=92.3077 | today: L1-BLIND ops_on_time_deployments; L2-CRM-EXP dq_crm_expansion_completeness | week: L3-BLIND L3-BLIND | month: L3-TARGETS L3-TARGETS; L5-BLIND hc_headcount_over_baseline",
+      "actual": "dq_crm_expansion_completeness: value=0, status=target_not_set, display=0.0% | dq_crm_expansion_completeness coverage: units_by_product=13.8462, target_ship_date=3.0769, forecast_category=0, payment_terms=0, close_date=92.3077 | today: L1-BLIND ops_on_time_deployments; L2-CRM-EXP dq_crm_expansion_completeness | week: L3-BLIND L3-BLIND | month: L3-TARGETS L3-TARGETS; L5-BLIND hc_headcount_over_baseline",
+      "result": "PASS",
+      "mismatches": [],
+      "invariant_failures": []
+    },
+    {
+      "id": "S38",
+      "group": "core",
+      "file": "S38_known_answer_purchasing_coverage.yaml",
+      "title": "Known answer, 2,149 of 3,394 parts and 2 of 797 items",
+      "tests": [
+        "known-answer coverage arithmetic",
+        "section 3 figures",
+        "supporting signals are not recommended"
+      ],
+      "note": {
+        "chars": 1240,
+        "est_height_px": 830.5,
+        "est_panel_height_px": 800,
+        "fits_one_screen": true,
+        "forms": "FFtxx"
+      },
+      "expected": "sc_lead_time_coverage: value=63.3176, display=63.3%, status=target_not_set | sc_reorder_point_coverage: value=0.2509, display=0.3%, status=target_not_set | today: L1-BLIND ops_on_time_deployments; L2-BLIND-EXP dq_crm_expansion_completeness | week: L3-BLIND L3-BLIND | month: L3-TARGETS L3-TARGETS; L5-BLIND hc_headcount_over_baseline",
+      "actual": "sc_lead_time_coverage: value=63.3176, status=target_not_set, display=63.3% | sc_reorder_point_coverage: value=0.2509, status=target_not_set, display=0.3% | today: L1-BLIND ops_on_time_deployments; L2-BLIND-EXP dq_crm_expansion_completeness | week: L3-BLIND L3-BLIND | month: L3-TARGETS L3-TARGETS; L5-BLIND hc_headcount_over_baseline",
+      "result": "PASS",
+      "mismatches": [],
+      "invariant_failures": []
+    },
+    {
+      "id": "S39",
+      "group": "core",
+      "file": "S39_quiet_day.yaml",
+      "title": "Everything at target and current, so the note says nothing needs Jeff",
+      "tests": [
+        "quiet day",
+        "no work is invented",
+        "every headline green"
+      ],
+      "note": {
+        "chars": 237,
+        "est_height_px": 338.5,
+        "est_panel_height_px": 330,
+        "fits_one_screen": true,
+        "forms": ""
+      },
+      "expected": "ops_on_time_deployments: value=100, status=green | ops_delivered_paid_revenue: value=2000, display=$2,000, status=green | sd_would_recommend_share: value=80, status=green | prod_robots_ready_early: value=100, status=green | fin_commitment_cash_check: value=100, status=green | co_carr_total: value=1000, status=green | hc_headcount_over_baseline: value=0, status=green | hc_field_technicians: value=3, status=target_not_set | sc_inventory_accuracy: value=97, status=target_not_set | today: none | week: none | month: none",
+      "actual": "ops_on_time_deployments: value=100, status=green | ops_delivered_paid_revenue: value=2000, status=green, display=$2,000 | sd_would_recommend_share: value=80, status=green | prod_robots_ready_early: value=100, status=green | fin_commitment_cash_check: value=100, status=green | co_carr_total: value=1000, status=green | hc_headcount_over_baseline: value=0, status=green | hc_field_technicians: value=3, status=target_not_set | sc_inventory_accuracy: value=97, status=target_not_set | today: none | week: none | month: none",
+      "result": "PASS",
+      "mismatches": [],
+      "invariant_failures": []
+    },
+    {
+      "id": "S40",
+      "group": "core",
+      "file": "S40_level_1_wins.yaml",
+      "title": "A late deployment outranks CRM gaps, a red headline and headcount",
+      "tests": [
+        "focus level 1 wins",
+        "prioritization order across levels",
+        "unset owner makes it Jeff's decision"
+      ],
+      "note": {
+        "chars": 1114,
+        "est_height_px": 810.5,
+        "est_panel_height_px": 778,
+        "fits_one_screen": true,
+        "forms": "FFttt"
+      },
+      "expected": "ops_on_time_deployments: value=66.6667, display=66.7%, status=red | sc_deployments_late_parts: value=1, status=red | qual_carrier_mod_gates_off_schedule: value=1, status=red | hc_headcount_over_baseline: value=1, status=red | dq_crm_expansion_completeness: value=20, status=target_not_set | today: L1-LATE ops_on_time_deployments; L1-PARTS sc_deployments_late_parts | week: L2-CRM-EXP dq_crm_expansion_completeness; L3-RED qual_carrier_mod_gates_off_schedule | month: L5-HEADCOUNT hc_headcount_over_baseline",
+      "actual": "ops_on_time_deployments: value=66.6667, status=red, display=66.7% | sc_deployments_late_parts: value=1, status=red | qual_carrier_mod_gates_off_schedule: value=1, status=red | hc_headcount_over_baseline: value=1, status=red | dq_crm_expansion_completeness: value=20, status=target_not_set | today: L1-LATE ops_on_time_deployments; L1-PARTS sc_deployments_late_parts | week: L2-CRM-EXP dq_crm_expansion_completeness; L3-RED qual_carrier_mod_gates_off_schedule | month: L5-HEADCOUNT hc_headcount_over_baseline",
+      "result": "PASS",
+      "mismatches": [],
+      "invariant_failures": []
+    },
+    {
+      "id": "S41",
+      "group": "core",
+      "file": "S41_level_2_wins.yaml",
+      "title": "With no threat to a contracted date, the CRM gap that blinds planning comes first",
+      "tests": [
+        "focus level 2 wins",
+        "prioritization order across levels",
+        "crosses teams"
+      ],
+      "note": {
+        "chars": 1046,
+        "est_height_px": 734.5,
+        "est_panel_height_px": 716,
+        "fits_one_screen": true,
+        "forms": "FDD"
+      },
+      "expected": "today: L2-CRM-EXP dq_crm_expansion_completeness | week: L3-RED qual_carrier_mod_gates_off_schedule | month: L5-HEADCOUNT hc_headcount_over_baseline",
+      "actual": "today: L2-CRM-EXP dq_crm_expansion_completeness | week: L3-RED qual_carrier_mod_gates_off_schedule | month: L5-HEADCOUNT hc_headcount_over_baseline",
+      "result": "PASS",
+      "mismatches": [],
+      "invariant_failures": []
+    },
+    {
+      "id": "S42",
+      "group": "core",
+      "file": "S42_level_3_wins.yaml",
+      "title": "With levels 1 and 2 clear, the red headline comes first",
+      "tests": [
+        "focus level 3 wins",
+        "prioritization order across levels",
+        "carrier modification names engineering"
+      ],
+      "note": {
+        "chars": 967,
+        "est_height_px": 730.5,
+        "est_panel_height_px": 722,
+        "fits_one_screen": true,
+        "forms": "FDD"
+      },
+      "expected": "sc_inventory_accuracy: value=90, display=90.0%, status=target_not_set | today: none | week: L3-RED qual_carrier_mod_gates_off_schedule | month: L4-INVENTORY sc_inventory_accuracy; L5-HEADCOUNT hc_headcount_over_baseline",
+      "actual": "sc_inventory_accuracy: value=90, status=target_not_set, display=90.0% | today: none | week: L3-RED qual_carrier_mod_gates_off_schedule | month: L4-INVENTORY sc_inventory_accuracy; L5-HEADCOUNT hc_headcount_over_baseline",
+      "result": "PASS",
+      "mismatches": [],
+      "invariant_failures": []
+    },
+    {
+      "id": "S43",
+      "group": "core",
+      "file": "S43_level_4_wins.yaml",
+      "title": "With levels 1 to 3 clear, the cross-team dependency comes before headcount",
+      "tests": [
+        "focus level 4 wins",
+        "prioritization order across levels",
+        "proposed line is labelled a judgment"
+      ],
+      "note": {
+        "chars": 1069,
+        "est_height_px": 754.5,
+        "est_panel_height_px": 756,
+        "fits_one_screen": true,
+        "forms": "FF"
+      },
+      "expected": "today: none | week: none | month: L4-INVENTORY sc_inventory_accuracy; L5-HEADCOUNT hc_headcount_over_baseline",
+      "actual": "today: none | week: none | month: L4-INVENTORY sc_inventory_accuracy; L5-HEADCOUNT hc_headcount_over_baseline",
+      "result": "PASS",
+      "mismatches": [],
+      "invariant_failures": []
+    },
+    {
+      "id": "S44",
+      "group": "core",
+      "file": "S44_level_5_only.yaml",
+      "title": "Headcount one over baseline is the only thing wrong",
+      "tests": [
+        "focus level 5 wins",
+        "headcount against baseline",
+        "field technicians are the exception"
+      ],
+      "note": {
+        "chars": 560,
+        "est_height_px": 498.5,
+        "est_panel_height_px": 490,
+        "fits_one_screen": true,
+        "forms": "F"
+      },
+      "expected": "hc_headcount_over_baseline: value=1, display=1, status=red | hc_field_technicians: value=6, status=target_not_set | today: none | week: none | month: L5-HEADCOUNT hc_headcount_over_baseline",
+      "actual": "hc_headcount_over_baseline: value=1, status=red, display=1 | hc_field_technicians: value=6, status=target_not_set | today: none | week: none | month: L5-HEADCOUNT hc_headcount_over_baseline",
+      "result": "PASS",
+      "mismatches": [],
+      "invariant_failures": []
+    },
+    {
+      "id": "S45",
+      "group": "core",
+      "file": "S45_tie_between_two_red_headlines.yaml",
+      "title": "Two red headlines at the same level are ordered by their place in the dictionary",
+      "tests": [
+        "ties",
+        "deterministic order",
+        "same rule fires twice",
+        "personal and check-in side by side"
+      ],
+      "note": {
+        "chars": 1035,
+        "est_height_px": 754.5,
+        "est_panel_height_px": 756,
+        "fits_one_screen": true,
+        "forms": "FF"
+      },
+      "expected": "fin_commitment_cash_check: value=0, display=0.0%, status=red | qual_carrier_mod_gates_off_schedule: value=1, status=red | today: none | week: L3-RED qual_carrier_mod_gates_off_schedule; L3-RED fin_commitment_cash_check | month: none",
+      "actual": "fin_commitment_cash_check: value=0, status=red, display=0.0% | qual_carrier_mod_gates_off_schedule: value=1, status=red | today: none | week: L3-RED qual_carrier_mod_gates_off_schedule; L3-RED fin_commitment_cash_check | month: none",
+      "result": "PASS",
+      "mismatches": [],
+      "invariant_failures": []
+    },
+    {
+      "id": "S46",
+      "group": "core",
+      "file": "S46_off_plan_items_routed_and_tied.yaml",
+      "title": "Leaders' off-plan items go to the level of the metric they touch; ties break by id",
+      "tests": [
+        "ties",
+        "off-plan list from leaders",
+        "level 1 threat reported before a miss",
+        "level 4 carrier modification",
+        "section cap overflow"
+      ],
+      "note": {
+        "chars": 1088,
+        "est_height_px": 786.5,
+        "est_panel_height_px": 788,
+        "fits_one_screen": true,
+        "forms": "FDDD"
+      },
+      "expected": "ops_off_plan_items_open: value=4, status=target_not_set | today: none | week: L1-OFFPLAN SYN-O1; L3-OFFPLAN SYN-O3; L3-OFFPLAN SYN-O4 | month: L4-CARRIER SYN-O2",
+      "actual": "ops_off_plan_items_open: value=4, status=target_not_set | today: none | week: L1-OFFPLAN SYN-O1; L3-OFFPLAN SYN-O3; L3-OFFPLAN SYN-O4 | month: L4-CARRIER SYN-O2",
+      "result": "PASS",
+      "mismatches": [],
+      "invariant_failures": []
+    },
+    {
+      "id": "S47",
+      "group": "core",
+      "file": "S47_yellow_worsening_and_yellow_improving.yaml",
+      "title": "Of two yellow headlines, only the one getting worse is recommended",
+      "tests": [
+        "focus level 3 yellow trending worse",
+        "Theory of Constraints filter",
+        "trend up and down for lower_better"
+      ],
+      "note": {
+        "chars": 581,
+        "est_height_px": 498.5,
+        "est_panel_height_px": 510,
+        "fits_one_screen": true,
+        "forms": "F"
+      },
+      "expected": "fin_close_days: value=12, status=yellow, trend=up | sc_inventory_days_on_hand: value=50, display=50 days, status=yellow, trend=down | today: none | week: L3-YELLOW fin_close_days | month: none",
+      "actual": "fin_close_days: value=12, status=yellow, trend=up | sc_inventory_days_on_hand: value=50, status=yellow, trend=down, display=50 days | today: none | week: L3-YELLOW fin_close_days | month: none",
+      "result": "PASS",
+      "mismatches": [],
+      "invariant_failures": []
+    },
+    {
+      "id": "S48",
+      "group": "core",
+      "file": "S48_everything_wrong_at_once.yaml",
+      "title": "Twelve things fire at once; the caps hold and the overflow is counted, not hidden",
+      "tests": [
+        "section caps",
+        "overflow",
+        "hard character cap under load",
+        "prioritization order across levels",
+        "mixed statuses"
+      ],
+      "note": {
+        "chars": 1277,
+        "est_height_px": 926.5,
+        "est_panel_height_px": 864,
+        "fits_one_screen": false,
+        "forms": "FFtttttt"
+      },
+      "expected": "ops_on_time_deployments: value=66.6667, status=red | sc_deployments_late_parts: value=1, status=red | sd_fleet_availability: value=98, status=red | prod_robots_ready_early: value=50, status=red | qual_expansion_lost_to_quality: value=1, status=red | sd_site_no_open: value=1, status=target_not_set | qual_carrier_mod_gates_off_schedule: value=1, status=red | co_carr_total: value=800, status=red | co_expansion_share: value=50, status=red | hc_headcount_over_baseline: value=1, status=red | sd_would_recommend_share: value=75, display=75.0%, status=yellow, trend=none | sc_reorder_point_coverage: value=, status=no_data, stale=yes, gap_code=stale | sc_expedite_spend_short_lead_est: value=, status=no_data, gap_code=raw_missing | ops_delivered_paid_revenue: value=2000, status=green | today: L1-LATE ops_on_time_deployments; L1-PARTS sc_deployments_late_parts | week: L1-ROBOTS prod_robots_ready_early; L1-QUALITY qual_expansion_lost_to_quality; L1-FLEET sd_fleet_availability | month: L1-SITE-NO sd_site_no_open; L2-CARR co_carr_total; L2-MIX co_expansion_share",
+      "actual": "ops_on_time_deployments: value=66.6667, status=red | sc_deployments_late_parts: value=1, status=red | sd_fleet_availability: value=98, status=red | prod_robots_ready_early: value=50, status=red | qual_expansion_lost_to_quality: value=1, status=red | sd_site_no_open: value=1, status=target_not_set | qual_carrier_mod_gates_off_schedule: value=1, status=red | co_carr_total: value=800, status=red | co_expansion_share: value=50, status=red | hc_headcount_over_baseline: value=1, status=red | sd_would_recommend_share: value=75, status=yellow, trend=none, display=75.0% | sc_reorder_point_coverage: value=None, status=no_data, stale=True, gap_code=stale | sc_expedite_spend_short_lead_est: value=None, status=no_data, gap_code=raw_missing | ops_delivered_paid_revenue: value=2000, status=green | today: L1-LATE ops_on_time_deployments; L1-PARTS sc_deployments_late_parts | week: L1-ROBOTS prod_robots_ready_early; L1-QUALITY qual_expansion_lost_to_quality; L1-FLEET sd_fleet_availability | month: L1-SITE-NO sd_site_no_open; L2-CARR co_carr_total; L2-MIX co_expansion_share",
+      "result": "PASS",
+      "mismatches": [],
+      "invariant_failures": []
+    },
+    {
+      "id": "S49",
+      "group": "core",
+      "file": "S49_supporting_signals_are_not_recommended.yaml",
+      "title": "Expedite spend up, lead-time coverage down, a customer-side \"no\" and more technicians raise nothing",
+      "tests": [
+        "Theory of Constraints filter",
+        "quiet day with bad supporting trends",
+        "field technicians are the exception",
+        "trend up and down"
+      ],
+      "note": {
+        "chars": 237,
+        "est_height_px": 338.5,
+        "est_panel_height_px": 330,
+        "fits_one_screen": true,
+        "forms": ""
+      },
+      "expected": "sc_expedite_spend: value=400, display=$400, status=target_not_set, trend=up | sc_lead_time_coverage: value=70, trend=down | sd_site_no_open: value=1, trend=up | hc_field_technicians: value=5, trend=up | hc_headcount_over_baseline: value=0, status=green, trend=flat | qual_expansion_lost_to_quality: value=0, status=green | today: none | week: none | month: none",
+      "actual": "sc_expedite_spend: value=400, status=target_not_set, trend=up, display=$400 | sc_lead_time_coverage: value=70, trend=down | sd_site_no_open: value=1, trend=up | hc_field_technicians: value=5, trend=up | hc_headcount_over_baseline: value=0, status=green, trend=flat | qual_expansion_lost_to_quality: value=0, status=green | today: none | week: none | month: none",
+      "result": "PASS",
+      "mismatches": [],
+      "invariant_failures": []
+    },
+    {
+      "id": "S50",
+      "group": "core",
+      "file": "S50_cross_team_timing_and_deal_terms.yaml",
+      "title": "CRM completeness clears the level-2 line but ship dates and payment terms are thin",
+      "tests": [
+        "focus level 4 cross-team dependencies",
+        "expansion timing from Sales",
+        "deal terms",
+        "coverage arithmetic in the note"
+      ],
+      "note": {
+        "chars": 1158,
+        "est_height_px": 794.5,
+        "est_panel_height_px": 796,
+        "fits_one_screen": true,
+        "forms": "FF"
+      },
+      "expected": "dq_crm_expansion_completeness: value=60, status=target_not_set | dq_crm_late_stage_completeness: value=60, status=target_not_set | dq_crm_expansion_completeness coverage: target_ship_date=70 | dq_crm_late_stage_completeness coverage: payment_terms=50 | today: none | week: L4-TIMING dq_crm_expansion_completeness; L4-TERMS dq_crm_late_stage_completeness | month: none",
+      "actual": "dq_crm_expansion_completeness: value=60, status=target_not_set | dq_crm_late_stage_completeness: value=60, status=target_not_set | dq_crm_expansion_completeness coverage: target_ship_date=70 | dq_crm_late_stage_completeness coverage: payment_terms=50 | today: none | week: L4-TIMING dq_crm_expansion_completeness; L4-TERMS dq_crm_late_stage_completeness | month: none",
+      "result": "PASS",
+      "mismatches": [],
+      "invariant_failures": []
+    },
+    {
+      "id": "S51",
+      "group": "added",
+      "file": "S51_empty_board_names_the_unset_parameter.yaml",
+      "title": "On the empty board, a tile whose target needs an unset parameter says which parameter",
+      "tests": [
+        "status no_data",
+        "parameter not set shown with no data",
+        "target not set named on the tile",
+        "grading basis missing named"
+      ],
+      "note": {
+        "chars": 1231,
+        "est_height_px": 830.5,
+        "est_panel_height_px": 818,
+        "fits_one_screen": true,
+        "forms": "FFttt"
+      },
+      "expected": "prod_robots_ready_early: value=, display=no data, status=no_data, gap_code=table_empty | fin_commitment_cash_check: value=, display=no data, status=no_data, gap_code=table_empty | ops_on_time_deployments: value=, status=no_data | fin_close_days: value=, status=no_data | co_carr_total: value=, status=no_data | co_expansion_share: value=, status=no_data | today: L1-BLIND ops_on_time_deployments; L2-BLIND-EXP dq_crm_expansion_completeness | week: L3-BLIND L3-BLIND | month: L3-TARGETS L3-TARGETS; L5-BLIND hc_headcount_over_baseline",
+      "actual": "prod_robots_ready_early: value=None, status=no_data, gap_code=table_empty, display=no data | fin_commitment_cash_check: value=None, status=no_data, gap_code=table_empty, display=no data | ops_on_time_deployments: value=None, status=no_data | fin_close_days: value=None, status=no_data | co_carr_total: value=None, status=no_data | co_expansion_share: value=None, status=no_data | today: L1-BLIND ops_on_time_deployments; L2-BLIND-EXP dq_crm_expansion_completeness | week: L3-BLIND L3-BLIND | month: L3-TARGETS L3-TARGETS; L5-BLIND hc_headcount_over_baseline",
+      "result": "PASS",
+      "mismatches": [],
+      "invariant_failures": []
+    },
+    {
+      "id": "S52",
+      "group": "added",
+      "file": "S52_unset_threshold_with_rows_and_a_set_window.yaml",
+      "title": "With rows entered, an unset cash-check threshold blocks the value and is named; a set ready window is not flagged",
+      "tests": [
+        "status target_not_set",
+        "parameter not set",
+        "parameter set clears the flag",
+        "focus on an open parameter"
+      ],
+      "note": {
+        "chars": 617,
+        "est_height_px": 498.5,
+        "est_panel_height_px": 490,
+        "fits_one_screen": true,
+        "forms": "F"
+      },
+      "expected": "fin_commitment_cash_check: value=, display=target not set, status=target_not_set, gap_code=parameter_not_set | prod_robots_ready_early: value=100, status=green | co_carr_total: value=1000, status=green | today: none | week: none | month: L3-TARGETS L3-TARGETS",
+      "actual": "fin_commitment_cash_check: value=None, status=target_not_set, gap_code=parameter_not_set, display=target not set | prod_robots_ready_early: value=100, status=green | co_carr_total: value=1000, status=green | today: none | week: none | month: L3-TARGETS L3-TARGETS",
+      "result": "PASS",
+      "mismatches": [],
+      "invariant_failures": []
+    },
+    {
+      "id": "S53",
+      "group": "added",
+      "file": "S53_late_deployment_with_no_reason.yaml",
+      "title": "A late deployment with no late reason means \"late for parts\" cannot be stated, so no number is shown",
+      "tests": [
+        "status no_data",
+        "blank late_reason",
+        "no green from an unexplained late deployment",
+        "gap reason names the rows"
+      ],
+      "note": {
+        "chars": 1010,
+        "est_height_px": 718.5,
+        "est_panel_height_px": 710,
+        "fits_one_screen": true,
+        "forms": "FF"
+      },
+      "expected": "ops_on_time_deployments: value=50, display=50.0%, status=red | sc_deployments_late_parts: value=, display=no data, status=no_data, gap_code=not_computable | ops_delivered_paid_revenue: value=2000, status=green | today: L1-LATE ops_on_time_deployments | week: L3-BLIND L3-BLIND | month: none",
+      "actual": "ops_on_time_deployments: value=50, status=red, display=50.0% | sc_deployments_late_parts: value=None, status=no_data, gap_code=not_computable, display=no data | ops_delivered_paid_revenue: value=2000, status=green | today: L1-LATE ops_on_time_deployments | week: L3-BLIND L3-BLIND | month: none",
+      "result": "PASS",
+      "mismatches": [],
+      "invariant_failures": []
+    },
+    {
+      "id": "S54",
+      "group": "added",
+      "file": "S54_out_of_range_results_are_rejected.yaml",
+      "title": "A percent over 100, a share over 100, negative results and an impossible count are rejected, not shown",
+      "tests": [
+        "status no_data",
+        "out of range raw value",
+        "numerator greater than denominator",
+        "negative raw value",
+        "percent outside 0 to 100",
+        "partial data"
+      ],
+      "note": {
+        "chars": 1162,
+        "est_height_px": 826.5,
+        "est_panel_height_px": 806,
+        "fits_one_screen": true,
+        "forms": "FDDDt"
+      },
+      "expected": "sd_fleet_availability: value=, display=no data, status=no_data, gap_code=raw_unusable | co_expansion_share: value=, display=no data, status=no_data, gap_code=raw_unusable | co_carr_total: value=, status=no_data, gap_code=raw_unusable | sc_lead_time_coverage: value=, status=no_data, gap_code=raw_unusable | sc_inventory_accuracy: value=, display=no data, status=no_data, gap_code=not_computable | dq_crm_expansion_completeness: value=80, display=80.0%, status=target_not_set | dq_crm_expansion_completeness coverage: units_by_product=None, target_ship_date=90 | today: L1-BLIND ops_on_time_deployments | week: L2-BLIND-LATE dq_crm_late_stage_completeness; L3-BLIND L3-BLIND | month: L3-TARGETS L3-TARGETS; L5-BLIND hc_headcount_over_baseline",
+      "actual": "sd_fleet_availability: value=None, status=no_data, gap_code=raw_unusable, display=no data | co_expansion_share: value=None, status=no_data, gap_code=raw_unusable, display=no data | co_carr_total: value=None, status=no_data, gap_code=raw_unusable | sc_lead_time_coverage: value=None, status=no_data, gap_code=raw_unusable | sc_inventory_accuracy: value=None, status=no_data, gap_code=not_computable, display=no data | dq_crm_expansion_completeness: value=80, status=target_not_set, display=80.0% | dq_crm_expansion_completeness coverage: units_by_product=None, target_ship_date=90 | today: L1-BLIND ops_on_time_deployments | week: L2-BLIND-LATE dq_crm_late_stage_completeness; L3-BLIND L3-BLIND | month: L3-TARGETS L3-TARGETS; L5-BLIND hc_headcount_over_baseline",
+      "result": "PASS",
+      "mismatches": [],
+      "invariant_failures": []
+    },
+    {
+      "id": "S55",
+      "group": "added",
+      "file": "S55_query_result_dated_after_the_snapshot.yaml",
+      "title": "A query result dated after the snapshot date is rejected; one dated the same day is used",
+      "tests": [
+        "status no_data",
+        "future-dated ran_at",
+        "boundary exactly on the snapshot date"
+      ],
+      "note": {
+        "chars": 1240,
+        "est_height_px": 830.5,
+        "est_panel_height_px": 820,
+        "fits_one_screen": true,
+        "forms": "FFtxx"
+      },
+      "expected": "sc_lead_time_coverage: value=, display=no data, status=no_data, gap_code=raw_unusable | sc_reorder_point_coverage: value=80, display=80.0%, status=target_not_set, stale=no | today: L1-BLIND ops_on_time_deployments; L2-BLIND-EXP dq_crm_expansion_completeness | week: L3-BLIND L3-BLIND | month: L3-TARGETS L3-TARGETS; L5-BLIND hc_headcount_over_baseline",
+      "actual": "sc_lead_time_coverage: value=None, status=no_data, gap_code=raw_unusable, display=no data | sc_reorder_point_coverage: value=80, status=target_not_set, stale=False, display=80.0% | today: L1-BLIND ops_on_time_deployments; L2-BLIND-EXP dq_crm_expansion_completeness | week: L3-BLIND L3-BLIND | month: L3-TARGETS L3-TARGETS; L5-BLIND hc_headcount_over_baseline",
+      "result": "PASS",
+      "mismatches": [],
+      "invariant_failures": []
+    },
+    {
+      "id": "S56",
+      "group": "added",
+      "file": "S56_untested_query_is_said_on_the_value.yaml",
+      "title": "A value from an untested query is marked \"untested query\" on the metric and in the focus FACT; a tested one is not",
+      "tests": [
+        "untested query flag",
+        "tested query not flagged",
+        "catalog and manual values not flagged",
+        "status red"
+      ],
+      "note": {
+        "chars": 995,
+        "est_height_px": 710.5,
+        "est_panel_height_px": 722,
+        "fits_one_screen": true,
+        "forms": "FDD"
+      },
+      "expected": "co_carr_total: value=800, status=red | co_expansion_share: value=50, status=red | sd_fleet_availability: value=98, status=red | ops_on_time_deployments: value=100, status=green | sc_lead_time_coverage: value=75, status=target_not_set | today: L2-CARR co_carr_total | week: L1-FLEET sd_fleet_availability; L2-MIX co_expansion_share | month: none",
+      "actual": "co_carr_total: value=800, status=red | co_expansion_share: value=50, status=red | sd_fleet_availability: value=98, status=red | ops_on_time_deployments: value=100, status=green | sc_lead_time_coverage: value=75, status=target_not_set | today: L2-CARR co_carr_total | week: L1-FLEET sd_fleet_availability; L2-MIX co_expansion_share | month: none",
+      "result": "PASS",
+      "mismatches": [],
+      "invariant_failures": []
+    },
+    {
+      "id": "S57",
+      "group": "added",
+      "file": "S57_headcount_team_without_a_baseline.yaml",
+      "title": "A team with a current headcount row but no baseline row means headcount over baseline cannot be stated",
+      "tests": [
+        "status no_data",
+        "headcount team without baseline",
+        "focus level 5 blind",
+        "no number from a missing baseline"
+      ],
+      "note": {
+        "chars": 706,
+        "est_height_px": 558.5,
+        "est_panel_height_px": 550,
+        "fits_one_screen": true,
+        "forms": "F"
+      },
+      "expected": "hc_headcount_over_baseline: value=, display=no data, status=no_data, gap_code=not_computable | hc_field_technicians: value=3, status=target_not_set | today: none | week: none | month: L5-BLIND hc_headcount_over_baseline",
+      "actual": "hc_headcount_over_baseline: value=None, status=no_data, gap_code=not_computable, display=no data | hc_field_technicians: value=3, status=target_not_set | today: none | week: none | month: L5-BLIND hc_headcount_over_baseline",
+      "result": "PASS",
+      "mismatches": [],
+      "invariant_failures": []
+    },
+    {
+      "id": "S58",
+      "group": "added",
+      "file": "S58_baseline_estimate_and_plain_words.yaml",
+      "title": "The expedite baseline is carried as \"about $360K\", an estimate with its basis; grading text uses plain words",
+      "tests": [
+        "baseline shown as an estimate",
+        "no internal code in reader text",
+        "last-checked source per fact",
+        "quiet day"
+      ],
+      "note": {
+        "chars": 237,
+        "est_height_px": 338.5,
+        "est_panel_height_px": 330,
+        "fits_one_screen": true,
+        "forms": ""
+      },
+      "expected": "sc_expedite_spend: value=100, status=target_not_set | sd_fleet_availability: value=99, status=green | ops_on_time_deployments: status=green | today: none | week: none | month: none",
+      "actual": "sc_expedite_spend: value=100, status=target_not_set | sd_fleet_availability: value=99, status=green | ops_on_time_deployments: status=green | today: none | week: none | month: none",
+      "result": "PASS",
+      "mismatches": [],
+      "invariant_failures": []
+    },
+    {
+      "id": "S59",
+      "group": "added",
+      "file": "S59_long_off_plan_text_with_numbers.yaml",
+      "title": "Long off-plan text is cut between words, and a number is never printed in part",
+      "tests": [
+        "long free text",
+        "clip on word boundary",
+        "number never truncated",
+        "spaced number kept whole or dropped",
+        "off-plan list from leaders"
+      ],
+      "note": {
+        "chars": 660,
+        "est_height_px": 538.5,
+        "est_panel_height_px": 530,
+        "fits_one_screen": true,
+        "forms": "F"
+      },
+      "expected": "ops_off_plan_items_open: value=1, status=target_not_set | today: none | week: L3-OFFPLAN SYN-O9 | month: none",
+      "actual": "ops_off_plan_items_open: value=1, status=target_not_set | today: none | week: L3-OFFPLAN SYN-O9 | month: none",
+      "result": "PASS",
+      "mismatches": [],
+      "invariant_failures": []
+    },
+    {
+      "id": "S60",
+      "group": "added",
+      "file": "S60_failed_self_check_still_writes_a_note.yaml",
+      "title": "When the note fails its own checks, a note is still written that says so and why",
+      "tests": [
+        "self-check failure",
+        "failure note",
+        "never silently nothing",
+        "status no_data"
+      ],
+      "note": null,
+      "expected": "today: none | week: none | month: none",
+      "actual": "today: none | week: none | month: none",
+      "result": "PASS",
+      "mismatches": [],
+      "invariant_failures": []
+    },
+    {
+      "id": "S61",
+      "group": "added",
+      "file": "S61_off_plan_item_with_an_unknown_metric_id.yaml",
+      "title": "An off-plan item naming a metric id that does not exist is still listed, with a warning",
+      "tests": [
+        "off-plan metric_id validation",
+        "unknown metric id",
+        "warning in the data-quality panel",
+        "undisclosed signal gaps listed"
+      ],
+      "note": {
+        "chars": 586,
+        "est_height_px": 498.5,
+        "est_panel_height_px": 510,
+        "fits_one_screen": true,
+        "forms": "F"
+      },
+      "expected": "ops_off_plan_items_open: value=1, status=target_not_set | today: none | week: L3-OFFPLAN SYN-O7 | month: none",
+      "actual": "ops_off_plan_items_open: value=1, status=target_not_set | today: none | week: L3-OFFPLAN SYN-O7 | month: none",
+      "result": "PASS",
+      "mismatches": [],
+      "invariant_failures": []
+    },
+    {
+      "id": "S62",
+      "group": "added",
+      "file": "S62_last_checked_line_beside_the_item_it_supports.yaml",
+      "title": "The labelled last-checked line is in the note when the item it supports is written in full and it fits",
+      "tests": [
+        "labelled last-checked block",
+        "one phone screen",
+        "item 1 in full",
+        "focus level 2 wins"
+      ],
+      "note": {
+        "chars": 1172,
+        "est_height_px": 810.5,
+        "est_panel_height_px": 782,
+        "fits_one_screen": true,
+        "forms": "FDD"
+      },
+      "expected": "today: L2-CRM-EXP dq_crm_expansion_completeness | week: L3-RED qual_carrier_mod_gates_off_schedule | month: L5-HEADCOUNT hc_headcount_over_baseline",
+      "actual": "today: L2-CRM-EXP dq_crm_expansion_completeness | week: L3-RED qual_carrier_mod_gates_off_schedule | month: L5-HEADCOUNT hc_headcount_over_baseline",
+      "result": "PASS",
+      "mismatches": [],
+      "invariant_failures": []
+    },
+    {
+      "id": "S63",
+      "group": "added",
+      "file": "S63_negative_manual_values_are_rejected.yaml",
+      "title": "Negative close days, inventory days, expedite spend and field technicians are rejected, not shown",
+      "tests": [
+        "status no_data",
+        "negative manual value",
+        "reason names file row and column",
+        "no number from an impossible entry"
+      ],
+      "note": {
+        "chars": 1231,
+        "est_height_px": 830.5,
+        "est_panel_height_px": 818,
+        "fits_one_screen": true,
+        "forms": "FFttt"
+      },
+      "expected": "fin_close_days: value=, display=no data, status=no_data, gap_code=not_computable | sc_inventory_days_on_hand: value=, display=no data, status=no_data, gap_code=not_computable | sc_expedite_spend: value=, display=no data, status=no_data, gap_code=not_computable | hc_field_technicians: value=, display=no data, status=no_data, gap_code=not_computable | hc_headcount_over_baseline: value=, status=no_data | today: L1-BLIND ops_on_time_deployments; L2-BLIND-EXP dq_crm_expansion_completeness | week: L3-BLIND L3-BLIND | month: L3-TARGETS L3-TARGETS; L5-BLIND hc_headcount_over_baseline",
+      "actual": "fin_close_days: value=None, status=no_data, gap_code=not_computable, display=no data | sc_inventory_days_on_hand: value=None, status=no_data, gap_code=not_computable, display=no data | sc_expedite_spend: value=None, status=no_data, gap_code=not_computable, display=no data | hc_field_technicians: value=None, status=no_data, gap_code=not_computable, display=no data | hc_headcount_over_baseline: value=None, status=no_data | today: L1-BLIND ops_on_time_deployments; L2-BLIND-EXP dq_crm_expansion_completeness | week: L3-BLIND L3-BLIND | month: L3-TARGETS L3-TARGETS; L5-BLIND hc_headcount_over_baseline",
+      "result": "PASS",
+      "mismatches": [],
+      "invariant_failures": []
+    },
+    {
+      "id": "S64",
+      "group": "added",
+      "file": "S64_both_today_items_in_full_on_the_empty_board.yaml",
+      "title": "On the empty board both Today items carry Why, Owner, Do and Change in the note, and it still fits one screen",
+      "tests": [
+        "every Today item in full",
+        "four labelled fields with tags",
+        "one phone screen",
+        "closing line says where the detail is"
+      ],
+      "note": {
+        "chars": 1231,
+        "est_height_px": 830.5,
+        "est_panel_height_px": 818,
+        "fits_one_screen": true,
+        "forms": "FFttt"
+      },
+      "expected": "today: L1-BLIND ops_on_time_deployments; L2-BLIND-EXP dq_crm_expansion_completeness | week: L3-BLIND L3-BLIND | month: L3-TARGETS L3-TARGETS; L5-BLIND hc_headcount_over_baseline",
+      "actual": "today: L1-BLIND ops_on_time_deployments; L2-BLIND-EXP dq_crm_expansion_completeness | week: L3-BLIND L3-BLIND | month: L3-TARGETS L3-TARGETS; L5-BLIND hc_headcount_over_baseline",
+      "result": "PASS",
+      "mismatches": [],
+      "invariant_failures": []
+    },
+    {
+      "id": "S65",
+      "group": "added",
+      "file": "S65_two_full_today_items_too_tall_is_said_not_hidden.yaml",
+      "title": "When two full Today items cannot fit one screen, both stay in full and the note says it is over",
+      "tests": [
+        "every Today item in full",
+        "note over one phone screen is declared",
+        "no required field dropped to fit"
+      ],
+      "note": {
+        "chars": 1391,
+        "est_height_px": 910.5,
+        "est_panel_height_px": 958,
+        "fits_one_screen": false,
+        "forms": "FFtttt"
+      },
+      "expected": "today: L1-BLIND ops_on_time_deployments; L2-CARR co_carr_total | week: L2-BLIND-EXP dq_crm_expansion_completeness; L3-BLIND L3-BLIND | month: L3-TARGETS L3-TARGETS; L5-BLIND hc_headcount_over_baseline",
+      "actual": "today: L1-BLIND ops_on_time_deployments; L2-CARR co_carr_total | week: L2-BLIND-EXP dq_crm_expansion_completeness; L3-BLIND L3-BLIND | month: L3-TARGETS L3-TARGETS; L5-BLIND hc_headcount_over_baseline",
+      "result": "PASS",
+      "mismatches": [],
+      "invariant_failures": []
+    },
+    {
+      "id": "S66",
+      "group": "added",
+      "file": "S66_week_and_month_items_carry_a_do_line_when_it_fits.yaml",
+      "title": "With room to spare, This week and This month items show their title and one Do line",
+      "tests": [
+        "week and month items with a Do line",
+        "closing line says where the detail is",
+        "one phone screen"
+      ],
+      "note": {
+        "chars": 1046,
+        "est_height_px": 734.5,
+        "est_panel_height_px": 716,
+        "fits_one_screen": true,
+        "forms": "FDD"
+      },
+      "expected": "today: L2-CRM-EXP dq_crm_expansion_completeness | week: L3-RED qual_carrier_mod_gates_off_schedule | month: L5-HEADCOUNT hc_headcount_over_baseline",
+      "actual": "today: L2-CRM-EXP dq_crm_expansion_completeness | week: L3-RED qual_carrier_mod_gates_off_schedule | month: L5-HEADCOUNT hc_headcount_over_baseline",
+      "result": "PASS",
+      "mismatches": [],
+      "invariant_failures": []
+    }
+  ]
+}

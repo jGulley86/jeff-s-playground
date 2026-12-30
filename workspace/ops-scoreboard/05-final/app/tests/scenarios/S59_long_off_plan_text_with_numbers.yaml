@@ -1,0 +1,52 @@
+# SYNTHETIC. Not real Slip data. Added after review (critic O-11; fix F9).
+id: S59
+synthetic: true
+title: Long off-plan text is cut between words, and a number is never printed in part
+tests: [long free text, clip on word boundary, number never truncated, spaced number kept whole or dropped, off-plan list from leaders]
+date: "2027-03-15"
+base: healthy
+manual:
+  off_plan_items:
+    - {item_id: SYN-O0, team: finance, what_slipped: synthetic closed slip, impact: synthetic impact, fix: synthetic fix, status: closed, opened_date: 2027-02-01, closed_date: 2027-02-20, as_of: 2027-03-12}
+    - item_id: SYN-O9
+      team: supply_chain
+      what_slipped: "Casting supplier slipped again; landed cost is now 1250000 dollars for the lot"
+      impact: "Three builds wait and the exposure this quarter is 1 250 000 dollars"
+      fix: "Second source qualified by 2027-04-18"
+      status: open
+      opened_date: 2027-03-10
+      owner: SYN Supply
+      as_of: 2027-03-12
+# Worked by hand. Each free-text field is shown in full on the scoreboard's off-plan list and
+# is shortened to about 60 characters inside the focus FACT. The rule: keep whole words while
+# the kept text is at most 57 characters, then add "...".
+#   what (78 chars): "...cost is now" ends at character 50; the next word "1250000" would end
+#     at 58 > 57, so it is dropped WHOLE. Before the fix the text was cut at character 57, in
+#     the middle of the number, and printed "125000...", a different figure, tagged FACT.
+#   impact (68 chars): whole words would keep "... is 1 250" (56 chars), which prints "1 250"
+#     for a figure of 1 250 000. A number written in spaced groups is kept whole or dropped
+#     whole, so "250" and then "1" are dropped: "...this quarter is...".
+#   fix (37 chars): under 60, unchanged; its date is a date the owner entered.
+# The item names no metric -> L3-OFFPLAN, a check-in, this week. Nothing else is off.
+expect:
+  status_counts: {green: 14, target_not_set: 13}
+  metrics:
+    ops_off_plan_items_open: {value: 1, status: target_not_set}
+  off_plan_metrics: []
+  off_plan_items: [SYN-O9]
+  off_plan_item_fields:
+    SYN-O9:
+      what: "Casting supplier slipped again; landed cost is now 1250000 dollars for the lot"
+      impact: "Three builds wait and the exposure this quarter is 1 250 000 dollars"
+  focus:
+    today: []
+    week: [L3-OFFPLAN SYN-O9]
+    month: []
+    top: L3-OFFPLAN
+    jeff: {L3-OFFPLAN SYN-O9: check_in}
+    fact_contains:
+      L3-OFFPLAN SYN-O9: "SYN-O9 (supply chain, opened 2027-03-10): Casting supplier slipped again; landed cost is now... Impact: Three builds wait and the exposure this quarter is... Fix: Second source qualified by 2027-04-18."
+    fact_not_contains:
+      L3-OFFPLAN SYN-O9: ["125000", "1 250", "is 1.", "1250000"]
+    md_contains: ["landed cost is now... Impact: Three builds wait and the exposure this quarter is... Fix: Second source qualified by 2027-04-18."]
+    md_not_contains: ["125000", "1 250"]

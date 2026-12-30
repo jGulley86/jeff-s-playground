@@ -1,0 +1,7 @@
+deployment_id,customer,site,contracted_date,delivered_date,late_reason,late_reason_note,paid_date,paid_amount_usd,owner,as_of
+SYN-D1,SYNTHETIC Customer A,SYN Site 1,2027-02-01,2027-01-30,,,2027-02-20,1000,SYN Owner,2027-03-12
+SYN-D2,SYNTHETIC Customer A,SYN Site 2,2027-02-10,2027-02-15,parts,"synthetic note, with comma",,,SYN Owner,2027-03-12
+SYN-D3,SYNTHETIC Customer B,SYN Site 3,2027-03-01,,production,,,,SYN Owner,2027-03-12
+SYN-D4,SYNTHETIC Customer B,SYN Site 4,2027-06-01,,,,,,SYN Owner,2027-03-12
+SYN-BAD,SYNTHETIC Customer B,SYN Site 5,not-a-date,,,,,,SYN Owner,2027-03-12
+SYN-FUTURE,SYNTHETIC Customer B,SYN Site 6,2027-02-01,,,,,,SYN Owner,2027-12-01

@@ -1,0 +1,31 @@
+# SYNTHETIC. Not real Slip data.
+id: S41
+synthetic: true
+title: With no threat to a contracted date, the CRM gap that blinds planning comes first
+tests: [focus level 2 wins, prioritization order across levels, crosses teams]
+date: "2027-03-15"
+base: healthy
+manual:
+  carrier_mod_gates:
+    - {gate_id: SYN-G1, gate_name: SYN gate one, planned_date: 2027-03-01, actual_date: 2027-03-01, result: fail, as_of: 2027-03-12}
+  headcount:
+    - {team: SYN Team A, category: other, headcount: 10, is_baseline: yes, as_of: 2027-01-01}
+    - {team: SYN Team A, category: other, headcount: 11, is_baseline: no, as_of: 2027-03-01}
+    - {team: SYN Team A, category: field_technician, headcount: 3, is_baseline: yes, as_of: 2027-01-01}
+    - {team: SYN Team A, category: field_technician, headcount: 3, is_baseline: no, as_of: 2027-03-01}
+raw:
+  dq_crm_expansion_completeness: {row: {opportunities: 10, complete: 2, with_units: 9, with_target_ship: 9, with_forecast_category: 2, with_payment_terms: 9, with_close_date: 10}}
+# Worked by hand: as S40 without the late deployment. Rank: L2-CRM-EXP (Today), L3-RED gates
+# (week), L5-HEADCOUNT (month). Lowest field is forecast category, 2 of 10.
+expect:
+  status_counts: {green: 12, red: 2, target_not_set: 13}
+  off_plan_metrics: [hc_headcount_over_baseline, qual_carrier_mod_gates_off_schedule]
+  focus:
+    today: [L2-CRM-EXP dq_crm_expansion_completeness]
+    week: [L3-RED qual_carrier_mod_gates_off_schedule]
+    month: [L5-HEADCOUNT hc_headcount_over_baseline]
+    top: L2-CRM-EXP
+    jeff: {L2-CRM-EXP dq_crm_expansion_completeness: "personal:crosses_teams"}
+    action_type: {L2-CRM-EXP dq_crm_expansion_completeness: message}
+    fact_contains: {L2-CRM-EXP dq_crm_expansion_completeness: "Lowest field: forecast category, on 2 of 10."}
+    md_contains: ["The proposed line is 50%."]

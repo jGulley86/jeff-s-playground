@@ -1,0 +1,38 @@
+# SYNTHETIC. Not real Slip data.
+id: S04
+synthetic: true
+title: 18 of 19 on time is 94.7, just under the yellow band, so red
+tests: [status red, just below a threshold, higher_better]
+date: "2027-03-15"
+manual:
+  deployments:
+    - &ok {deployment_id: SYN-D01, customer: SYNTHETIC Customer A, site: SYN Site, contracted_date: 2027-02-01, delivered_date: 2027-02-01, as_of: 2027-03-12}
+    - {<<: *ok, deployment_id: SYN-D02}
+    - {<<: *ok, deployment_id: SYN-D03}
+    - {<<: *ok, deployment_id: SYN-D04}
+    - {<<: *ok, deployment_id: SYN-D05}
+    - {<<: *ok, deployment_id: SYN-D06}
+    - {<<: *ok, deployment_id: SYN-D07}
+    - {<<: *ok, deployment_id: SYN-D08}
+    - {<<: *ok, deployment_id: SYN-D09}
+    - {<<: *ok, deployment_id: SYN-D10}
+    - {<<: *ok, deployment_id: SYN-D11}
+    - {<<: *ok, deployment_id: SYN-D12}
+    - {<<: *ok, deployment_id: SYN-D13}
+    - {<<: *ok, deployment_id: SYN-D14}
+    - {<<: *ok, deployment_id: SYN-D15}
+    - {<<: *ok, deployment_id: SYN-D16}
+    - {<<: *ok, deployment_id: SYN-D17}
+    - {<<: *ok, deployment_id: SYN-D18}
+    - {<<: *ok, deployment_id: SYN-D19, contracted_date: 2027-02-10, delivered_date: 2027-02-12, late_reason: production}
+# Worked by hand: 18 / 19 = 0.947368..., x 100 = 94.7368 (stored to 4 places), shown 94.7%.
+# Below 95, so red.
+expect:
+  metrics:
+    ops_on_time_deployments: {value: 94.7368, display: "94.7%", status: red}
+  off_plan_metrics: [ops_on_time_deployments]
+  focus:
+    today: [L1-LATE ops_on_time_deployments, L2-BLIND-EXP dq_crm_expansion_completeness]
+    week: [L3-BLIND L3-BLIND]
+    month: [L3-TARGETS L3-TARGETS, L5-BLIND hc_headcount_over_baseline]
+    top: L1-LATE

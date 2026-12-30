@@ -1,0 +1,20 @@
+# SYNTHETIC. Not real Slip data.
+id: S24
+synthetic: true
+title: A result from a query run 2 days ago is current; one run 3 days ago is stale
+tests: [stale boundary exactly on the limit, stale source, query run-date clock]
+date: "2027-03-15"
+raw:
+  sc_lead_time_coverage: {ran_at: "2027-03-13T06:00:00Z", row: {parts: 200, with_lead_time: 150}}
+  sc_reorder_point_coverage: {ran_at: "2027-03-12T06:00:00Z", row: {items: 100, with_reorder_point: 80}}
+# Worked by hand: limit is 2 days on the run date. Mar 13 = 2 days -> current, 150 / 200 = 75.
+# Mar 12 = 3 days -> stale, 80 / 100 = 80 kept as last known.
+expect:
+  status_counts: {target_not_set: 1, no_data: 26}
+  metrics:
+    sc_lead_time_coverage: {value: 75, display: "75.0%", status: target_not_set, stale: false, as_of: "2027-03-13"}
+    sc_reorder_point_coverage: {value: null, status: no_data, stale: true, gap_code: stale, last_known_value: 80, gap_reason_contains: as_of is 2027-03-12}
+  focus:
+    today: [L1-BLIND ops_on_time_deployments, L2-BLIND-EXP dq_crm_expansion_completeness]
+    week: [L3-BLIND L3-BLIND]
+    month: [L3-TARGETS L3-TARGETS, L5-BLIND hc_headcount_over_baseline]

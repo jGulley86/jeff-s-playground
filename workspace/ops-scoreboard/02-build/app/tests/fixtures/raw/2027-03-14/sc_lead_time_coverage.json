@@ -1,0 +1,8 @@
+{
+  "metric_id": "sc_lead_time_coverage",
+  "ran_at": "2027-03-14T06:00:00Z",
+  "source": "SYNTHETIC TEST FIXTURE (not a real source)",
+  "source_freshness": "2027-03-14T05:00:00Z",
+  "rows": [{"parts": 200, "with_lead_time": 140}],
+  "provenance": {"synthetic": true, "note": "unit-test fixture, not real data"}
+}

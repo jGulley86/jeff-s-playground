@@ -1,0 +1,24 @@
+# SYNTHETIC. Not real Slip data.
+id: S28
+synthetic: true
+title: With no result yesterday, trend compares against the last day that had a value
+tests: [trend up, trend across a gap day, partial history]
+date: "2027-03-15"
+history:
+  - date: "2027-03-13"
+    raw:
+      sc_lead_time_coverage: {row: {parts: 200, with_lead_time: 140}}
+  - date: "2027-03-14"
+    raw:
+      sc_lead_time_coverage: null
+raw:
+  sc_lead_time_coverage: {row: {parts: 200, with_lead_time: 150}}
+# Worked by hand: Mar 13 = 70, Mar 14 no result (no data, not zero), Mar 15 = 75.
+# Trend is up against Mar 13, the last day with a value.
+expect:
+  metrics:
+    sc_lead_time_coverage: {value: 75, trend: up, trend_good: true, trend_vs: {date: "2027-03-13", value: 70}}
+  focus:
+    today: [L1-BLIND ops_on_time_deployments, L2-BLIND-EXP dq_crm_expansion_completeness]
+    week: [L3-BLIND L3-BLIND]
+    month: [L3-TARGETS L3-TARGETS, L5-BLIND hc_headcount_over_baseline]

@@ -1,0 +1,44 @@
+# SYNTHETIC. Not real Slip data. Added after review (critic B-4; fix F5).
+id: S62
+synthetic: true
+title: The labelled last-checked line is in the note when the item it supports is written in full and it fits
+tests: [labelled last-checked block, one phone screen, item 1 in full, focus level 2 wins]
+date: "2027-03-15"
+base: healthy
+context: true
+manual:
+  carrier_mod_gates:
+    - {gate_id: SYN-G1, gate_name: SYN gate one, planned_date: 2027-03-01, actual_date: 2027-03-01, result: fail, as_of: 2027-03-12}
+  headcount:
+    - {team: SYN Team A, category: other, headcount: 10, is_baseline: yes, as_of: 2027-01-01}
+    - {team: SYN Team A, category: other, headcount: 11, is_baseline: no, as_of: 2027-03-01}
+    - {team: SYN Team A, category: field_technician, headcount: 3, is_baseline: yes, as_of: 2027-01-01}
+    - {team: SYN Team A, category: field_technician, headcount: 3, is_baseline: no, as_of: 2027-03-01}
+raw:
+  dq_crm_expansion_completeness: {row: {opportunities: 10, complete: 2, with_units: 9, with_target_ship: 9, with_forecast_category: 2, with_payment_terms: 9, with_close_date: 10}}
+# Worked by hand: the same state as S41, with the context file present. Three items: L2-CRM-EXP
+# (Today, so it is item 1 and written in full), L3-RED gates (week), L5-HEADCOUNT (month).
+# The labelled line is about expansion-deal CRM fields, which is what item 1 is about, and
+# item 1's detail is shown, so the line belongs in the note. Order of preference when fitting
+# one screen: item 1 in full; a title line for every item; the labelled line; then more
+# detail on later items. Three items leave room for the line, so it is expected in the note,
+# word for word as the context file gives it, and nowhere else in the note.
+# (v3, fix G2: the order is now every Today item in full; a title line for every later item;
+# a Do line under each later item; the labelled line; then more detail. Nothing expected
+# below changed.)
+expect:
+  status_counts: {green: 12, red: 2, target_not_set: 13}
+  off_plan_metrics: [hc_headcount_over_baseline, qual_carrier_mod_gates_off_schedule]
+  focus:
+    today: [L2-CRM-EXP dq_crm_expansion_completeness]
+    week: [L3-RED qual_carrier_mod_gates_off_schedule]
+    month: [L5-HEADCOUNT hc_headcount_over_baseline]
+    top: L2-CRM-EXP
+    md_form: {L2-CRM-EXP dq_crm_expansion_completeness: full}
+    last_checked_in_json: true
+    last_checked_line_in_note: true
+    fact_contains: {L2-CRM-EXP dq_crm_expansion_completeness: ["Lowest field: forecast category, on 2 of 10.", "untested query"]}
+    md_contains:
+      - "Last checked Dec 21-28, 2026, not re-verified: 65 expansion deals: 9 had units, 2 had ship dates, 0 had a forecast category."
+      - "FACT Lowest field: forecast category, on 2 of 10."
+    md_not_contains: ["169", "55.8", "22.1"]

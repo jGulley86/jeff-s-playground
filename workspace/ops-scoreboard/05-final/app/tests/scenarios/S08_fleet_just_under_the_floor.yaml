@@ -1,0 +1,24 @@
+# SYNTHETIC. Not real Slip data.
+id: S08
+synthetic: true
+title: Fleet availability of 98.4 is under the floor, red with no yellow band
+tests: [status red, no yellow band, level 1 customer trust, owner acts and Jeff checks in]
+date: "2027-03-15"
+raw:
+  sd_fleet_availability: {row: {availability_pct: 98.4}}
+# Worked by hand: 98.4 < 98.5 and there is no yellow band -> red. Level 1 (trust at deployed
+# sites). Rasheen owns it, so Jeff's part is a check-in and it goes to This week, ahead of the
+# level-3 item.
+expect:
+  status_counts: {red: 1, no_data: 26}
+  metrics:
+    sd_fleet_availability: {value: 98.4, display: "98.4%", status: red}
+  off_plan_metrics: [sd_fleet_availability]
+  focus:
+    today: [L1-BLIND ops_on_time_deployments, L2-BLIND-EXP dq_crm_expansion_completeness]
+    week: [L1-FLEET sd_fleet_availability, L3-BLIND L3-BLIND]
+    month: [L3-TARGETS L3-TARGETS, L5-BLIND hc_headcount_over_baseline]
+    top: L1-FLEET
+    jeff: {L1-FLEET sd_fleet_availability: check_in}
+    action_type: {L1-FLEET sd_fleet_availability: message}
+    fact_contains: {L1-FLEET sd_fleet_availability: "98.4% vs target 98.5% floor"}

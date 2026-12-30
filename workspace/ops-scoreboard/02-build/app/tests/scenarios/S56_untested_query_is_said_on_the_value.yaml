@@ -1,0 +1,46 @@
+# SYNTHETIC. Not real Slip data. Added after review (critic O-2; fix F6).
+id: S56
+synthetic: true
+title: A value from an untested query is marked "untested query" on the metric and in the focus FACT; a tested one is not
+tests: [untested query flag, tested query not flagged, catalog and manual values not flagged, status red]
+date: "2027-03-15"
+base: healthy
+dictionary_patch:
+  co_expansion_share: {tested: true, query_verified: true}
+raw:
+  sd_fleet_availability: {row: {availability_pct: 98.0}}
+  co_carr_total: {row: {carr_signed_usd: 800}}
+  co_expansion_share: {row: {expansion_carr_usd: 500, new_carr_usd: 1000}}
+# Worked by hand. In the real dictionary every SQL file is tested: false and query_verified:
+# false, so any value they produce must carry "untested query". This scenario marks ONE query
+# (expansion share) as tested and verified, synthetically, to show the flag goes away.
+#   CARR 800 against plan 1000 = 80% -> red; from queries/co_carr_total.sql, untested -> flagged.
+#   Expansion share 500 / 1000 = 50 -> red; patched to tested -> not flagged.
+#   Fleet 98.0 < 98.5 -> red; comes from the Slip-OS catalog, not from one of our SQL files ->
+#     not flagged as an untested query.
+#   On-time deployments (manual entry) -> not flagged. Lead-time coverage 150 / 200 = 75, from
+#     an untested query -> flagged.
+# Statuses: healthy 14 green / 13 target not set; three go red -> 11 / 3 / 13.
+# Focus rank: L1-FLEET (level 1, check-in, this week), L2-CARR (Today), L2-MIX (this week).
+expect:
+  status_counts: {green: 11, red: 3, target_not_set: 13}
+  metrics:
+    co_carr_total: {value: 800, status: red, pct_of_plan: 80, query_untested: true}
+    co_expansion_share: {value: 50, status: red, query_untested: false}
+    sd_fleet_availability: {value: 98, status: red, query_untested: false}
+    ops_on_time_deployments: {value: 100, status: green, query_untested: false}
+    sc_lead_time_coverage: {value: 75, status: target_not_set, query_untested: true}
+  off_plan_metrics: [co_carr_total, co_expansion_share, sd_fleet_availability]
+  focus:
+    today: [L2-CARR co_carr_total]
+    week: [L1-FLEET sd_fleet_availability, L2-MIX co_expansion_share]
+    month: []
+    top: L1-FLEET
+    jeff:
+      L2-CARR co_carr_total: "personal:constraint"
+      L1-FLEET sd_fleet_availability: check_in
+    fact_contains: {L2-CARR co_carr_total: ["$800 vs target $37,400,000 by 2027-12-31", "untested query"]}
+    fact_not_contains:
+      L2-MIX co_expansion_share: untested query
+      L1-FLEET sd_fleet_availability: untested query
+    md_contains: ["SYNTHETIC SCENARIO, untested query."]

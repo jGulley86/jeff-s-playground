@@ -1,0 +1,24 @@
+# SYNTHETIC. Not real Slip data.
+id: S16
+synthetic: true
+title: With a synthetic 14-day window, a robot ready exactly 14 days ahead is on time
+tests: [status green, boundary exactly on a date deadline, parameter set by synthetic patch]
+date: "2027-03-15"
+dictionary_patch:
+  prod_robots_ready_early:
+    parameters: {ready_lead_days: {value: 14, status: set}}
+manual:
+  robots_ready_early:
+    - {robot_id: SYN-R1, committed_ship_date: 2027-03-01, ready_date: 2027-02-15, as_of: 2027-03-12}
+# Worked by hand: Mar 1 minus 14 days = Feb 15. Ready on Feb 15 is on or before the deadline.
+# 1 / 1 = 100 -> green. One parameter fewer is open: 5.
+expect:
+  status_counts: {green: 1, no_data: 26}
+  metrics:
+    prod_robots_ready_early: {value: 100, display: "100.0%", status: green}
+  off_plan_metrics: []
+  focus:
+    today: [L1-BLIND ops_on_time_deployments, L2-BLIND-EXP dq_crm_expansion_completeness]
+    week: [L3-BLIND L3-BLIND]
+    month: [L3-TARGETS L3-TARGETS, L5-BLIND hc_headcount_over_baseline]
+    fact_contains: {L3-TARGETS L3-TARGETS: 5 headline targets or parameters are not set.}

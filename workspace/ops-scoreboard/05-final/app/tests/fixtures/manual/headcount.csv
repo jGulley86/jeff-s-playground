@@ -1,0 +1,7 @@
+team,category,headcount,is_baseline,owner,as_of
+SYN Team A,other,10,yes,SYN Owner,2027-01-01
+SYN Team B,other,5,yes,SYN Owner,2027-01-01
+SYN Team A,other,11,no,SYN Owner,2027-03-01
+SYN Team B,other,5,no,SYN Owner,2027-03-01
+SYN Team A,field_technician,3,yes,SYN Owner,2027-01-01
+SYN Team A,field_technician,4,no,SYN Owner,2027-03-01

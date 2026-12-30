@@ -1,0 +1,41 @@
+# SYNTHETIC. Not real Slip data.
+id: S47
+synthetic: true
+title: Of two yellow headlines, only the one getting worse is recommended
+tests: [focus level 3 yellow trending worse, Theory of Constraints filter, trend up and down for lower_better]
+date: "2027-03-15"
+base: healthy
+history:
+  - date: "2027-03-14"
+    manual:
+      month_end_close:
+        - {period: 2027-02, close_completed_date: 2027-03-12, close_business_days: 11, as_of: 2027-03-12}
+      inventory_health:
+        - {measure: days_on_hand, value: 55, method: SYN count, as_of: 2027-03-01}
+        - {measure: inventory_accuracy_pct, value: 97, method: SYN count, as_of: 2027-03-01}
+manual:
+  month_end_close:
+    - {period: 2027-02, close_completed_date: 2027-03-12, close_business_days: 12, as_of: 2027-03-14}
+  inventory_health:
+    - {measure: days_on_hand, value: 50, method: SYN count, as_of: 2027-03-14}
+    - {measure: inventory_accuracy_pct, value: 97, method: SYN count, as_of: 2027-03-01}
+# Worked by hand (synthetic bands: close green <= 10, yellow <= 12; days on hand green <= 45,
+# yellow <= 60; lower is better for both):
+#   Close 11 -> 12: yellow both days, up, which is worse -> level 3 "yellow and getting worse".
+#   Days on hand 55 -> 50: yellow both days, down, which is better -> on the off-plan list
+#   (it is yellow) but not recommended.
+expect:
+  status_counts: {green: 12, yellow: 2, target_not_set: 13}
+  metrics:
+    fin_close_days: {value: 12, status: yellow, trend: up, trend_good: false}
+    sc_inventory_days_on_hand: {value: 50, display: 50 days, status: yellow, trend: down, trend_good: true}
+  off_plan_metrics: [fin_close_days, sc_inventory_days_on_hand]
+  focus:
+    today: []
+    week: [L3-YELLOW fin_close_days]
+    month: []
+    top: L3-YELLOW
+    not_recommended: [sc_inventory_days_on_hand]
+    jeff: {L3-YELLOW fin_close_days: check_in}
+    md_contains: ["trend up (worse)"]
+    md_not_contains: ["50 days"]

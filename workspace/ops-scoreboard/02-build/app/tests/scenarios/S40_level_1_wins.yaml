@@ -1,0 +1,53 @@
+# SYNTHETIC. Not real Slip data.
+id: S40
+synthetic: true
+title: A late deployment outranks CRM gaps, a red headline and headcount
+tests: [focus level 1 wins, prioritization order across levels, unset owner makes it Jeff's decision]
+date: "2027-03-15"
+base: healthy
+manual:
+  deployments:
+    - {deployment_id: SYN-D1, customer: SYNTHETIC Customer A, site: SYN Site 1, contracted_date: 2027-02-01, delivered_date: 2027-01-30, paid_date: 2027-02-20, paid_amount_usd: 1200, as_of: 2027-03-12}
+    - {deployment_id: SYN-D2, customer: SYNTHETIC Customer B, site: SYN Site 2, contracted_date: 2027-03-01, delivered_date: 2027-03-01, paid_date: 2027-03-10, paid_amount_usd: 800, as_of: 2027-03-12}
+    - {deployment_id: SYN-D3, customer: SYNTHETIC Customer B, site: SYN Site 3, contracted_date: 2027-03-01, late_reason: parts, as_of: 2027-03-12}
+  carrier_mod_gates:
+    - {gate_id: SYN-G1, gate_name: SYN gate one, planned_date: 2027-03-01, actual_date: 2027-03-01, result: fail, as_of: 2027-03-12}
+  headcount:
+    - {team: SYN Team A, category: other, headcount: 10, is_baseline: yes, as_of: 2027-01-01}
+    - {team: SYN Team A, category: other, headcount: 11, is_baseline: no, as_of: 2027-03-01}
+    - {team: SYN Team A, category: field_technician, headcount: 3, is_baseline: yes, as_of: 2027-01-01}
+    - {team: SYN Team A, category: field_technician, headcount: 3, is_baseline: no, as_of: 2027-03-01}
+raw:
+  dq_crm_expansion_completeness: {row: {opportunities: 10, complete: 2, with_units: 9, with_target_ship: 9, with_forecast_category: 2, with_payment_terms: 9, with_close_date: 10}}
+# Worked by hand: D3 was due Mar 1 and is undelivered -> late. On time 2 / 3 = 66.6667 -> red.
+# Late for parts 1 -> red. Gate failed -> 1 off schedule -> red. Headcount 11 - 10 = +1 -> red.
+# Expansion completeness 2 / 10 = 20, under the proposed 50 line.
+# Rank: L1-LATE, L1-PARTS, L2-CRM-EXP, L3-RED (gates), L5-HEADCOUNT.
+# L1-PARTS is a check-in rule, but Supply Chain has no owner, so it becomes Jeff's decision and,
+# being level 1, a Today item. Today then holds the two level-1 items; L2-CRM-EXP moves to the
+# week. Four reds leave 10 green.
+expect:
+  status_counts: {green: 10, red: 4, target_not_set: 13}
+  metrics:
+    ops_on_time_deployments: {value: 66.6667, display: "66.7%", status: red}
+    sc_deployments_late_parts: {value: 1, status: red}
+    qual_carrier_mod_gates_off_schedule: {value: 1, status: red}
+    hc_headcount_over_baseline: {value: 1, status: red}
+    dq_crm_expansion_completeness: {value: 20, status: target_not_set}
+  off_plan_metrics: [hc_headcount_over_baseline, ops_on_time_deployments, qual_carrier_mod_gates_off_schedule, sc_deployments_late_parts]
+  focus:
+    today: [L1-LATE ops_on_time_deployments, L1-PARTS sc_deployments_late_parts]
+    week: [L2-CRM-EXP dq_crm_expansion_completeness, L3-RED qual_carrier_mod_gates_off_schedule]
+    month: [L5-HEADCOUNT hc_headcount_over_baseline]
+    top: L1-LATE
+    quiet: false
+    all_absence: false
+    suppressed: []
+    jeff:
+      L1-LATE ops_on_time_deployments: "personal:crosses_teams"
+      L1-PARTS sc_deployments_late_parts: "personal:his_decision"
+    action_type: {L1-PARTS sc_deployments_late_parts: decision}
+    tier: {L1-LATE ops_on_time_deployments: P1 Drum, L3-RED qual_carrier_mod_gates_off_schedule: P2 Buffer, L5-HEADCOUNT hc_headcount_over_baseline: P3 Release}
+    fact_contains: {L1-LATE ops_on_time_deployments: [1 late or overdue., "66.7% vs target 100.0%"]}
+    md_contains: ["66.7% vs 100.0%"]
+    md_not_contains: ["NO DATA", "because data is missing"]

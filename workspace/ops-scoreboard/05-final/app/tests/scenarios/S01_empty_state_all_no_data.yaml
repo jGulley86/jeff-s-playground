@@ -1,0 +1,67 @@
+# SYNTHETIC. Not real Slip data. (It mirrors the real state on 2026-12-30: no input at all.)
+id: S01
+synthetic: true
+title: Nothing entered and no query run, every metric is no data
+tests: [status no_data, focus on absence of data, labelled last-checked block, quiet is not healthy]
+date: "2026-12-30"
+context: true
+# Worked by hand: 27 metrics, none has input, so 27 no_data and nothing off plan.
+# Focus: level 1 is blind (deployments table empty) and level 2 is blind (no CRM result);
+# the late-stage CRM gap is folded into the expansion one. 11 headline components, all with no
+# data, so 11 of 11. (v2, critic B-1: this said "10 of 11" because one is already covered by
+# the level-1 item; that was a wrong count stated as a fact.) Open headline targets/parameters: paid
+# revenue, would recommend, ready lead days, days on hand, close days, cash-check
+# threshold = 6. Headcount has no baseline.
+expect:
+  status_counts: {no_data: 27}
+  metrics:
+    ops_on_time_deployments: {value: null, display: no data, status: no_data, gap_code: table_empty, trend: none}
+    prod_robots_ready_early: {value: null, display: no data, status: no_data, gap_code: table_empty}
+    co_carr_total: {value: null, status: no_data, gap_code: raw_missing, target_display: "$37,400,000 by 2027-12-31"}
+  off_plan_metrics: []
+  off_plan_items: []
+  data_quality: {no_data_count: 27}
+  focus:
+    today: [L1-BLIND ops_on_time_deployments, L2-BLIND-EXP dq_crm_expansion_completeness]
+    week: [L3-BLIND L3-BLIND]
+    month: [L3-TARGETS L3-TARGETS, L5-BLIND hc_headcount_over_baseline]
+    suppressed: [L2-BLIND-LATE]
+    not_recommended: []
+    quiet: false
+    all_absence: true
+    top: L1-BLIND
+    jeff:
+      L1-BLIND ops_on_time_deployments: "personal:his_decision"
+      L2-BLIND-EXP dq_crm_expansion_completeness: "personal:crosses_teams"
+    tier: {L1-BLIND ops_on_time_deployments: P1 Drum, L3-BLIND L3-BLIND: P2 Buffer, L5-BLIND hc_headcount_over_baseline: P3 Release}
+    # v3 (fix G2): was only the first item. All five are stated now, because the note no longer
+    # prints "NO DATA" on each line when its first line says every item is about missing data.
+    basis:
+      L1-BLIND ops_on_time_deployments: absence_of_data
+      L2-BLIND-EXP dq_crm_expansion_completeness: absence_of_data
+      L3-BLIND L3-BLIND: absence_of_data
+      L3-TARGETS L3-TARGETS: absence_of_data
+      L5-BLIND hc_headcount_over_baseline: absence_of_data
+    fact_contains:
+      L1-BLIND ops_on_time_deployments: the table is empty
+      L3-BLIND L3-BLIND: 11 of 11 headline components have no data.
+      L3-TARGETS L3-TARGETS: 6 headline targets or parameters are not set.
+    # v3 (fix G2): both Today items are now in full in the note, which only fits one screen
+    # with a shorter first line. The note says the same two things in fewer words; the full
+    # wording is still required, in the JSON (headline_contains), where the scoreboard reads it.
+    # v2 expected in the note: "No metric has a value in this snapshot (27 of 27 have no data).",
+    # "recommended because data is missing, not because a problem was measured" and "NO DATA".
+    md_contains:
+      - "FACT 27 of 27 metrics have no data."
+      - "JUDGMENT Every item below is about missing data, not a measured problem."
+    headline_contains:
+      - "No metric has a value in this snapshot (27 of 27 have no data)."
+      - "recommended because data is missing, not because a problem was measured"
+    # v2 (critic B-4, fix F5): the labelled last-checked line used to be expected in the note.
+    # The note has to fit one phone screen, and the line only appears beside an item whose
+    # detail is shown and only when it fits. v3: item 2 (the CRM check) is in full here, and
+    # with two full Today items there is no room left for the line, so it is still not in the
+    # note. It must still be in the JSON, labelled, for the scoreboard.
+    last_checked_in_json: true
+    last_checked_line_in_note: false
+    md_not_contains: ["169", "55.8", "3,394", "2,149", "797", "22.1"]

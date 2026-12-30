@@ -1,0 +1,26 @@
+# SYNTHETIC. Not real Slip data.
+id: S17
+synthetic: true
+title: A robot ready 13 days ahead misses a 14-day window; 1 of 2 is 50, red
+tests: [status red, one day past a date deadline, level 1 threat to a ship date, owner acts]
+date: "2027-03-15"
+dictionary_patch:
+  prod_robots_ready_early:
+    parameters: {ready_lead_days: {value: 14, status: set}}
+manual:
+  robots_ready_early:
+    - {robot_id: SYN-R1, committed_ship_date: 2027-03-01, ready_date: 2027-02-16, as_of: 2027-03-12}
+    - {robot_id: SYN-R2, committed_ship_date: 2027-03-05, ready_date: 2027-02-10, as_of: 2027-03-12}
+# Worked by hand: R1 deadline Feb 15, ready Feb 16 -> late. R2 deadline Feb 19, ready Feb 10 -> on
+# time. 1 / 2 = 50 -> red (yellow starts at 90). Drew owns it: check-in, This week.
+expect:
+  status_counts: {red: 1, no_data: 26}
+  metrics:
+    prod_robots_ready_early: {value: 50, display: "50.0%", status: red}
+  off_plan_metrics: [prod_robots_ready_early]
+  focus:
+    today: [L1-BLIND ops_on_time_deployments, L2-BLIND-EXP dq_crm_expansion_completeness]
+    week: [L1-ROBOTS prod_robots_ready_early, L3-BLIND L3-BLIND]
+    month: [L3-TARGETS L3-TARGETS, L5-BLIND hc_headcount_over_baseline]
+    jeff: {L1-ROBOTS prod_robots_ready_early: check_in}
+    top: L1-ROBOTS

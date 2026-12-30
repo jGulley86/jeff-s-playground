@@ -1,0 +1,8 @@
+{
+  "metric_id": "sc_reorder_point_coverage",
+  "ran_at": "2027-03-15T06:00:00Z",
+  "source": "SYNTHETIC TEST FIXTURE (not a real source)",
+  "source_freshness": "2027-02-01T05:00:00Z",
+  "rows": [{"items": 100, "with_reorder_point": 10}],
+  "provenance": {"synthetic": true, "note": "unit-test fixture, not real data"}
+}

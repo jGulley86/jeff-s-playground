@@ -1,0 +1,56 @@
+{
+  "label": "Last checked Dec 21-28, 2026, not re-verified",
+  "checked_from": "2026-12-21",
+  "checked_to": "2026-12-28",
+  "reverified": false,
+  "reverify_attempt": "2026-12-30: blocked. No CRM or warehouse tool was reachable, so none of these figures was re-checked.",
+  "source": "00-brief/source_prompt.md, section 3 (Known data facts, checked Dec 21-28, 2026; re-verify)",
+  "use": "Context only. These are never metric values and are never graded or trended. snapshot.py does not read this file.",
+  "facts": [
+    {
+      "id": "crm_open",
+      "topic": "CRM, all open opportunities",
+      "text": "169 open opportunities, about $55.8M annual value. Units by product on 37, target ship date on 3, forecast category on 2, payment terms on 1, close date missing on 19.",
+      "related_metrics": ["dq_crm_late_stage_completeness"]
+    },
+    {
+      "id": "crm_expansion",
+      "topic": "CRM, expansion deals",
+      "text": "65 expansion deals ($22.1M): 9 have units, 2 have ship dates, 0 have a forecast category.",
+      "related_metrics": ["dq_crm_expansion_completeness"],
+      "focus_line": "65 expansion deals: 9 had units, 2 had ship dates, 0 had a forecast category.",
+      "focus_rules": ["L2-BLIND-EXP", "L2-CRM-EXP", "L4-TIMING"]
+    },
+    {
+      "id": "fleet",
+      "topic": "Fleet",
+      "text": "29 SlipLifts deployed at customers; all 29 show IN_ROTATION = false, so that flag is not used for lifts. 97 carriers (trays) deployed at customers; the 9 at SpaceX and the 1 at Wayfair are marked not operational.",
+      "related_metrics": ["sd_fleet_availability"]
+    },
+    {
+      "id": "csat",
+      "topic": "CSAT",
+      "text": "12 responses in six months, none since Sep 24, no customer names. Too thin for a metric.",
+      "related_metrics": ["sd_would_recommend_share"]
+    },
+    {
+      "id": "lead_times",
+      "topic": "Supplier lead times",
+      "text": "Lead times on about 63% of parts (2,149 of 3,394), median 14 days.",
+      "related_metrics": ["sc_lead_time_coverage"]
+    },
+    {
+      "id": "reorder_points",
+      "topic": "Reorder points",
+      "text": "Reorder points on 2 of 797 items.",
+      "related_metrics": ["sc_reorder_point_coverage"]
+    },
+    {
+      "id": "expedite_baseline",
+      "topic": "Expedite spend baseline",
+      "text": "About $360K last year, an estimate: POs issued under 14 days against a 20-day average supplier lead time.",
+      "source": "00-brief/source_prompt.md, section 1 (Supporting signals). Stated there as a baseline; it is not one of the section 3 facts checked Dec 21-28.",
+      "related_metrics": ["sc_expedite_spend", "sc_expedite_spend_short_lead_est"]
+    }
+  ]
+}

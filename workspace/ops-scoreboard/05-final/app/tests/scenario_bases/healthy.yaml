@@ -1,0 +1,94 @@
+# SYNTHETIC. Not real Slip data. Base state shared by the focus-engine scenarios.
+#
+# "Healthy": every headline has a current value at target, every headline target and
+# parameter is set (by SYNTHETIC patches below, which are not Slip decisions), CRM
+# completeness is above the engine's proposed lines, and headcount is at baseline.
+# A scenario that says `base: healthy` starts here and overrides whole tables
+# (manual) or whole query results (raw). Dates assume a run on 2027-03-15.
+#
+# Hand-worked result of this base alone, on 2027-03-15:
+#   green (14): on-time 2/2 = 100; delivered-and-paid 1200 + 800 = 2000 vs 1000; would
+#     recommend 4/5 = 80 vs 80; fleet 99.0 vs 98.5 floor; robots 1/1 = 100 (ready 19 days
+#     early, 14 needed); product "no" past 30 days 0; gates off schedule 0; late for parts 0;
+#     days on hand 40 vs 45; close 9 vs 10; cash-checked 1/1 = 100; CARR 1000 = 100% of plan
+#     1000; expansion share 700/1000 = 70; headcount over baseline 10 - 10 = 0.
+#   target not set (13): the three CARR splits, both CRM completeness (8/10 = 80), open
+#     site "no"s 0, expedite 100, short-lead estimate 500, lead-time coverage 150/200 = 75,
+#     reorder coverage 80/100 = 80, inventory accuracy 97, field technicians 3, open
+#     off-plan items 0.
+#   Focus: no rule fires.
+dictionary_patch:
+  ops_delivered_paid_revenue:
+    target: 1000
+    target_status: set
+    target_basis: SYNTHETIC scenario target, not a Slip decision
+    thresholds: {green: 1000, yellow: null}
+    threshold_status: proposed
+  sd_would_recommend_share:
+    target: 80
+    target_status: set
+    target_basis: SYNTHETIC scenario target, not a Slip decision
+    thresholds: {green: 80, yellow: 70}
+    threshold_status: proposed
+  prod_robots_ready_early:
+    parameters: {ready_lead_days: {value: 14, status: set}}
+  sc_inventory_days_on_hand:
+    target: 45
+    target_status: set
+    target_basis: SYNTHETIC scenario target, not a Slip decision
+    thresholds: {green: 45, yellow: 60}
+    threshold_status: proposed
+  fin_close_days:
+    target: 10
+    target_status: set
+    target_basis: SYNTHETIC scenario target, not a Slip decision
+    thresholds: {green: 10, yellow: 12}
+    threshold_status: proposed
+  fin_commitment_cash_check:
+    parameters: {commitment_threshold_usd: {value: 50000, status: set}}
+manual:
+  deployments:
+    - {deployment_id: SYN-D1, customer: SYNTHETIC Customer A, site: SYN Site 1, contracted_date: 2027-02-01, delivered_date: 2027-01-30, paid_date: 2027-02-20, paid_amount_usd: 1200, as_of: 2027-03-12}
+    - {deployment_id: SYN-D2, customer: SYNTHETIC Customer B, site: SYN Site 2, contracted_date: 2027-03-01, delivered_date: 2027-03-01, paid_date: 2027-03-10, paid_amount_usd: 800, as_of: 2027-03-12}
+  would_recommend_responses:
+    - {response_id: SYN-W1, customer: SYNTHETIC Customer A, site: SYN Site 1, response_date: 2027-02-15, would_recommend: yes, as_of: 2027-03-12}
+    - {response_id: SYN-W2, customer: SYNTHETIC Customer A, site: SYN Site 2, response_date: 2027-02-15, would_recommend: yes, as_of: 2027-03-12}
+    - {response_id: SYN-W3, customer: SYNTHETIC Customer A, site: SYN Site 3, response_date: 2027-02-15, would_recommend: yes, as_of: 2027-03-12}
+    - {response_id: SYN-W4, customer: SYNTHETIC Customer B, site: SYN Site 4, response_date: 2027-02-15, would_recommend: yes, as_of: 2027-03-12}
+    - {response_id: SYN-W5, customer: SYNTHETIC Customer B, site: SYN Site 5, response_date: 2027-02-15, would_recommend: no, as_of: 2027-03-12}
+  robots_ready_early:
+    - {robot_id: SYN-R1, committed_ship_date: 2027-03-01, ready_date: 2027-02-10, as_of: 2027-03-12}
+  site_no_log:
+    - {no_id: SYN-N1, customer: SYNTHETIC Customer A, site: SYN Site 1, reason: product, opened_date: 2027-01-10, closed_date: 2027-02-01, root_cause: synthetic cause, corrective_action: synthetic action, corrective_action_owner: SYN Fixer, rca_completed_date: 2027-01-25, as_of: 2027-03-12}
+  carrier_mod_gates:
+    - {gate_id: SYN-G1, gate_name: SYN gate one, planned_date: 2027-03-01, actual_date: 2027-03-01, result: pass, as_of: 2027-03-12}
+  month_end_close:
+    - {period: 2027-02, close_completed_date: 2027-03-12, close_business_days: 9, as_of: 2027-03-12}
+  commitment_cash_checks:
+    - {commitment_id: SYN-C1, description: synthetic commitment, amount_usd: 80000, signed_date: 2027-02-10, cash_checked: yes, cash_check_date: 2027-02-09, as_of: 2027-03-12}
+  headcount:
+    - {team: SYN Team A, category: other, headcount: 10, is_baseline: yes, as_of: 2027-01-01}
+    - {team: SYN Team A, category: other, headcount: 10, is_baseline: no, as_of: 2027-03-01}
+    - {team: SYN Team A, category: field_technician, headcount: 3, is_baseline: yes, as_of: 2027-01-01}
+    - {team: SYN Team A, category: field_technician, headcount: 3, is_baseline: no, as_of: 2027-03-01}
+  off_plan_items:
+    - {item_id: SYN-O0, team: finance, what_slipped: synthetic closed slip, impact: synthetic impact, fix: synthetic fix, status: closed, opened_date: 2027-02-01, closed_date: 2027-02-20, as_of: 2027-03-12}
+  expedite_spend:
+    - {entry_id: SYN-E1, spend_date: 2027-02-01, reason: late demand, amount_usd: 100, as_of: 2027-03-01}
+  inventory_health:
+    - {measure: days_on_hand, value: 40, method: SYN count, as_of: 2027-03-01}
+    - {measure: inventory_accuracy_pct, value: 97, method: SYN count, as_of: 2027-03-01}
+  carr_plan:
+    - {month: 2027-03, plan_total_carr_usd: 1000, as_of: 2027-01-05}
+raw:
+  sd_fleet_availability: {row: {availability_pct: 99.0}}
+  co_carr_total: {row: {carr_signed_usd: 1000}}
+  co_expansion_share: {row: {expansion_carr_usd: 700, new_carr_usd: 1000}}
+  co_carr_new_2027: {row: {new_carr_usd: 1000}}
+  co_carr_new_logo_2027: {row: {new_logo_carr_usd: 300}}
+  co_carr_expansion_2027: {row: {expansion_carr_usd: 700}}
+  dq_crm_expansion_completeness: {row: {opportunities: 10, complete: 8, with_units: 9, with_target_ship: 9, with_forecast_category: 8, with_payment_terms: 9, with_close_date: 10}}
+  dq_crm_late_stage_completeness: {row: {opportunities: 10, complete: 8, with_units: 9, with_target_ship: 9, with_forecast_category: 8, with_payment_terms: 9, with_close_date: 10}}
+  sc_lead_time_coverage: {row: {parts: 200, with_lead_time: 150}}
+  sc_reorder_point_coverage: {row: {items: 100, with_reorder_point: 80}}
+  sc_expedite_spend_short_lead_est: {row: {short_lead_po_spend_usd: 500}}

@@ -1,0 +1,25 @@
+# SYNTHETIC. Not real Slip data.
+id: S35
+synthetic: true
+title: A CRM result missing one field count still gives the share; that one field shows no data
+tests: [partial data, per-field coverage, level 2 late-stage gap stands alone]
+date: "2027-03-15"
+raw:
+  dq_crm_expansion_completeness:
+    row: {opportunities: 10, complete: 8, with_units: 9, with_target_ship: 9, with_forecast_category: 8, with_close_date: 10}
+# Worked by hand: 8 / 10 = 80. Units 90, ship date 90, forecast 80, close date 100; payment
+# terms has no count, so it is null, not 0.
+# Focus: 80 is above the proposed 50 line and ship-date 90 is above 80, so nothing measured on
+# expansion. Late-stage has no result, and with no expansion item to fold into, it stands
+# alone in This week.
+expect:
+  status_counts: {target_not_set: 1, no_data: 26}
+  metrics:
+    dq_crm_expansion_completeness: {value: 80, display: "80.0%", status: target_not_set}
+  coverage:
+    dq_crm_expansion_completeness: {units_by_product: 90, target_ship_date: 90, forecast_category: 80, payment_terms: null, close_date: 100}
+  focus:
+    today: [L1-BLIND ops_on_time_deployments]
+    week: [L2-BLIND-LATE dq_crm_late_stage_completeness, L3-BLIND L3-BLIND]
+    month: [L3-TARGETS L3-TARGETS, L5-BLIND hc_headcount_over_baseline]
+    suppressed: []

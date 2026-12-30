@@ -1,0 +1,24 @@
+# SYNTHETIC. Not real Slip data.
+id: S06
+synthetic: true
+title: Expansion share of exactly 60 is yellow and raises a level-2 item
+tests: [status yellow, boundary exactly on yellow threshold, level 2 measured, Jeff acts because it is the constraint]
+date: "2027-03-15"
+raw:
+  co_expansion_share: {row: {expansion_carr_usd: 600, new_carr_usd: 1000}}
+# Worked by hand: 600 / 1000 x 100 = 60.0. Yellow band is 60 to under 70.
+# Focus rank: L1-BLIND, L2-MIX, L2-BLIND-EXP, L3-BLIND, L3-TARGETS, L5-BLIND. L2-MIX is a
+# this-week rule, so Today keeps the two Today rules and L2-MIX leads the week.
+expect:
+  status_counts: {yellow: 1, no_data: 26}
+  metrics:
+    co_expansion_share: {value: 60, display: "60.0%", status: yellow}
+  off_plan_metrics: [co_expansion_share]
+  focus:
+    today: [L1-BLIND ops_on_time_deployments, L2-BLIND-EXP dq_crm_expansion_completeness]
+    week: [L2-MIX co_expansion_share, L3-BLIND L3-BLIND]
+    month: [L3-TARGETS L3-TARGETS, L5-BLIND hc_headcount_over_baseline]
+    jeff: {L2-MIX co_expansion_share: "personal:constraint"}
+    tier: {L2-MIX co_expansion_share: P1 Drum}
+    action_type: {L2-MIX co_expansion_share: message}
+    all_absence: false

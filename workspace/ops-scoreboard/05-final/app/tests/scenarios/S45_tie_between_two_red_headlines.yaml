@@ -1,0 +1,30 @@
+# SYNTHETIC. Not real Slip data.
+id: S45
+synthetic: true
+title: Two red headlines at the same level are ordered by their place in the dictionary
+tests: [ties, deterministic order, same rule fires twice, personal and check-in side by side]
+date: "2027-03-15"
+base: healthy
+manual:
+  carrier_mod_gates:
+    - {gate_id: SYN-G1, gate_name: SYN gate one, planned_date: 2027-03-01, actual_date: 2027-03-01, result: fail, as_of: 2027-03-12}
+  commitment_cash_checks:
+    - {commitment_id: SYN-C1, description: synthetic commitment, amount_usd: 80000, signed_date: 2027-02-10, cash_checked: no, as_of: 2027-03-12}
+# Worked by hand: gates 1 off schedule -> red. The one commitment over the synthetic 50,000
+# threshold was not cash-checked: 0 / 1 = 0 -> red. Both are level-3 red headlines from the
+# same rule. Tie-break is dictionary order: Quality's gates come before Finance's cash check.
+# The off-plan list sorts same-status metrics by id, so cash check is first there.
+expect:
+  status_counts: {green: 12, red: 2, target_not_set: 13}
+  metrics:
+    fin_commitment_cash_check: {value: 0, display: "0.0%", status: red}
+    qual_carrier_mod_gates_off_schedule: {value: 1, status: red}
+  off_plan_metrics: [fin_commitment_cash_check, qual_carrier_mod_gates_off_schedule]
+  focus:
+    today: []
+    week: [L3-RED qual_carrier_mod_gates_off_schedule, L3-RED fin_commitment_cash_check]
+    month: []
+    top: L3-RED
+    jeff:
+      L3-RED qual_carrier_mod_gates_off_schedule: "personal:crosses_teams"
+      L3-RED fin_commitment_cash_check: check_in

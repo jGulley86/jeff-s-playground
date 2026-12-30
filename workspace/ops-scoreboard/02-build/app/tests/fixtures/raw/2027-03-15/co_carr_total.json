@@ -1,0 +1,8 @@
+{
+  "metric_id": "co_carr_total",
+  "ran_at": "2027-03-15T06:00:00Z",
+  "source": "SYNTHETIC TEST FIXTURE (not a real source)",
+  "source_freshness": "2027-03-15T05:00:00Z",
+  "rows": [{"carr_signed_usd": 950}],
+  "provenance": {"synthetic": true, "note": "unit-test fixture, not real data"}
+}

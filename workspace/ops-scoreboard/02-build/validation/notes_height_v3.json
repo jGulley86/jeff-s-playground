@@ -1,0 +1,1694 @@
+{
+ "summary": {
+  "limit_px": 844,
+  "viewport": "390 x 844, deviceScaleFactor 1",
+  "notes": 67,
+  "tallest_plain": {
+   "id": "S19",
+   "px": 911
+  },
+  "tallest_panel": {
+   "id": "S19",
+   "px": 918
+  },
+  "largest_estimate_error_plain_px": 19.5,
+  "largest_estimate_error_panel_px": 40,
+  "over_limit_not_declared": [],
+  "declared_over_one_screen": [
+   {
+    "id": "S03",
+    "plain_px": 851,
+    "panel_px": 858
+   },
+   {
+    "id": "S04",
+    "plain_px": 851,
+    "panel_px": 858
+   },
+   {
+    "id": "S19",
+    "plain_px": 911,
+    "panel_px": 918
+   },
+   {
+    "id": "S20",
+    "plain_px": 911,
+    "panel_px": 918
+   },
+   {
+    "id": "S37",
+    "plain_px": 891,
+    "panel_px": 898
+   },
+   {
+    "id": "S48",
+    "plain_px": 907,
+    "panel_px": 844
+   },
+   {
+    "id": "S65",
+    "plain_px": 911,
+    "panel_px": 918
+   }
+  ],
+  "says_over_but_measured_within": [],
+  "notes_with_two_today_items": 42,
+  "today_item_missing_a_field": [],
+  "estimate_below_measured": [],
+  "chromium": "159.0.8154.112"
+ },
+ "notes": [
+  {
+   "id": "REAL_2026-12-30",
+   "chars": 1231,
+   "failed_note": false,
+   "says_fits_one_screen": true,
+   "forms": "ff|t|tt",
+   "today_items": 2,
+   "today_fields_md": [
+    "Why,Owner,Do,Change",
+    "Why,Owner,Do,Change"
+   ],
+   "est_height_px": 830.5,
+   "est_panel_height_px": 818,
+   "plain_px": 831,
+   "plain_overflow_x": false,
+   "plain_font": "16px",
+   "today_fields_rendered": [
+    "Why,Owner,Do,Change",
+    "Why,Owner,Do,Change"
+   ],
+   "panel_card_px": 785,
+   "panel_with_heading_px": 818,
+   "panel_font": "16px",
+   "panel_overflow_x": false,
+   "panel_is_failure_banner": false
+  },
+  {
+   "id": "S01",
+   "chars": 1231,
+   "failed_note": false,
+   "says_fits_one_screen": true,
+   "forms": "ff|t|tt",
+   "today_items": 2,
+   "today_fields_md": [
+    "Why,Owner,Do,Change",
+    "Why,Owner,Do,Change"
+   ],
+   "est_height_px": 830.5,
+   "est_panel_height_px": 818,
+   "plain_px": 831,
+   "plain_overflow_x": false,
+   "plain_font": "16px",
+   "today_fields_rendered": [
+    "Why,Owner,Do,Change",
+    "Why,Owner,Do,Change"
+   ],
+   "panel_card_px": 785,
+   "panel_with_heading_px": 818,
+   "panel_font": "16px",
+   "panel_overflow_x": false,
+   "panel_is_failure_banner": false
+  },
+  {
+   "id": "S02",
+   "chars": 1166,
+   "failed_note": false,
+   "says_fits_one_screen": true,
+   "forms": "f|d|dd",
+   "today_items": 1,
+   "today_fields_md": [
+    "Why,Owner,Do,Change"
+   ],
+   "est_height_px": 810.5,
+   "est_panel_height_px": 822,
+   "plain_px": 811,
+   "plain_overflow_x": false,
+   "plain_font": "16px",
+   "today_fields_rendered": [
+    "Why,Owner,Do,Change"
+   ],
+   "panel_card_px": 769,
+   "panel_with_heading_px": 802,
+   "panel_font": "16px",
+   "panel_overflow_x": false,
+   "panel_is_failure_banner": false
+  },
+  {
+   "id": "S03",
+   "chars": 1294,
+   "failed_note": false,
+   "says_fits_one_screen": false,
+   "forms": "ff|t|tt",
+   "today_items": 2,
+   "today_fields_md": [
+    "Why,Owner,Do,Change",
+    "Why,Owner,Do,Change"
+   ],
+   "est_height_px": 870.5,
+   "est_panel_height_px": 878,
+   "plain_px": 851,
+   "plain_overflow_x": false,
+   "plain_font": "16px",
+   "today_fields_rendered": [
+    "Why,Owner,Do,Change",
+    "Why,Owner,Do,Change"
+   ],
+   "panel_card_px": 825,
+   "panel_with_heading_px": 858,
+   "panel_font": "16px",
+   "panel_overflow_x": false,
+   "panel_is_failure_banner": false
+  },
+  {
+   "id": "S04",
+   "chars": 1294,
+   "failed_note": false,
+   "says_fits_one_screen": false,
+   "forms": "ff|t|tt",
+   "today_items": 2,
+   "today_fields_md": [
+    "Why,Owner,Do,Change",
+    "Why,Owner,Do,Change"
+   ],
+   "est_height_px": 870.5,
+   "est_panel_height_px": 878,
+   "plain_px": 851,
+   "plain_overflow_x": false,
+   "plain_font": "16px",
+   "today_fields_rendered": [
+    "Why,Owner,Do,Change",
+    "Why,Owner,Do,Change"
+   ],
+   "panel_card_px": 825,
+   "panel_with_heading_px": 858,
+   "panel_font": "16px",
+   "panel_overflow_x": false,
+   "panel_is_failure_banner": false
+  },
+  {
+   "id": "S05",
+   "chars": 1240,
+   "failed_note": false,
+   "says_fits_one_screen": true,
+   "forms": "ff|t|cc",
+   "today_items": 2,
+   "today_fields_md": [
+    "Why,Owner,Do,Change",
+    "Why,Owner,Do,Change"
+   ],
+   "est_height_px": 830.5,
+   "est_panel_height_px": 820,
+   "plain_px": 831,
+   "plain_overflow_x": false,
+   "plain_font": "16px",
+   "today_fields_rendered": [
+    "Why,Owner,Do,Change",
+    "Why,Owner,Do,Change"
+   ],
+   "panel_card_px": 767,
+   "panel_with_heading_px": 800,
+   "panel_font": "16px",
+   "panel_overflow_x": false,
+   "panel_is_failure_banner": false
+  },
+  {
+   "id": "S06",
+   "chars": 1222,
+   "failed_note": false,
+   "says_fits_one_screen": true,
+   "forms": "ff|cc|cc",
+   "today_items": 2,
+   "today_fields_md": [
+    "Why,Owner,Do,Change",
+    "Why,Owner,Do,Change"
+   ],
+   "est_height_px": 830.5,
+   "est_panel_height_px": 822,
+   "plain_px": 831,
+   "plain_overflow_x": false,
+   "plain_font": "16px",
+   "today_fields_rendered": [
+    "Why,Owner,Do,Change",
+    "Why,Owner,Do,Change"
+   ],
+   "panel_card_px": 769,
+   "panel_with_heading_px": 802,
+   "panel_font": "16px",
+   "panel_overflow_x": false,
+   "panel_is_failure_banner": false
+  },
+  {
+   "id": "S07",
+   "chars": 1240,
+   "failed_note": false,
+   "says_fits_one_screen": true,
+   "forms": "ff|t|cc",
+   "today_items": 2,
+   "today_fields_md": [
+    "Why,Owner,Do,Change",
+    "Why,Owner,Do,Change"
+   ],
+   "est_height_px": 830.5,
+   "est_panel_height_px": 820,
+   "plain_px": 831,
+   "plain_overflow_x": false,
+   "plain_font": "16px",
+   "today_fields_rendered": [
+    "Why,Owner,Do,Change",
+    "Why,Owner,Do,Change"
+   ],
+   "panel_card_px": 767,
+   "panel_with_heading_px": 800,
+   "panel_font": "16px",
+   "panel_overflow_x": false,
+   "panel_is_failure_banner": false
+  },
+  {
+   "id": "S08",
+   "chars": 1222,
+   "failed_note": false,
+   "says_fits_one_screen": true,
+   "forms": "ff|cc|cc",
+   "today_items": 2,
+   "today_fields_md": [
+    "Why,Owner,Do,Change",
+    "Why,Owner,Do,Change"
+   ],
+   "est_height_px": 830.5,
+   "est_panel_height_px": 822,
+   "plain_px": 831,
+   "plain_overflow_x": false,
+   "plain_font": "16px",
+   "today_fields_rendered": [
+    "Why,Owner,Do,Change",
+    "Why,Owner,Do,Change"
+   ],
+   "panel_card_px": 769,
+   "panel_with_heading_px": 802,
+   "panel_font": "16px",
+   "panel_overflow_x": false,
+   "panel_is_failure_banner": false
+  },
+  {
+   "id": "S09",
+   "chars": 1240,
+   "failed_note": false,
+   "says_fits_one_screen": true,
+   "forms": "ff|t|cc",
+   "today_items": 2,
+   "today_fields_md": [
+    "Why,Owner,Do,Change",
+    "Why,Owner,Do,Change"
+   ],
+   "est_height_px": 830.5,
+   "est_panel_height_px": 800,
+   "plain_px": 831,
+   "plain_overflow_x": false,
+   "plain_font": "16px",
+   "today_fields_rendered": [
+    "Why,Owner,Do,Change",
+    "Why,Owner,Do,Change"
+   ],
+   "panel_card_px": 767,
+   "panel_with_heading_px": 800,
+   "panel_font": "16px",
+   "panel_overflow_x": false,
+   "panel_is_failure_banner": false
+  },
+  {
+   "id": "S10",
+   "chars": 1222,
+   "failed_note": false,
+   "says_fits_one_screen": true,
+   "forms": "ff|cc|cc",
+   "today_items": 2,
+   "today_fields_md": [
+    "Why,Owner,Do,Change",
+    "Why,Owner,Do,Change"
+   ],
+   "est_height_px": 830.5,
+   "est_panel_height_px": 822,
+   "plain_px": 831,
+   "plain_overflow_x": false,
+   "plain_font": "16px",
+   "today_fields_rendered": [
+    "Why,Owner,Do,Change",
+    "Why,Owner,Do,Change"
+   ],
+   "panel_card_px": 769,
+   "panel_with_heading_px": 802,
+   "panel_font": "16px",
+   "panel_overflow_x": false,
+   "panel_is_failure_banner": false
+  },
+  {
+   "id": "S11",
+   "chars": 1224,
+   "failed_note": false,
+   "says_fits_one_screen": true,
+   "forms": "ff|ccc|cc",
+   "today_items": 2,
+   "today_fields_md": [
+    "Why,Owner,Do,Change",
+    "Why,Owner,Do,Change"
+   ],
+   "est_height_px": 830.5,
+   "est_panel_height_px": 822,
+   "plain_px": 831,
+   "plain_overflow_x": false,
+   "plain_font": "16px",
+   "today_fields_rendered": [
+    "Why,Owner,Do,Change",
+    "Why,Owner,Do,Change"
+   ],
+   "panel_card_px": 769,
+   "panel_with_heading_px": 802,
+   "panel_font": "16px",
+   "panel_overflow_x": false,
+   "panel_is_failure_banner": false
+  },
+  {
+   "id": "S12",
+   "chars": 1240,
+   "failed_note": false,
+   "says_fits_one_screen": true,
+   "forms": "ff|t|cc",
+   "today_items": 2,
+   "today_fields_md": [
+    "Why,Owner,Do,Change",
+    "Why,Owner,Do,Change"
+   ],
+   "est_height_px": 830.5,
+   "est_panel_height_px": 820,
+   "plain_px": 831,
+   "plain_overflow_x": false,
+   "plain_font": "16px",
+   "today_fields_rendered": [
+    "Why,Owner,Do,Change",
+    "Why,Owner,Do,Change"
+   ],
+   "panel_card_px": 767,
+   "panel_with_heading_px": 800,
+   "panel_font": "16px",
+   "panel_overflow_x": false,
+   "panel_is_failure_banner": false
+  },
+  {
+   "id": "S13",
+   "chars": 1240,
+   "failed_note": false,
+   "says_fits_one_screen": true,
+   "forms": "ff|t|cc",
+   "today_items": 2,
+   "today_fields_md": [
+    "Why,Owner,Do,Change",
+    "Why,Owner,Do,Change"
+   ],
+   "est_height_px": 830.5,
+   "est_panel_height_px": 820,
+   "plain_px": 831,
+   "plain_overflow_x": false,
+   "plain_font": "16px",
+   "today_fields_rendered": [
+    "Why,Owner,Do,Change",
+    "Why,Owner,Do,Change"
+   ],
+   "panel_card_px": 767,
+   "panel_with_heading_px": 800,
+   "panel_font": "16px",
+   "panel_overflow_x": false,
+   "panel_is_failure_banner": false
+  },
+  {
+   "id": "S14",
+   "chars": 1222,
+   "failed_note": false,
+   "says_fits_one_screen": true,
+   "forms": "ff|cc|cc",
+   "today_items": 2,
+   "today_fields_md": [
+    "Why,Owner,Do,Change",
+    "Why,Owner,Do,Change"
+   ],
+   "est_height_px": 830.5,
+   "est_panel_height_px": 822,
+   "plain_px": 831,
+   "plain_overflow_x": false,
+   "plain_font": "16px",
+   "today_fields_rendered": [
+    "Why,Owner,Do,Change",
+    "Why,Owner,Do,Change"
+   ],
+   "panel_card_px": 769,
+   "panel_with_heading_px": 802,
+   "panel_font": "16px",
+   "panel_overflow_x": false,
+   "panel_is_failure_banner": false
+  },
+  {
+   "id": "S15",
+   "chars": 1231,
+   "failed_note": false,
+   "says_fits_one_screen": true,
+   "forms": "ff|t|tt",
+   "today_items": 2,
+   "today_fields_md": [
+    "Why,Owner,Do,Change",
+    "Why,Owner,Do,Change"
+   ],
+   "est_height_px": 830.5,
+   "est_panel_height_px": 818,
+   "plain_px": 831,
+   "plain_overflow_x": false,
+   "plain_font": "16px",
+   "today_fields_rendered": [
+    "Why,Owner,Do,Change",
+    "Why,Owner,Do,Change"
+   ],
+   "panel_card_px": 785,
+   "panel_with_heading_px": 818,
+   "panel_font": "16px",
+   "panel_overflow_x": false,
+   "panel_is_failure_banner": false
+  },
+  {
+   "id": "S16",
+   "chars": 1240,
+   "failed_note": false,
+   "says_fits_one_screen": true,
+   "forms": "ff|t|cc",
+   "today_items": 2,
+   "today_fields_md": [
+    "Why,Owner,Do,Change",
+    "Why,Owner,Do,Change"
+   ],
+   "est_height_px": 830.5,
+   "est_panel_height_px": 820,
+   "plain_px": 831,
+   "plain_overflow_x": false,
+   "plain_font": "16px",
+   "today_fields_rendered": [
+    "Why,Owner,Do,Change",
+    "Why,Owner,Do,Change"
+   ],
+   "panel_card_px": 767,
+   "panel_with_heading_px": 800,
+   "panel_font": "16px",
+   "panel_overflow_x": false,
+   "panel_is_failure_banner": false
+  },
+  {
+   "id": "S17",
+   "chars": 1222,
+   "failed_note": false,
+   "says_fits_one_screen": true,
+   "forms": "ff|cc|cc",
+   "today_items": 2,
+   "today_fields_md": [
+    "Why,Owner,Do,Change",
+    "Why,Owner,Do,Change"
+   ],
+   "est_height_px": 830.5,
+   "est_panel_height_px": 822,
+   "plain_px": 831,
+   "plain_overflow_x": false,
+   "plain_font": "16px",
+   "today_fields_rendered": [
+    "Why,Owner,Do,Change",
+    "Why,Owner,Do,Change"
+   ],
+   "panel_card_px": 769,
+   "panel_with_heading_px": 802,
+   "panel_font": "16px",
+   "panel_overflow_x": false,
+   "panel_is_failure_banner": false
+  },
+  {
+   "id": "S18",
+   "chars": 1240,
+   "failed_note": false,
+   "says_fits_one_screen": true,
+   "forms": "ff|t|cc",
+   "today_items": 2,
+   "today_fields_md": [
+    "Why,Owner,Do,Change",
+    "Why,Owner,Do,Change"
+   ],
+   "est_height_px": 830.5,
+   "est_panel_height_px": 820,
+   "plain_px": 831,
+   "plain_overflow_x": false,
+   "plain_font": "16px",
+   "today_fields_rendered": [
+    "Why,Owner,Do,Change",
+    "Why,Owner,Do,Change"
+   ],
+   "panel_card_px": 767,
+   "panel_with_heading_px": 800,
+   "panel_font": "16px",
+   "panel_overflow_x": false,
+   "panel_is_failure_banner": false
+  },
+  {
+   "id": "S19",
+   "chars": 1391,
+   "failed_note": false,
+   "says_fits_one_screen": false,
+   "forms": "ff|tt|tt",
+   "today_items": 2,
+   "today_fields_md": [
+    "Why,Owner,Do,Change",
+    "Why,Owner,Do,Change"
+   ],
+   "est_height_px": 910.5,
+   "est_panel_height_px": 958,
+   "plain_px": 911,
+   "plain_overflow_x": false,
+   "plain_font": "16px",
+   "today_fields_rendered": [
+    "Why,Owner,Do,Change",
+    "Why,Owner,Do,Change"
+   ],
+   "panel_card_px": 885,
+   "panel_with_heading_px": 918,
+   "panel_font": "16px",
+   "panel_overflow_x": false,
+   "panel_is_failure_banner": false
+  },
+  {
+   "id": "S20",
+   "chars": 1391,
+   "failed_note": false,
+   "says_fits_one_screen": false,
+   "forms": "ff|tt|tt",
+   "today_items": 2,
+   "today_fields_md": [
+    "Why,Owner,Do,Change",
+    "Why,Owner,Do,Change"
+   ],
+   "est_height_px": 910.5,
+   "est_panel_height_px": 958,
+   "plain_px": 911,
+   "plain_overflow_x": false,
+   "plain_font": "16px",
+   "today_fields_rendered": [
+    "Why,Owner,Do,Change",
+    "Why,Owner,Do,Change"
+   ],
+   "panel_card_px": 885,
+   "panel_with_heading_px": 918,
+   "panel_font": "16px",
+   "panel_overflow_x": false,
+   "panel_is_failure_banner": false
+  },
+  {
+   "id": "S21",
+   "chars": 1236,
+   "failed_note": false,
+   "says_fits_one_screen": true,
+   "forms": "ff|t|tt",
+   "today_items": 2,
+   "today_fields_md": [
+    "Why,Owner,Do,Change",
+    "Why,Owner,Do,Change"
+   ],
+   "est_height_px": 830.5,
+   "est_panel_height_px": 818,
+   "plain_px": 831,
+   "plain_overflow_x": false,
+   "plain_font": "16px",
+   "today_fields_rendered": [
+    "Why,Owner,Do,Change",
+    "Why,Owner,Do,Change"
+   ],
+   "panel_card_px": 785,
+   "panel_with_heading_px": 818,
+   "panel_font": "16px",
+   "panel_overflow_x": false,
+   "panel_is_failure_banner": false
+  },
+  {
+   "id": "S22",
+   "chars": 1166,
+   "failed_note": false,
+   "says_fits_one_screen": true,
+   "forms": "f|d|dd",
+   "today_items": 1,
+   "today_fields_md": [
+    "Why,Owner,Do,Change"
+   ],
+   "est_height_px": 810.5,
+   "est_panel_height_px": 822,
+   "plain_px": 811,
+   "plain_overflow_x": false,
+   "plain_font": "16px",
+   "today_fields_rendered": [
+    "Why,Owner,Do,Change"
+   ],
+   "panel_card_px": 769,
+   "panel_with_heading_px": 802,
+   "panel_font": "16px",
+   "panel_overflow_x": false,
+   "panel_is_failure_banner": false
+  },
+  {
+   "id": "S23",
+   "chars": 1210,
+   "failed_note": false,
+   "says_fits_one_screen": true,
+   "forms": "ff|t|tt",
+   "today_items": 2,
+   "today_fields_md": [
+    "Why,Owner,Do,Change",
+    "Why,Owner,Do,Change"
+   ],
+   "est_height_px": 830.5,
+   "est_panel_height_px": 798,
+   "plain_px": 811,
+   "plain_overflow_x": false,
+   "plain_font": "16px",
+   "today_fields_rendered": [
+    "Why,Owner,Do,Change",
+    "Why,Owner,Do,Change"
+   ],
+   "panel_card_px": 765,
+   "panel_with_heading_px": 798,
+   "panel_font": "16px",
+   "panel_overflow_x": false,
+   "panel_is_failure_banner": false
+  },
+  {
+   "id": "S24",
+   "chars": 1240,
+   "failed_note": false,
+   "says_fits_one_screen": true,
+   "forms": "ff|t|cc",
+   "today_items": 2,
+   "today_fields_md": [
+    "Why,Owner,Do,Change",
+    "Why,Owner,Do,Change"
+   ],
+   "est_height_px": 830.5,
+   "est_panel_height_px": 820,
+   "plain_px": 831,
+   "plain_overflow_x": false,
+   "plain_font": "16px",
+   "today_fields_rendered": [
+    "Why,Owner,Do,Change",
+    "Why,Owner,Do,Change"
+   ],
+   "panel_card_px": 767,
+   "panel_with_heading_px": 800,
+   "panel_font": "16px",
+   "panel_overflow_x": false,
+   "panel_is_failure_banner": false
+  },
+  {
+   "id": "S25",
+   "chars": 1240,
+   "failed_note": false,
+   "says_fits_one_screen": true,
+   "forms": "ff|t|cc",
+   "today_items": 2,
+   "today_fields_md": [
+    "Why,Owner,Do,Change",
+    "Why,Owner,Do,Change"
+   ],
+   "est_height_px": 830.5,
+   "est_panel_height_px": 820,
+   "plain_px": 831,
+   "plain_overflow_x": false,
+   "plain_font": "16px",
+   "today_fields_rendered": [
+    "Why,Owner,Do,Change",
+    "Why,Owner,Do,Change"
+   ],
+   "panel_card_px": 767,
+   "panel_with_heading_px": 800,
+   "panel_font": "16px",
+   "panel_overflow_x": false,
+   "panel_is_failure_banner": false
+  },
+  {
+   "id": "S26",
+   "chars": 1240,
+   "failed_note": false,
+   "says_fits_one_screen": true,
+   "forms": "ff|t|cc",
+   "today_items": 2,
+   "today_fields_md": [
+    "Why,Owner,Do,Change",
+    "Why,Owner,Do,Change"
+   ],
+   "est_height_px": 830.5,
+   "est_panel_height_px": 820,
+   "plain_px": 831,
+   "plain_overflow_x": false,
+   "plain_font": "16px",
+   "today_fields_rendered": [
+    "Why,Owner,Do,Change",
+    "Why,Owner,Do,Change"
+   ],
+   "panel_card_px": 767,
+   "panel_with_heading_px": 800,
+   "panel_font": "16px",
+   "panel_overflow_x": false,
+   "panel_is_failure_banner": false
+  },
+  {
+   "id": "S27",
+   "chars": 1240,
+   "failed_note": false,
+   "says_fits_one_screen": true,
+   "forms": "ff|t|cc",
+   "today_items": 2,
+   "today_fields_md": [
+    "Why,Owner,Do,Change",
+    "Why,Owner,Do,Change"
+   ],
+   "est_height_px": 830.5,
+   "est_panel_height_px": 820,
+   "plain_px": 831,
+   "plain_overflow_x": false,
+   "plain_font": "16px",
+   "today_fields_rendered": [
+    "Why,Owner,Do,Change",
+    "Why,Owner,Do,Change"
+   ],
+   "panel_card_px": 767,
+   "panel_with_heading_px": 800,
+   "panel_font": "16px",
+   "panel_overflow_x": false,
+   "panel_is_failure_banner": false
+  },
+  {
+   "id": "S28",
+   "chars": 1240,
+   "failed_note": false,
+   "says_fits_one_screen": true,
+   "forms": "ff|t|cc",
+   "today_items": 2,
+   "today_fields_md": [
+    "Why,Owner,Do,Change",
+    "Why,Owner,Do,Change"
+   ],
+   "est_height_px": 830.5,
+   "est_panel_height_px": 820,
+   "plain_px": 831,
+   "plain_overflow_x": false,
+   "plain_font": "16px",
+   "today_fields_rendered": [
+    "Why,Owner,Do,Change",
+    "Why,Owner,Do,Change"
+   ],
+   "panel_card_px": 767,
+   "panel_with_heading_px": 800,
+   "panel_font": "16px",
+   "panel_overflow_x": false,
+   "panel_is_failure_banner": false
+  },
+  {
+   "id": "S29",
+   "chars": 1240,
+   "failed_note": false,
+   "says_fits_one_screen": true,
+   "forms": "ff|t|cc",
+   "today_items": 2,
+   "today_fields_md": [
+    "Why,Owner,Do,Change",
+    "Why,Owner,Do,Change"
+   ],
+   "est_height_px": 830.5,
+   "est_panel_height_px": 800,
+   "plain_px": 831,
+   "plain_overflow_x": false,
+   "plain_font": "16px",
+   "today_fields_rendered": [
+    "Why,Owner,Do,Change",
+    "Why,Owner,Do,Change"
+   ],
+   "panel_card_px": 767,
+   "panel_with_heading_px": 800,
+   "panel_font": "16px",
+   "panel_overflow_x": false,
+   "panel_is_failure_banner": false
+  },
+  {
+   "id": "S30",
+   "chars": 1231,
+   "failed_note": false,
+   "says_fits_one_screen": true,
+   "forms": "ff|t|tt",
+   "today_items": 2,
+   "today_fields_md": [
+    "Why,Owner,Do,Change",
+    "Why,Owner,Do,Change"
+   ],
+   "est_height_px": 830.5,
+   "est_panel_height_px": 818,
+   "plain_px": 831,
+   "plain_overflow_x": false,
+   "plain_font": "16px",
+   "today_fields_rendered": [
+    "Why,Owner,Do,Change",
+    "Why,Owner,Do,Change"
+   ],
+   "panel_card_px": 785,
+   "panel_with_heading_px": 818,
+   "panel_font": "16px",
+   "panel_overflow_x": false,
+   "panel_is_failure_banner": false
+  },
+  {
+   "id": "S31",
+   "chars": 1231,
+   "failed_note": false,
+   "says_fits_one_screen": true,
+   "forms": "ff|t|tt",
+   "today_items": 2,
+   "today_fields_md": [
+    "Why,Owner,Do,Change",
+    "Why,Owner,Do,Change"
+   ],
+   "est_height_px": 830.5,
+   "est_panel_height_px": 818,
+   "plain_px": 831,
+   "plain_overflow_x": false,
+   "plain_font": "16px",
+   "today_fields_rendered": [
+    "Why,Owner,Do,Change",
+    "Why,Owner,Do,Change"
+   ],
+   "panel_card_px": 785,
+   "panel_with_heading_px": 818,
+   "panel_font": "16px",
+   "panel_overflow_x": false,
+   "panel_is_failure_banner": false
+  },
+  {
+   "id": "S32",
+   "chars": 1231,
+   "failed_note": false,
+   "says_fits_one_screen": true,
+   "forms": "ff|t|tt",
+   "today_items": 2,
+   "today_fields_md": [
+    "Why,Owner,Do,Change",
+    "Why,Owner,Do,Change"
+   ],
+   "est_height_px": 830.5,
+   "est_panel_height_px": 818,
+   "plain_px": 831,
+   "plain_overflow_x": false,
+   "plain_font": "16px",
+   "today_fields_rendered": [
+    "Why,Owner,Do,Change",
+    "Why,Owner,Do,Change"
+   ],
+   "panel_card_px": 785,
+   "panel_with_heading_px": 818,
+   "panel_font": "16px",
+   "panel_overflow_x": false,
+   "panel_is_failure_banner": false
+  },
+  {
+   "id": "S33",
+   "chars": 1166,
+   "failed_note": false,
+   "says_fits_one_screen": true,
+   "forms": "f|d|dd",
+   "today_items": 1,
+   "today_fields_md": [
+    "Why,Owner,Do,Change"
+   ],
+   "est_height_px": 810.5,
+   "est_panel_height_px": 822,
+   "plain_px": 811,
+   "plain_overflow_x": false,
+   "plain_font": "16px",
+   "today_fields_rendered": [
+    "Why,Owner,Do,Change"
+   ],
+   "panel_card_px": 769,
+   "panel_with_heading_px": 802,
+   "panel_font": "16px",
+   "panel_overflow_x": false,
+   "panel_is_failure_banner": false
+  },
+  {
+   "id": "S34",
+   "chars": 1231,
+   "failed_note": false,
+   "says_fits_one_screen": true,
+   "forms": "ff|t|tt",
+   "today_items": 2,
+   "today_fields_md": [
+    "Why,Owner,Do,Change",
+    "Why,Owner,Do,Change"
+   ],
+   "est_height_px": 830.5,
+   "est_panel_height_px": 818,
+   "plain_px": 831,
+   "plain_overflow_x": false,
+   "plain_font": "16px",
+   "today_fields_rendered": [
+    "Why,Owner,Do,Change",
+    "Why,Owner,Do,Change"
+   ],
+   "panel_card_px": 785,
+   "panel_with_heading_px": 818,
+   "panel_font": "16px",
+   "panel_overflow_x": false,
+   "panel_is_failure_banner": false
+  },
+  {
+   "id": "S35",
+   "chars": 1162,
+   "failed_note": false,
+   "says_fits_one_screen": true,
+   "forms": "f|dd|dt",
+   "today_items": 1,
+   "today_fields_md": [
+    "Why,Owner,Do,Change"
+   ],
+   "est_height_px": 826.5,
+   "est_panel_height_px": 806,
+   "plain_px": 807,
+   "plain_overflow_x": false,
+   "plain_font": "16px",
+   "today_fields_rendered": [
+    "Why,Owner,Do,Change"
+   ],
+   "panel_card_px": 753,
+   "panel_with_heading_px": 786,
+   "panel_font": "16px",
+   "panel_overflow_x": false,
+   "panel_is_failure_banner": false
+  },
+  {
+   "id": "S36",
+   "chars": 1222,
+   "failed_note": false,
+   "says_fits_one_screen": true,
+   "forms": "ff|cc|cc",
+   "today_items": 2,
+   "today_fields_md": [
+    "Why,Owner,Do,Change",
+    "Why,Owner,Do,Change"
+   ],
+   "est_height_px": 830.5,
+   "est_panel_height_px": 822,
+   "plain_px": 831,
+   "plain_overflow_x": false,
+   "plain_font": "16px",
+   "today_fields_rendered": [
+    "Why,Owner,Do,Change",
+    "Why,Owner,Do,Change"
+   ],
+   "panel_card_px": 769,
+   "panel_with_heading_px": 802,
+   "panel_font": "16px",
+   "panel_overflow_x": false,
+   "panel_is_failure_banner": false
+  },
+  {
+   "id": "S37",
+   "chars": 1394,
+   "failed_note": false,
+   "says_fits_one_screen": false,
+   "forms": "ff|t|tt",
+   "today_items": 2,
+   "today_fields_md": [
+    "Why,Owner,Do,Change",
+    "Why,Owner,Do,Change"
+   ],
+   "est_height_px": 890.5,
+   "est_panel_height_px": 938,
+   "plain_px": 891,
+   "plain_overflow_x": false,
+   "plain_font": "16px",
+   "today_fields_rendered": [
+    "Why,Owner,Do,Change",
+    "Why,Owner,Do,Change"
+   ],
+   "panel_card_px": 865,
+   "panel_with_heading_px": 898,
+   "panel_font": "16px",
+   "panel_overflow_x": false,
+   "panel_is_failure_banner": false
+  },
+  {
+   "id": "S38",
+   "chars": 1240,
+   "failed_note": false,
+   "says_fits_one_screen": true,
+   "forms": "ff|t|cc",
+   "today_items": 2,
+   "today_fields_md": [
+    "Why,Owner,Do,Change",
+    "Why,Owner,Do,Change"
+   ],
+   "est_height_px": 830.5,
+   "est_panel_height_px": 800,
+   "plain_px": 831,
+   "plain_overflow_x": false,
+   "plain_font": "16px",
+   "today_fields_rendered": [
+    "Why,Owner,Do,Change",
+    "Why,Owner,Do,Change"
+   ],
+   "panel_card_px": 767,
+   "panel_with_heading_px": 800,
+   "panel_font": "16px",
+   "panel_overflow_x": false,
+   "panel_is_failure_banner": false
+  },
+  {
+   "id": "S39",
+   "chars": 237,
+   "failed_note": false,
+   "says_fits_one_screen": true,
+   "forms": "||",
+   "today_items": 0,
+   "today_fields_md": [],
+   "est_height_px": 338.5,
+   "est_panel_height_px": 330,
+   "plain_px": 339,
+   "plain_overflow_x": false,
+   "plain_font": "16px",
+   "today_fields_rendered": [],
+   "panel_card_px": 297,
+   "panel_with_heading_px": 330,
+   "panel_font": "16px",
+   "panel_overflow_x": false,
+   "panel_is_failure_banner": false
+  },
+  {
+   "id": "S40",
+   "chars": 1114,
+   "failed_note": false,
+   "says_fits_one_screen": true,
+   "forms": "ff|tt|t",
+   "today_items": 2,
+   "today_fields_md": [
+    "Why,Owner,Do,Change",
+    "Why,Owner,Do,Change"
+   ],
+   "est_height_px": 810.5,
+   "est_panel_height_px": 778,
+   "plain_px": 791,
+   "plain_overflow_x": false,
+   "plain_font": "16px",
+   "today_fields_rendered": [
+    "Why,Owner,Do,Change",
+    "Why,Owner,Do,Change"
+   ],
+   "panel_card_px": 725,
+   "panel_with_heading_px": 758,
+   "panel_font": "16px",
+   "panel_overflow_x": false,
+   "panel_is_failure_banner": false
+  },
+  {
+   "id": "S41",
+   "chars": 1046,
+   "failed_note": false,
+   "says_fits_one_screen": true,
+   "forms": "f|d|d",
+   "today_items": 1,
+   "today_fields_md": [
+    "Why,Owner,Do,Change"
+   ],
+   "est_height_px": 734.5,
+   "est_panel_height_px": 716,
+   "plain_px": 735,
+   "plain_overflow_x": false,
+   "plain_font": "16px",
+   "today_fields_rendered": [
+    "Why,Owner,Do,Change"
+   ],
+   "panel_card_px": 683,
+   "panel_with_heading_px": 716,
+   "panel_font": "16px",
+   "panel_overflow_x": false,
+   "panel_is_failure_banner": false
+  },
+  {
+   "id": "S42",
+   "chars": 967,
+   "failed_note": false,
+   "says_fits_one_screen": true,
+   "forms": "|f|dd",
+   "today_items": 0,
+   "today_fields_md": [],
+   "est_height_px": 730.5,
+   "est_panel_height_px": 722,
+   "plain_px": 711,
+   "plain_overflow_x": false,
+   "plain_font": "16px",
+   "today_fields_rendered": [],
+   "panel_card_px": 689,
+   "panel_with_heading_px": 722,
+   "panel_font": "16px",
+   "panel_overflow_x": false,
+   "panel_is_failure_banner": false
+  },
+  {
+   "id": "S43",
+   "chars": 1069,
+   "failed_note": false,
+   "says_fits_one_screen": true,
+   "forms": "||ff",
+   "today_items": 0,
+   "today_fields_md": [],
+   "est_height_px": 754.5,
+   "est_panel_height_px": 756,
+   "plain_px": 755,
+   "plain_overflow_x": false,
+   "plain_font": "16px",
+   "today_fields_rendered": [],
+   "panel_card_px": 723,
+   "panel_with_heading_px": 756,
+   "panel_font": "16px",
+   "panel_overflow_x": false,
+   "panel_is_failure_banner": false
+  },
+  {
+   "id": "S44",
+   "chars": 560,
+   "failed_note": false,
+   "says_fits_one_screen": true,
+   "forms": "||f",
+   "today_items": 0,
+   "today_fields_md": [],
+   "est_height_px": 498.5,
+   "est_panel_height_px": 490,
+   "plain_px": 499,
+   "plain_overflow_x": false,
+   "plain_font": "16px",
+   "today_fields_rendered": [],
+   "panel_card_px": 457,
+   "panel_with_heading_px": 490,
+   "panel_font": "16px",
+   "panel_overflow_x": false,
+   "panel_is_failure_banner": false
+  },
+  {
+   "id": "S45",
+   "chars": 1035,
+   "failed_note": false,
+   "says_fits_one_screen": true,
+   "forms": "|ff|",
+   "today_items": 0,
+   "today_fields_md": [],
+   "est_height_px": 754.5,
+   "est_panel_height_px": 756,
+   "plain_px": 735,
+   "plain_overflow_x": false,
+   "plain_font": "16px",
+   "today_fields_rendered": [],
+   "panel_card_px": 723,
+   "panel_with_heading_px": 756,
+   "panel_font": "16px",
+   "panel_overflow_x": false,
+   "panel_is_failure_banner": false
+  },
+  {
+   "id": "S46",
+   "chars": 1088,
+   "failed_note": false,
+   "says_fits_one_screen": true,
+   "forms": "|fdd|d",
+   "today_items": 0,
+   "today_fields_md": [],
+   "est_height_px": 786.5,
+   "est_panel_height_px": 788,
+   "plain_px": 787,
+   "plain_overflow_x": false,
+   "plain_font": "16px",
+   "today_fields_rendered": [],
+   "panel_card_px": 755,
+   "panel_with_heading_px": 788,
+   "panel_font": "16px",
+   "panel_overflow_x": false,
+   "panel_is_failure_banner": false
+  },
+  {
+   "id": "S47",
+   "chars": 581,
+   "failed_note": false,
+   "says_fits_one_screen": true,
+   "forms": "|f|",
+   "today_items": 0,
+   "today_fields_md": [],
+   "est_height_px": 498.5,
+   "est_panel_height_px": 510,
+   "plain_px": 499,
+   "plain_overflow_x": false,
+   "plain_font": "16px",
+   "today_fields_rendered": [],
+   "panel_card_px": 477,
+   "panel_with_heading_px": 510,
+   "panel_font": "16px",
+   "panel_overflow_x": false,
+   "panel_is_failure_banner": false
+  },
+  {
+   "id": "S48",
+   "chars": 1277,
+   "failed_note": false,
+   "says_fits_one_screen": false,
+   "forms": "ff|ttt|ttt",
+   "today_items": 2,
+   "today_fields_md": [
+    "Why,Owner,Do,Change",
+    "Why,Owner,Do,Change"
+   ],
+   "est_height_px": 926.5,
+   "est_panel_height_px": 864,
+   "plain_px": 907,
+   "plain_overflow_x": false,
+   "plain_font": "16px",
+   "today_fields_rendered": [
+    "Why,Owner,Do,Change",
+    "Why,Owner,Do,Change"
+   ],
+   "panel_card_px": 811,
+   "panel_with_heading_px": 844,
+   "panel_font": "16px",
+   "panel_overflow_x": false,
+   "panel_is_failure_banner": false
+  },
+  {
+   "id": "S49",
+   "chars": 237,
+   "failed_note": false,
+   "says_fits_one_screen": true,
+   "forms": "||",
+   "today_items": 0,
+   "today_fields_md": [],
+   "est_height_px": 338.5,
+   "est_panel_height_px": 330,
+   "plain_px": 339,
+   "plain_overflow_x": false,
+   "plain_font": "16px",
+   "today_fields_rendered": [],
+   "panel_card_px": 297,
+   "panel_with_heading_px": 330,
+   "panel_font": "16px",
+   "panel_overflow_x": false,
+   "panel_is_failure_banner": false
+  },
+  {
+   "id": "S50",
+   "chars": 1158,
+   "failed_note": false,
+   "says_fits_one_screen": true,
+   "forms": "|ff|",
+   "today_items": 0,
+   "today_fields_md": [],
+   "est_height_px": 794.5,
+   "est_panel_height_px": 796,
+   "plain_px": 795,
+   "plain_overflow_x": false,
+   "plain_font": "16px",
+   "today_fields_rendered": [],
+   "panel_card_px": 763,
+   "panel_with_heading_px": 796,
+   "panel_font": "16px",
+   "panel_overflow_x": false,
+   "panel_is_failure_banner": false
+  },
+  {
+   "id": "S51",
+   "chars": 1231,
+   "failed_note": false,
+   "says_fits_one_screen": true,
+   "forms": "ff|t|tt",
+   "today_items": 2,
+   "today_fields_md": [
+    "Why,Owner,Do,Change",
+    "Why,Owner,Do,Change"
+   ],
+   "est_height_px": 830.5,
+   "est_panel_height_px": 818,
+   "plain_px": 831,
+   "plain_overflow_x": false,
+   "plain_font": "16px",
+   "today_fields_rendered": [
+    "Why,Owner,Do,Change",
+    "Why,Owner,Do,Change"
+   ],
+   "panel_card_px": 785,
+   "panel_with_heading_px": 818,
+   "panel_font": "16px",
+   "panel_overflow_x": false,
+   "panel_is_failure_banner": false
+  },
+  {
+   "id": "S52",
+   "chars": 617,
+   "failed_note": false,
+   "says_fits_one_screen": true,
+   "forms": "||f",
+   "today_items": 0,
+   "today_fields_md": [],
+   "est_height_px": 498.5,
+   "est_panel_height_px": 490,
+   "plain_px": 499,
+   "plain_overflow_x": false,
+   "plain_font": "16px",
+   "today_fields_rendered": [],
+   "panel_card_px": 457,
+   "panel_with_heading_px": 490,
+   "panel_font": "16px",
+   "panel_overflow_x": false,
+   "panel_is_failure_banner": false
+  },
+  {
+   "id": "S53",
+   "chars": 1010,
+   "failed_note": false,
+   "says_fits_one_screen": true,
+   "forms": "f|f|",
+   "today_items": 1,
+   "today_fields_md": [
+    "Why,Owner,Do,Change"
+   ],
+   "est_height_px": 718.5,
+   "est_panel_height_px": 710,
+   "plain_px": 719,
+   "plain_overflow_x": false,
+   "plain_font": "16px",
+   "today_fields_rendered": [
+    "Why,Owner,Do,Change"
+   ],
+   "panel_card_px": 677,
+   "panel_with_heading_px": 710,
+   "panel_font": "16px",
+   "panel_overflow_x": false,
+   "panel_is_failure_banner": false
+  },
+  {
+   "id": "S54",
+   "chars": 1162,
+   "failed_note": false,
+   "says_fits_one_screen": true,
+   "forms": "f|dd|dt",
+   "today_items": 1,
+   "today_fields_md": [
+    "Why,Owner,Do,Change"
+   ],
+   "est_height_px": 826.5,
+   "est_panel_height_px": 806,
+   "plain_px": 807,
+   "plain_overflow_x": false,
+   "plain_font": "16px",
+   "today_fields_rendered": [
+    "Why,Owner,Do,Change"
+   ],
+   "panel_card_px": 753,
+   "panel_with_heading_px": 786,
+   "panel_font": "16px",
+   "panel_overflow_x": false,
+   "panel_is_failure_banner": false
+  },
+  {
+   "id": "S55",
+   "chars": 1240,
+   "failed_note": false,
+   "says_fits_one_screen": true,
+   "forms": "ff|t|cc",
+   "today_items": 2,
+   "today_fields_md": [
+    "Why,Owner,Do,Change",
+    "Why,Owner,Do,Change"
+   ],
+   "est_height_px": 830.5,
+   "est_panel_height_px": 820,
+   "plain_px": 831,
+   "plain_overflow_x": false,
+   "plain_font": "16px",
+   "today_fields_rendered": [
+    "Why,Owner,Do,Change",
+    "Why,Owner,Do,Change"
+   ],
+   "panel_card_px": 767,
+   "panel_with_heading_px": 800,
+   "panel_font": "16px",
+   "panel_overflow_x": false,
+   "panel_is_failure_banner": false
+  },
+  {
+   "id": "S56",
+   "chars": 995,
+   "failed_note": false,
+   "says_fits_one_screen": true,
+   "forms": "f|dd|",
+   "today_items": 1,
+   "today_fields_md": [
+    "Why,Owner,Do,Change"
+   ],
+   "est_height_px": 710.5,
+   "est_panel_height_px": 722,
+   "plain_px": 711,
+   "plain_overflow_x": false,
+   "plain_font": "16px",
+   "today_fields_rendered": [
+    "Why,Owner,Do,Change"
+   ],
+   "panel_card_px": 689,
+   "panel_with_heading_px": 722,
+   "panel_font": "16px",
+   "panel_overflow_x": false,
+   "panel_is_failure_banner": false
+  },
+  {
+   "id": "S57",
+   "chars": 706,
+   "failed_note": false,
+   "says_fits_one_screen": true,
+   "forms": "||f",
+   "today_items": 0,
+   "today_fields_md": [],
+   "est_height_px": 558.5,
+   "est_panel_height_px": 550,
+   "plain_px": 559,
+   "plain_overflow_x": false,
+   "plain_font": "16px",
+   "today_fields_rendered": [],
+   "panel_card_px": 517,
+   "panel_with_heading_px": 550,
+   "panel_font": "16px",
+   "panel_overflow_x": false,
+   "panel_is_failure_banner": false
+  },
+  {
+   "id": "S58",
+   "chars": 237,
+   "failed_note": false,
+   "says_fits_one_screen": true,
+   "forms": "||",
+   "today_items": 0,
+   "today_fields_md": [],
+   "est_height_px": 338.5,
+   "est_panel_height_px": 330,
+   "plain_px": 339,
+   "plain_overflow_x": false,
+   "plain_font": "16px",
+   "today_fields_rendered": [],
+   "panel_card_px": 297,
+   "panel_with_heading_px": 330,
+   "panel_font": "16px",
+   "panel_overflow_x": false,
+   "panel_is_failure_banner": false
+  },
+  {
+   "id": "S59",
+   "chars": 660,
+   "failed_note": false,
+   "says_fits_one_screen": true,
+   "forms": "|f|",
+   "today_items": 0,
+   "today_fields_md": [],
+   "est_height_px": 538.5,
+   "est_panel_height_px": 530,
+   "plain_px": 539,
+   "plain_overflow_x": false,
+   "plain_font": "16px",
+   "today_fields_rendered": [],
+   "panel_card_px": 497,
+   "panel_with_heading_px": 530,
+   "panel_font": "16px",
+   "panel_overflow_x": false,
+   "panel_is_failure_banner": false
+  },
+  {
+   "id": "S60",
+   "chars": 330,
+   "failed_note": true,
+   "says_fits_one_screen": null,
+   "forms": "||",
+   "today_items": 0,
+   "today_fields_md": [],
+   "est_height_px": null,
+   "est_panel_height_px": null,
+   "plain_px": 244,
+   "plain_overflow_x": false,
+   "plain_font": "16px",
+   "today_fields_rendered": [],
+   "panel_card_px": 163,
+   "panel_with_heading_px": 199,
+   "panel_font": null,
+   "panel_overflow_x": false,
+   "panel_is_failure_banner": true
+  },
+  {
+   "id": "S61",
+   "chars": 586,
+   "failed_note": false,
+   "says_fits_one_screen": true,
+   "forms": "|f|",
+   "today_items": 0,
+   "today_fields_md": [],
+   "est_height_px": 498.5,
+   "est_panel_height_px": 510,
+   "plain_px": 499,
+   "plain_overflow_x": false,
+   "plain_font": "16px",
+   "today_fields_rendered": [],
+   "panel_card_px": 477,
+   "panel_with_heading_px": 510,
+   "panel_font": "16px",
+   "panel_overflow_x": false,
+   "panel_is_failure_banner": false
+  },
+  {
+   "id": "S62",
+   "chars": 1172,
+   "failed_note": false,
+   "says_fits_one_screen": true,
+   "forms": "f|d|d",
+   "today_items": 1,
+   "today_fields_md": [
+    "Why,Owner,Do,Change"
+   ],
+   "est_height_px": 810.5,
+   "est_panel_height_px": 782,
+   "plain_px": 811,
+   "plain_overflow_x": false,
+   "plain_font": "16px",
+   "today_fields_rendered": [
+    "Why,Owner,Do,Change"
+   ],
+   "panel_card_px": 749,
+   "panel_with_heading_px": 782,
+   "panel_font": "16px",
+   "panel_overflow_x": false,
+   "panel_is_failure_banner": false
+  },
+  {
+   "id": "S63",
+   "chars": 1231,
+   "failed_note": false,
+   "says_fits_one_screen": true,
+   "forms": "ff|t|tt",
+   "today_items": 2,
+   "today_fields_md": [
+    "Why,Owner,Do,Change",
+    "Why,Owner,Do,Change"
+   ],
+   "est_height_px": 830.5,
+   "est_panel_height_px": 818,
+   "plain_px": 831,
+   "plain_overflow_x": false,
+   "plain_font": "16px",
+   "today_fields_rendered": [
+    "Why,Owner,Do,Change",
+    "Why,Owner,Do,Change"
+   ],
+   "panel_card_px": 785,
+   "panel_with_heading_px": 818,
+   "panel_font": "16px",
+   "panel_overflow_x": false,
+   "panel_is_failure_banner": false
+  },
+  {
+   "id": "S64",
+   "chars": 1231,
+   "failed_note": false,
+   "says_fits_one_screen": true,
+   "forms": "ff|t|tt",
+   "today_items": 2,
+   "today_fields_md": [
+    "Why,Owner,Do,Change",
+    "Why,Owner,Do,Change"
+   ],
+   "est_height_px": 830.5,
+   "est_panel_height_px": 818,
+   "plain_px": 831,
+   "plain_overflow_x": false,
+   "plain_font": "16px",
+   "today_fields_rendered": [
+    "Why,Owner,Do,Change",
+    "Why,Owner,Do,Change"
+   ],
+   "panel_card_px": 785,
+   "panel_with_heading_px": 818,
+   "panel_font": "16px",
+   "panel_overflow_x": false,
+   "panel_is_failure_banner": false
+  },
+  {
+   "id": "S65",
+   "chars": 1391,
+   "failed_note": false,
+   "says_fits_one_screen": false,
+   "forms": "ff|tt|tt",
+   "today_items": 2,
+   "today_fields_md": [
+    "Why,Owner,Do,Change",
+    "Why,Owner,Do,Change"
+   ],
+   "est_height_px": 910.5,
+   "est_panel_height_px": 958,
+   "plain_px": 911,
+   "plain_overflow_x": false,
+   "plain_font": "16px",
+   "today_fields_rendered": [
+    "Why,Owner,Do,Change",
+    "Why,Owner,Do,Change"
+   ],
+   "panel_card_px": 885,
+   "panel_with_heading_px": 918,
+   "panel_font": "16px",
+   "panel_overflow_x": false,
+   "panel_is_failure_banner": false
+  },
+  {
+   "id": "S66",
+   "chars": 1046,
+   "failed_note": false,
+   "says_fits_one_screen": true,
+   "forms": "f|d|d",
+   "today_items": 1,
+   "today_fields_md": [
+    "Why,Owner,Do,Change"
+   ],
+   "est_height_px": 734.5,
+   "est_panel_height_px": 716,
+   "plain_px": 735,
+   "plain_overflow_x": false,
+   "plain_font": "16px",
+   "today_fields_rendered": [
+    "Why,Owner,Do,Change"
+   ],
+   "panel_card_px": 683,
+   "panel_with_heading_px": 716,
+   "panel_font": "16px",
+   "panel_overflow_x": false,
+   "panel_is_failure_banner": false
+  }
+ ]
+}

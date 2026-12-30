@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>2027 Ops Scoreboard</title>
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <header class="top">
+    <div class="top-row">
+      <h1>2027 Ops Scoreboard</h1>
+      <p id="asof" class="muted">Loading</p>
+    </div>
+    <nav aria-label="Sections">
+      <a href="#teams">Teams</a>
+      <a href="#company">Company goal</a>
+      <a href="#offplan">Off plan</a>
+      <a href="#focus">Focus</a>
+      <a href="#quality">Data quality</a>
+    </nav>
+  </header>
+
+  <main id="app">
+    <div id="banner" role="status" aria-live="polite"></div>
+    <div id="counts" class="counts" aria-label="Metrics by status"></div>
+
+    <section id="teams" aria-labelledby="teams-h">
+      <h2 id="teams-h">Teams</h2>
+      <div id="tiles" class="tiles"></div>
+    </section>
+
+    <section id="company" aria-labelledby="company-h">
+      <h2 id="company-h">Company goal</h2>
+      <div id="company-strip"></div>
+    </section>
+
+    <section id="offplan" aria-labelledby="offplan-h">
+      <h2 id="offplan-h">Off plan</h2>
+      <div id="offplan-list"></div>
+    </section>
+
+    <section id="focus" aria-labelledby="focus-h">
+      <h2 id="focus-h">Today's focus</h2>
+      <div id="focus-note"></div>
+    </section>
+
+    <section id="quality" aria-labelledby="quality-h">
+      <h2 id="quality-h">Data quality</h2>
+      <div id="quality-panel"></div>
+    </section>
+  </main>
+
+  <footer class="foot muted">
+    <p>Status is shown as a shape and a word as well as a colour. Thresholds marked "proposed" are not agreed.
+      A metric with no data is never shown as zero.</p>
+    <p id="foot-source"></p>
+  </footer>
+
+  <noscript><p class="banner">This page needs JavaScript to read the snapshot file.</p></noscript>
+  <script src="app.js"></script>
+</body>
+</html>
