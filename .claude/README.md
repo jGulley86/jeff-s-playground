@@ -12,7 +12,7 @@ Port of the "one orchestrator, four specialists" pattern. Drop the `.claude/` fo
 - Specialists cannot spawn anything (`CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH=1`).
 - Critic has no Write or Edit. Verifier has no Write or Edit.
 - Builder has no network tools. Research has no Bash.
-- Push, merge, publish, curl, ssh, rm -rf are denied for every agent (`permissions.deny`).
+- Merge, publish, curl, ssh, rm -rf are denied for every agent (`permissions.deny`). `git push` is allowed so tasks can save their work to a branch.
 - Built-in Explore/Plan/general-purpose/fork are denied so there are no uncounted agents.
 
 ## What is still prompt-only
